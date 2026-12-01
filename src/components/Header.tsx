@@ -32,6 +32,16 @@ interface HeaderProps {
 
 type DropdownKey = 'municipio' | 'tramites' | 'servicios' | 'cultura' | null;
 
+const MUNICIPALITY_LINKS = [
+  { label: 'Alcalde', url: 'https://conchali.cl/alcalde/' },
+  { label: 'Concejales', url: 'https://conchali.cl/concejales/' },
+  { label: 'Concursos Públicos', url: 'https://conchali.cl/concurso-publico/' },
+  { label: 'COSOC Conchalí', url: 'https://conchali.cl/cosoc-conchali/' },
+  { label: 'Dependencias Municipales', url: 'https://conchali.cl/dependencias-municipales/' },
+  { label: 'Juzgado Policía Local', url: 'https://conchali.cl/juzgado-policia-local/' },
+  { label: 'Registro Civil Conchalí', url: 'https://www.registrocivil.cl/' },
+];
+
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
   onNavigate,
@@ -83,21 +93,21 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <a
         href="#contenido-principal"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#662D91] focus:text-white focus:rounded-md focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#72019c] focus:text-white focus:rounded-md focus:font-semibold"
       >
         Saltar al contenido principal
       </a>
 
       {/* Barra Superior Institucional (Desktop) — compacta y accesible */}
-      <div className="hidden lg:block bg-[#662D91] text-white text-[13px] border-b border-white/10">
+      <div className="hidden lg:block bg-[#72019c] text-white text-[13px] border-b border-white/10">
         <div className="max-w-[1280px] mx-auto px-6 h-14 flex items-center justify-between gap-6">
           <div className="flex flex-col items-start gap-0.5">
             <a
               href="tel:1425"
-              className="inline-flex items-center gap-2 font-semibold text-white hover:text-[#E4D6ED] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 font-semibold text-white hover:text-white/80 transition-colors whitespace-nowrap shrink-0"
               title="Llamar a Seguridad Pública y Emergencias Comunales"
             >
-              <Phone className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+              <Phone className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span>Emergencias y Seguridad Pública: 1425</span>
             </a>
             <a
@@ -105,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex items-center gap-2 pl-5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0"
               title="Llamar a Central Telefónica Municipalidad de Conchalí"
             >
-              <Phone className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+              <Phone className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span>Central Telefónico: 228286100</span>
             </a>
           </div>
@@ -118,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Eye className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+                <Eye className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                 <span>Transparencia Activa Ley de Transparencia</span>
               </a>
               <a
@@ -127,7 +137,7 @@ export const Header: React.FC<HeaderProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <FileText className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+                <FileText className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                 <span>Solicitar Información Ley de Transparencia</span>
               </a>
               <a
@@ -136,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Scale className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+                <Scale className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                 <span>Plataforma Ley del Lobby</span>
               </a>
               <button
@@ -148,6 +158,7 @@ export const Header: React.FC<HeaderProps> = ({
                     url: 'https://webmail.conchali.cl',
                     description:
                       'Acceso exclusivo para funcionarias y funcionarios municipales al sistema de correo institucional.',
+                      
                   })
                 }
                 className="inline-flex items-center gap-1 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
@@ -206,7 +217,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-2.5 text-left cursor-pointer shrink-0 group"
         >
           <MunicipalShield className="w-8 h-9 lg:w-9 lg:h-10 shrink-0" />
-          <span className="font-display font-bold text-[17px] lg:text-[18px] tracking-tight text-[#662D91] hc-text whitespace-nowrap shrink-0">
+          <span className="font-display font-bold text-[17px] lg:text-[18px] tracking-tight text-[#72019c] hc-text whitespace-nowrap shrink-0">
             Municipalidad de Conchalí
           </span>
         </button>
@@ -218,8 +229,8 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => go('inicio')}
             className={`text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
               currentPage === 'inicio'
-                ? 'text-[#662D91] border-[#7A48A0] hc-link'
-                : 'text-[#1A2332] border-transparent hover:text-[#7A48A0] hc-text'
+                ? 'text-[#72019c] border-[#72019c] hc-link'
+                : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
             }`}
           >
             Inicio
@@ -233,31 +244,25 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={openDropdown === 'municipio'}
               className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
                 currentPage.startsWith('municipio-')
-                  ? 'text-[#662D91] border-[#7A48A0] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#7A48A0] hc-text'
+                  ? 'text-[#72019c] border-[#72019c] hc-link'
+                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
               }`}
             >
-              <span>Municipio</span>
+              <span>Municipalidad</span>
               <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'municipio' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             {openDropdown === 'municipio' && (
               <div className="absolute left-0 top-full mt-1 w-72 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
-                {[
-                  { id: 'municipio-alcaldia' as PageId, label: 'Alcaldía' },
-                  { id: 'municipio-concejo' as PageId, label: 'Concejo Municipal' },
-                  { id: 'municipio-organigrama' as PageId, label: 'Organigrama Municipal' },
-                  { id: 'municipio-dependencias' as PageId, label: 'Dependencias Municipales' },
-                  { id: 'municipio-cuenta-publica' as PageId, label: 'Cuenta Pública' },
-                  { id: 'municipio-plan-regulador' as PageId, label: 'Plan Regulador Comunal' },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => go(item.id)}
-                    className="w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#662D91] font-medium transition-colors cursor-pointer"
+                {MUNICIPALITY_LINKS.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
@@ -271,8 +276,8 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={openDropdown === 'tramites'}
               className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
                 currentPage.startsWith('tramites-')
-                  ? 'text-[#662D91] border-[#7A48A0] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#7A48A0] hc-text'
+                  ? 'text-[#72019c] border-[#72019c] hc-link'
+                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
               }`}
             >
               <span>Trámites y Pagos</span>
@@ -283,7 +288,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-[680px] bg-white hc-card border border-[#DDE3EA] rounded-xl shadow-xl p-6 z-50">
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#DDE3EA]">
                   <div>
-                    <p className="font-display font-bold text-[#662D91] hc-text text-base">
+                    <p className="font-display font-bold text-[#72019c] hc-text text-base">
                       Trámites, Pagos y Licencias Municipales
                     </p>
                     <p className="text-sm text-[#4A5568] hc-muted">
@@ -293,7 +298,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     type="button"
                     onClick={() => go('tramites-todos')}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#7A48A0] hover:underline whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#72019c] hover:underline whitespace-nowrap cursor-pointer"
                   >
                     <span>Ver todos los trámites</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -347,11 +352,11 @@ export const Header: React.FC<HeaderProps> = ({
                         onClick={() => go(item.id)}
                         className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F4F6F9] text-left transition-colors cursor-pointer group"
                       >
-                        <div className="p-2 rounded-md bg-[#F2ECF6] text-[#7A48A0] group-hover:bg-[#662D91] group-hover:text-white transition-colors shrink-0">
+                        <div className="p-2 rounded-md bg-[#F4F6F9] text-[#72019c] group-hover:bg-[#72019c] group-hover:text-white transition-colors shrink-0">
                           <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
                         <div>
-                          <div className="font-semibold text-[15px] text-[#662D91] hc-text">
+                          <div className="font-semibold text-[15px] text-[#72019c] hc-text">
                             {item.title}
                           </div>
                           <div className="text-[13px] text-[#4A5568] hc-muted leading-snug">
@@ -374,8 +379,8 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={openDropdown === 'servicios'}
               className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
                 currentPage.startsWith('servicios-')
-                  ? 'text-[#662D91] border-[#7A48A0] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#7A48A0] hc-text'
+                  ? 'text-[#72019c] border-[#72019c] hc-link'
+                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
               }`}
             >
               <span>Servicios</span>
@@ -395,7 +400,7 @@ export const Header: React.FC<HeaderProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => go(item.id)}
-                    className="w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#662D91] font-medium transition-colors cursor-pointer"
+                    className="w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -412,8 +417,8 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={openDropdown === 'cultura'}
               className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
                 currentPage.startsWith('cultura-')
-                  ? 'text-[#662D91] border-[#7A48A0] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#7A48A0] hc-text'
+                  ? 'text-[#72019c] border-[#72019c] hc-link'
+                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
               }`}
             >
               <span>Cultura y Deporte</span>
@@ -430,7 +435,7 @@ export const Header: React.FC<HeaderProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => go(item.id)}
-                    className="w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#662D91] font-medium transition-colors cursor-pointer"
+                    className="w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -444,8 +449,8 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => go('contacto-opir')}
             className={`text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
               currentPage === 'contacto-opir'
-                ? 'text-[#662D91] border-[#7A48A0] hc-link'
-                : 'text-[#1A2332] border-transparent hover:text-[#7A48A0] hc-text'
+                ? 'text-[#72019c] border-[#72019c] hc-link'
+                : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
             }`}
           >
             Contacto / OPIR
@@ -467,7 +472,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DDE3EA] text-[#662D91] hc-text hover:bg-[#F4F6F9] cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DDE3EA] text-[#72019c] hc-text hover:bg-[#F4F6F9] cursor-pointer"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -481,7 +486,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DDE3EA]">
             <a
               href="tel:1425"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#662D91] text-white text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#72019c] text-white text-sm font-semibold"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               <span>Emergencias: 1425</span>
@@ -510,6 +515,7 @@ export const Header: React.FC<HeaderProps> = ({
                 aria-pressed={highContrast}
                 className={`min-h-[44px] px-3 rounded-lg border text-sm font-semibold ${
                   highContrast ? 'bg-[#FFD400] text-black border-black' : 'border-[#DDE3EA]'
+
                 }`}
               >
                 Contraste
@@ -540,27 +546,25 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileSection((s) => (s === 'municipio' ? null : 'municipio'))}
               className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
             >
-              <span>Municipio</span>
+              <span>Municipalidad</span>
               <ChevronDown className={`w-5 h-5 ${mobileSection === 'municipio' ? 'rotate-180' : ''}`} />
             </button>
             {mobileSection === 'municipio' && (
               <div className="pl-4 pb-3 space-y-1">
-                {[
-                  { id: 'municipio-alcaldia' as PageId, label: 'Alcaldía' },
-                  { id: 'municipio-concejo' as PageId, label: 'Concejo Municipal' },
-                  { id: 'municipio-organigrama' as PageId, label: 'Organigrama' },
-                  { id: 'municipio-dependencias' as PageId, label: 'Dependencias Municipales' },
-                  { id: 'municipio-cuenta-publica' as PageId, label: 'Cuenta Pública' },
-                  { id: 'municipio-plan-regulador' as PageId, label: 'Plan Regulador Comunal' },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => go(item.id)}
+                {MUNICIPALITY_LINKS.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      setMobileSection(null);
+                    }}
                     className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
@@ -670,7 +674,7 @@ export const Header: React.FC<HeaderProps> = ({
             Contacto / Oficina de Partes Digital (OPIR)
           </button>
 
-          <div className="pt-2 flex flex-wrap gap-3 text-sm text-[#7A48A0] font-semibold">
+          <div className="pt-2 flex flex-wrap gap-3 text-sm text-[#72019c] font-semibold">
             <a
               href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU062"
               target="_blank"
@@ -694,7 +698,7 @@ export const Header: React.FC<HeaderProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center gap-1.5 text-[#7A48A0] hover:text-[#662D91] hover:underline whitespace-nowrap shrink-0 cursor-pointer"  
+              className="inline-flex items-center gap-1.5 text-[#72019c] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Scale className="inline w-4 h-4 mr-1" aria-hidden="true" />
               Plataforma Ley del Lobby
