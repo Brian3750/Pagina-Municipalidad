@@ -13,6 +13,9 @@ import {
   Receipt,
   IdCard,
   Home,
+  Eye,
+  FileText,
+  Scale,
 } from 'lucide-react';
 import { ExternalRedirectTarget, PageId } from '../types/portal';
 import { MunicipalShield } from './MunicipalShield';
@@ -87,8 +90,8 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Barra Superior Institucional (Desktop) — compacta y accesible */}
       <div className="hidden lg:block bg-[#662D91] text-white text-[13px] border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-6 h-10 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
+        <div className="max-w-[1280px] mx-auto px-6 h-14 flex items-center justify-between gap-6">
+          <div className="flex flex-col items-start gap-0.5">
             <a
               href="tel:1425"
               className="inline-flex items-center gap-2 font-semibold text-white hover:text-[#E4D6ED] transition-colors whitespace-nowrap shrink-0"
@@ -97,28 +100,45 @@ export const Header: React.FC<HeaderProps> = ({
               <Phone className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
               <span>Emergencias y Seguridad Pública: 1425</span>
             </a>
-            <span className="text-white/30" aria-hidden="true">|</span>
-            <span className="text-white/85 whitespace-nowrap">
-              Atención presencial: Lun a Vie 08:30 a 14:00 hrs
-            </span>
+            <a
+              href="tel:+56228286100"
+              className="inline-flex items-center gap-2 pl-5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0"
+              title="Llamar a Central Telefónica Municipalidad de Conchalí"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+              <span>Central Telefónico: 228286100</span>
+            </a>
           </div>
 
           <div className="flex items-center gap-5">
             <nav aria-label="Accesos institucionales superiores" className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => go('transparencia')}
-                className="text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              <a
+                href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU062"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Ley de Transparencia
-              </button>
-              <button
-                type="button"
-                onClick={() => go('portal-lobby')}
-                className="text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                <Eye className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+                <span>Transparencia Activa Ley de Transparencia</span>
+              </a>
+              <a
+                href="https://www.portaltransparencia.cl/PortalPdT/web/guest/directorio-de-organismos-regulados?p_p_id=pdtorganismos_WAR_pdtorganismosportlet&orgcode=4e09b6516f56031b388b2060db53fc06"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Portal de Lobby
-              </button>
+                <FileText className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+                <span>Solicitar Información Ley de Transparencia</span>
+              </a>
+              <a
+                href="https://www.leylobby.gob.cl/instituciones/MU062"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Scale className="w-3.5 h-3.5 text-[#CBB1DC]" aria-hidden="true" />
+                <span>Plataforma Ley del Lobby</span>
+              </a>
               <button
                 type="button"
                 onClick={() =>
@@ -651,12 +671,38 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <div className="pt-2 flex flex-wrap gap-3 text-sm text-[#7A48A0] font-semibold">
-            <button type="button" onClick={() => go('transparencia')}>
-              Ley de Transparencia
-            </button>
-            <button type="button" onClick={() => go('portal-lobby')}>
-              Portal de Lobby
-            </button>
+            <a
+              href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU062"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+            >
+              <Eye className="inline w-4 h-4 mr-1" aria-hidden="true" />
+              Transparencia Activa Ley de Transparencia
+            </a>
+            <a
+              href="https://www.portaltransparencia.cl/PortalPdT/web/guest/directorio-de-organismos-regulados?p_p_id=pdtorganismos_WAR_pdtorganismosportlet&orgcode=4e09b6516f56031b388b2060db53fc06"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+            >
+              <FileText className="inline w-4 h-4 mr-1" aria-hidden="true" />
+              Solicitar Información Ley de Transparencia
+            </a>
+            <a
+              href="https://www.leylobby.gob.cl/instituciones/MU062"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-1.5 text-[#7A48A0] hover:text-[#662D91] hover:underline whitespace-nowrap shrink-0 cursor-pointer"  
+            >
+              <Scale className="inline w-4 h-4 mr-1" aria-hidden="true" />
+              Plataforma Ley del Lobby
+            </a>
+            <a href="tel:+56228286100" className="inline-flex items-center">
+              <Phone className="w-4 h-4 mr-1" aria-hidden="true" />
+              Central Telefónico: 228286100
+            </a>
             <button type="button" onClick={() => go('denuncia-ley-karin')}>
               Canal Ley Karin
             </button>

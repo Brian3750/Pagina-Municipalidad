@@ -2,6 +2,10 @@ import React from 'react';
 import { Phone, MapPin, Clock, ExternalLink, ShieldCheck } from 'lucide-react';
 import { ExternalRedirectTarget, PageId } from '../types/portal';
 import { MunicipalShield } from './MunicipalShield';
+import instagramLogo from '../assets/images/instagram-logo.png';
+import facebookLogo from '../assets/images/facebook-logo.png';
+import youtubeLogo from '../assets/images/youtube-logo.png';
+import xLogo from '../assets/images/x-logo.png';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -148,9 +152,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestRedirect })
 
             <div className="flex flex-wrap gap-2 pt-1">
               {[
-                { name: 'Instagram', url: 'https://www.instagram.com/municonchali/' },
-                { name: 'Facebook', url: 'https://www.facebook.com/municonchali/' },
-                { name: 'YouTube', url: 'https://www.youtube.com/@municonchali' },
+                {
+                  name: 'Instagram',
+                  url: 'https://www.instagram.com/municipalidadconchali/',
+                  iconUrl: instagramLogo,
+                },
+                {
+                  name: 'Facebook',
+                  url: 'https://www.facebook.com/MuniConchali',
+                  iconUrl: facebookLogo,
+                },
+                {
+                  name: 'YouTube',
+                  url: 'https://www.youtube.com/@CONCHALITV',
+                  iconUrl: youtubeLogo,
+                },
+                {
+                  name: 'X',
+                  url: 'https://x.com/MuniConchali',
+                  iconUrl: xLogo,
+                },
               ].map((social) => (
                 <button
                   key={social.name}
@@ -165,6 +186,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestRedirect })
                   }
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors cursor-pointer"
                 >
+                  {'iconUrl' in social && (
+                    <img
+                      src={social.iconUrl}
+                      alt=""
+                      width={18}
+                      height={18}
+                      className={`h-[18px] w-[18px] object-contain ${social.name === 'X' ? 'rounded-sm bg-white' : ''}`}
+                      aria-hidden="true"
+                    />
+                  )}
                   <span>{social.name}</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </button>
