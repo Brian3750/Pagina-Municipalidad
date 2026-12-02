@@ -2,6 +2,7 @@ export type PageId =
   | 'inicio'
   | 'municipio-alcaldia'
   | 'municipio-concejo'
+  | 'municipio-cosoc'
   | 'municipio-organigrama'
   | 'municipio-dependencias'
   | 'municipio-cuenta-publica'

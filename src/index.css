@@ -6,9 +6,9 @@
   --font-mono: 'JetBrains Mono', monospace;
   --font-scale: 1;
 
-  --muni-purple: #662D91;
-  --muni-purple-dark: #4A2068;
-  --muni-violet: #7A48A0;
+  --muni-purple: #72019c;
+  --muni-purple-dark: #72019c;
+  --muni-violet: #72019c;
   --muni-lavender: #F2ECF6;
   --muni-emerald: #237A3B;
   --muni-emerald-hover: #195F31;
@@ -50,7 +50,7 @@ html.high-contrast {
   --muni-muted: #E2E8F0;
   --muni-border: #FFD400;
   --muni-purple: #000000;
-  --muni-violet: #CBB1DC;
+  --muni-violet: #72019c;
   --muni-emerald: #22C55E;
 }
 
@@ -92,7 +92,7 @@ html.high-contrast .hc-btn-primary {
 
 /* Accessible focus outlines */
 :focus-visible {
-  outline: 3px solid #7A48A0;
+  outline: 3px solid #72019c;
   outline-offset: 2px;
 }
 

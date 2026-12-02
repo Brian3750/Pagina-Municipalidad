@@ -32,15 +32,21 @@ interface HeaderProps {
 
 type DropdownKey = 'municipio' | 'tramites' | 'servicios' | 'cultura' | null;
 
+type MunicipalityLink = { label: string } & (
+  | { pageId: PageId; url?: never }
+  | { url: string; pageId?: never }
+  | { disabled: true; pageId?: never; url?: never }
+);
+
 const MUNICIPALITY_LINKS = [
-  { label: 'Alcalde', url: 'https://conchali.cl/alcalde/' },
-  { label: 'Concejales', url: 'https://conchali.cl/concejales/' },
-  { label: 'Concursos Públicos', url: 'https://conchali.cl/concurso-publico/' },
-  { label: 'COSOC Conchalí', url: 'https://conchali.cl/cosoc-conchali/' },
+  { label: 'Alcalde', pageId: 'municipio-alcaldia' },
+  { label: 'Concejales', pageId: 'municipio-concejo' },
+  { label: 'Concursos Públicos', disabled: true },
+  { label: 'COSOC Conchalí', pageId: 'municipio-cosoc' },
   { label: 'Dependencias Municipales', url: 'https://conchali.cl/dependencias-municipales/' },
   { label: 'Juzgado Policía Local', url: 'https://conchali.cl/juzgado-policia-local/' },
   { label: 'Registro Civil Conchalí', url: 'https://www.registrocivil.cl/' },
-];
+] satisfies MunicipalityLink[];
 
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
@@ -254,15 +260,35 @@ export const Header: React.FC<HeaderProps> = ({
             {openDropdown === 'municipio' && (
               <div className="absolute left-0 top-full mt-1 w-72 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
                 {MUNICIPALITY_LINKS.map((item) => (
-                  <a
-                    key={item.url}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                  >
-                    {item.label}
-                  </a>
+                  item.disabled ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      disabled
+                      className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332]/50 hc-text font-medium cursor-not-allowed"
+                    >
+                      {item.label}
+                    </button>
+                  ) : item.pageId ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => go(item.pageId)}
+                      className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <a
+                      key={item.label}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </a>
+                  )
                 ))}
               </div>
             )}
@@ -552,19 +578,42 @@ export const Header: React.FC<HeaderProps> = ({
             {mobileSection === 'municipio' && (
               <div className="pl-4 pb-3 space-y-1">
                 {MUNICIPALITY_LINKS.map((item) => (
-                  <a
-                    key={item.url}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      setMobileSection(null);
-                    }}
-                    className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                  >
-                    {item.label}
-                  </a>
+                  item.disabled ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      disabled
+                      className="block w-full text-left py-2.5 text-[15px] text-[#4A5568]/50 hc-muted cursor-not-allowed"
+                    >
+                      {item.label}
+                    </button>
+                  ) : item.pageId ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        setMobileSection(null);
+                        go(item.pageId);
+                      }}
+                      className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <a
+                      key={item.label}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setMobileSection(null);
+                      }}
+                      className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                    >
+                      {item.label}
+                    </a>
+                  )
                 ))}
               </div>
             )}

@@ -23,13 +23,13 @@ export const ExternalRedirectModal: React.FC<ExternalRedirectModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4A2068]/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#72019c]/75 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="redirect-modal-title"
     >
       <div className="bg-white hc-card w-full max-w-lg rounded-xl border border-[#DDE3EA] shadow-2xl overflow-hidden">
-        <div className="bg-[#662D91] text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#72019c] text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-5 h-5 text-[#E4D6ED]" aria-hidden="true" />
             <h2 id="redirect-modal-title" className="font-display font-bold text-lg">
@@ -48,10 +48,10 @@ export const ExternalRedirectModal: React.FC<ExternalRedirectModalProps> = ({
 
         <div className="p-6 space-y-4">
           <div>
-            <p className="text-sm font-semibold text-[#7A48A0]">
+            <p className="text-sm font-semibold text-[#72019c]">
               {target.gatewayName}
             </p>
-            <h3 className="font-display font-bold text-xl text-[#662D91] hc-text mt-1">
+            <h3 className="font-display font-bold text-xl text-[#72019c] hc-text mt-1">
               {target.title}
             </h3>
           </div>
@@ -65,7 +65,7 @@ export const ExternalRedirectModal: React.FC<ExternalRedirectModalProps> = ({
             <p className="text-[#4A5568] hc-muted">
               Estás saliendo del portal informativo hacia la pasarela segura de pagos o sistema externo. La ventana se abrirá en una pestaña nueva y verificará tu conexión cifrada (HTTPS).
             </p>
-            <p className="font-mono-tabular text-xs text-[#662D91] hc-link break-all pt-1">
+            <p className="font-mono-tabular text-xs text-[#72019c] hc-link break-all pt-1">
               Destino: {target.url}
             </p>
           </div>

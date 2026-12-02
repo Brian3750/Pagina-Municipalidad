@@ -14,7 +14,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestRedirect }) => {
   return (
-    <footer className="bg-[#4A2068] text-white border-t border-white/10">
+    <footer className="bg-[#72019c] text-white border-t border-white/10">
       <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Columna 1: Identidad Institucional y Dirección Oficial */}
@@ -35,15 +35,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestRedirect })
 
             <div className="space-y-2 text-sm text-white/85 pt-1">
               <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#CBB1DC] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Av. Independencia 3499, Conchalí, Región Metropolitana</span>
               </p>
               <p className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#CBB1DC] shrink-0" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
                 <span>Lun a Vie · 08:30 a 14:00 hrs</span>
               </p>
               <p className="flex items-center gap-2 font-semibold text-white">
-                <Phone className="w-4 h-4 text-[#CBB1DC] shrink-0" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
                 <span>Emergencias Seguridad Pública: 1425</span>
               </p>
             </div>

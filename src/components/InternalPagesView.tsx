@@ -18,7 +18,6 @@ import {
   Layers,
 } from 'lucide-react';
 import {
-  CONCEJO_MEMBERS,
   DEPORTE_POLI_IMAGE,
   NEWS_CULTURA_IMAGE,
   NEWS_SALUD_IMAGE,
@@ -29,6 +28,9 @@ import { ExternalRedirectTarget, PageId, WorkshopEvent } from '../types/portal';
 import { DependenciesMap } from './DependenciesMap';
 import { LeyKarinForm, OpirForm, VeterinariaForm } from './FormsSection';
 import { TramiteIcon } from './MunicipalShield';
+import { AlcaldeView } from './AlcaldeView';
+import { ConcejalesView } from './ConcejalesView';
+import { CosocView } from './CosocView';
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -42,25 +44,45 @@ const PageBanner: React.FC<{
   title: string;
   subtitle: string;
   onBack: () => void;
-}> = ({ section, title, subtitle, onBack }) => (
-  <div className="bg-[#662D91] text-white py-10 lg:py-12 border-b border-white/10">
-    <div className="max-w-[1280px] mx-auto px-4 lg:px-6 space-y-3">
-      <button
-        type="button"
-        onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E4D6ED] hover:text-white cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        <span>Volver al Inicio</span>
-      </button>
-      <p className="text-sm font-semibold text-[#E4D6ED]">{section}</p>
-      <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white text-balance">
-        {title}
-      </h1>
-      <p className="text-base sm:text-lg text-white/85 max-w-3xl leading-relaxed">
-        {subtitle}
-      </p>
-    </div>
+  compact?: boolean;
+}> = ({ section, title, subtitle, onBack, compact = false }) => (
+    <div className={compact
+      ? 'max-w-[960px] mx-4 sm:mx-auto mt-5 rounded-xl bg-[#72019c] text-white py-4'
+      : 'bg-[#72019c] text-white py-10 lg:py-12 border-b border-white/10'
+    }>
+      {compact ? (
+        <div className="max-w-[960px] mx-auto px-5 flex items-center justify-between gap-4">
+          <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white text-balance">
+            {title}
+          </h1>
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white whitespace-nowrap cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Volver al Inicio</span>
+          </button>
+        </div>
+      ) : (
+        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 space-y-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E4D6ED] hover:text-white cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Volver al Inicio</span>
+          </button>
+          <p className="text-sm font-semibold text-[#E4D6ED]">{section}</p>
+          <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white text-balance">
+            {title}
+          </h1>
+          <p className="text-base sm:text-lg text-white/85 max-w-3xl leading-relaxed">
+            {subtitle}
+          </p>
+        </div>
+      )}
   </div>
 );
 
@@ -122,8 +144,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                   onClick={() => setCatalogCategory(cat)}
                   className={`px-3.5 py-2 rounded-lg text-sm font-semibold cursor-pointer transition-colors ${
                     catalogCategory === cat
-                      ? 'bg-[#662D91] text-white hc-btn-primary'
-                      : 'bg-white text-[#4A5568] border border-[#DDE3EA] hover:text-[#662D91]'
+                      ? 'bg-[#72019c] text-white hc-btn-primary'
+                      : 'bg-white text-[#4A5568] border border-[#DDE3EA] hover:text-[#72019c]'
                   }`}
                 >
                   {cat}
@@ -140,13 +162,13 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="p-2.5 rounded-lg bg-[#F2ECF6] text-[#7A48A0]">
+                    <div className="p-2.5 rounded-lg bg-[#F2ECF6] text-[#72019c]">
                       <TramiteIcon name={t.iconName} className="w-6 h-6" />
                     </div>
                     <span className="text-xs font-semibold text-[#4A5568] hc-muted">{t.mode}</span>
                   </div>
-                  <p className="text-xs font-semibold text-[#7A48A0]">{t.category}</p>
-                  <h2 className="font-display font-bold text-lg text-[#662D91] hc-text">{t.title}</h2>
+                  <p className="text-xs font-semibold text-[#72019c]">{t.category}</p>
+                  <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">{t.title}</h2>
                   <p className="text-[15px] text-[#4A5568] hc-muted">{t.shortDesc}</p>
                   <p className="text-xs text-[#4A5568] hc-muted pt-1">
                     <strong>Sede:</strong> {t.officeLocation}
@@ -174,7 +196,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate(t.targetPage)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#662D91] text-[#662D91] hc-text font-semibold text-sm hover:bg-[#F4F6F9] cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#72019c] text-[#72019c] hc-text font-semibold text-sm hover:bg-[#F4F6F9] cursor-pointer"
                   >
                     <span>Ver ficha completa y requisitos</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -211,7 +233,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
         <div className="max-w-[1100px] mx-auto px-4 lg:px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 space-y-8">
             <section className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
-              <h2 className="font-display font-bold text-xl text-[#662D91] hc-text">
+              <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
                 Documentos y Requisitos Obligatorios
               </h2>
               <ul className="space-y-3 text-base text-[#1A2332] hc-text">
@@ -227,12 +249,12 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
             {/* Módulo interactivo de reserva para Licencias de Conducir */}
             {pageId === 'tramites-licencia' && (
               <section className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
-                <h2 className="font-display font-bold text-xl text-[#662D91] hc-text">
+                <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
                   Pre-reserva de Bloque Horario en Gabinete Psicotécnico
                 </h2>
                 {licenciaReservada ? (
                   <div className="p-5 rounded-lg bg-[#237A3B]/10 border border-[#237A3B]/30 space-y-2">
-                    <p className="font-bold text-[#662D91] hc-text">
+                    <p className="font-bold text-[#72019c] hc-text">
                       Pre-reserva registrada para {licenciaTipo}
                     </p>
                     <p className="text-[15px] text-[#1A2332] hc-text">
@@ -241,7 +263,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setLicenciaReservada(false)}
-                      className="text-sm font-semibold text-[#7A48A0] underline cursor-pointer pt-1"
+                      className="text-sm font-semibold text-[#72019c] underline cursor-pointer pt-1"
                     >
                       Modificar bloque horario
                     </button>
@@ -297,7 +319,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
 
           <aside className="lg:col-span-4 space-y-5">
             <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-4">
-              <h2 className="font-display font-bold text-lg text-[#662D91] hc-text">
+              <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">
                 Información del Trámite
               </h2>
               <dl className="space-y-3 text-sm">
@@ -335,7 +357,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('contacto-opir')}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#662D91] hover:bg-[#4A2068] text-white font-semibold text-base cursor-pointer hc-btn-primary"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#72019c] hover:bg-[#72019c] text-white font-semibold text-base cursor-pointer hc-btn-primary"
                 >
                   <span>Consultar vía OPIR</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -364,28 +386,28 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           </div>
           <aside className="lg:col-span-4 space-y-5">
             <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-4">
-              <h2 className="font-display font-bold text-lg text-[#662D91] hc-text">
+              <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">
                 Canales de Atención Presencial y Telefónica
               </h2>
               <div className="space-y-3 text-[15px] text-[#4A5568] hc-muted">
                 <p className="flex items-start gap-2.5">
-                  <MapPin className="w-5 h-5 text-[#7A48A0] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
-                    <strong className="text-[#662D91] hc-text block">Edificio Consistorial:</strong>
+                    <strong className="text-[#72019c] hc-text block">Edificio Consistorial:</strong>
                     Av. Independencia 3499, Conchalí
                   </span>
                 </p>
                 <p className="flex items-start gap-2.5">
-                  <Clock className="w-5 h-5 text-[#7A48A0] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Clock className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
-                    <strong className="text-[#662D91] hc-text block">Horario OIRS / OPIR:</strong>
+                    <strong className="text-[#72019c] hc-text block">Horario OIRS / OPIR:</strong>
                     Lunes a viernes de 08:30 a 14:00 hrs
                   </span>
                 </p>
                 <p className="flex items-start gap-2.5">
-                  <Phone className="w-5 h-5 text-[#7A48A0] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Phone className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
-                    <strong className="text-[#662D91] hc-text block">Mesa Central / Emergencias:</strong>
+                    <strong className="text-[#72019c] hc-text block">Mesa Central / Emergencias:</strong>
                     +56 2 2828 6000 · Fono Seguridad 1425 (24/7)
                   </span>
                 </p>
@@ -394,7 +416,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('denuncia-ley-karin')}
-                  className="text-sm font-semibold text-[#7A48A0] hover:underline cursor-pointer"
+                  className="text-sm font-semibold text-[#72019c] hover:underline cursor-pointer"
                 >
                   Ir al Canal Reservado de Denuncia Ley Karin →
                 </button>
@@ -422,7 +444,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           </div>
           <aside className="lg:col-span-4 space-y-5">
             <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-4">
-              <h2 className="font-display font-bold text-lg text-[#662D91] hc-text">
+              <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">
                 Indicaciones previas a tu cita
               </h2>
               <ul className="space-y-2.5 text-sm text-[#4A5568] hc-muted">
@@ -477,64 +499,53 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
     return (
       <div>
         <PageBanner
-          section="Municipio · Gobierno Local"
-          title="Honorable Concejo Municipal de Conchalí"
-          subtitle="Conoce a las concejalas, concejales, comisiones de trabajo y horarios de atención a la comunidad."
+          section="Municipalidad · Concejo Municipal"
+          title="Concejales"
+          subtitle="Conoce a las concejalas y concejales de Conchalí."
           onBack={() => onNavigate('inicio')}
+          compact
         />
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 space-y-6">
-          <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-[#F4F6F9] hc-surface border-b border-[#DDE3EA] text-sm font-bold text-[#662D91] hc-text">
-                  <th className="py-3.5 px-5">Autoridad</th>
-                  <th className="py-3.5 px-5">Cargo</th>
-                  <th className="py-3.5 px-5">Comisión Principal</th>
-                  <th className="py-3.5 px-5">Atención Vecinal</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#DDE3EA] text-[15px]">
-                {CONCEJO_MEMBERS.map((m) => (
-                  <tr key={m.name} className="hover:bg-[#F4F6F9]/60">
-                    <td className="py-4 px-5 font-semibold text-[#662D91] hc-text">{m.name}</td>
-                    <td className="py-4 px-5 text-[#4A5568] hc-muted">{m.role}</td>
-                    <td className="py-4 px-5 text-[#1A2332] hc-text">{m.commission}</td>
-                    <td className="py-4 px-5 text-[#4A5568] hc-muted">{m.schedule}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <ConcejalesView />
+      </div>
+    );
+  }
+
+  if (pageId === 'municipio-cosoc') {
+    return (
+      <div>
+        <PageBanner
+          section="Municipalidad · Participación Ciudadana"
+          title="COSOC Conchalí"
+          subtitle="Consejo Comunal de Organizaciones de la Sociedad Civil"
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <CosocView />
+      </div>
+    );
+  }
+
+  if (pageId === 'municipio-alcaldia') {
+    return (
+      <div>
+        <PageBanner
+          section="Municipalidad · Alcaldía"
+          title="Alcalde"
+          subtitle="El compromiso de esta alcaldía es mantener una gestión abierta, cercana y comprometida con la comunidad."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <AlcaldeView />
       </div>
     );
   }
 
   if (
-    pageId === 'municipio-alcaldia' ||
     pageId === 'municipio-organigrama' ||
     pageId === 'municipio-cuenta-publica' ||
     pageId === 'municipio-plan-regulador'
   ) {
     const infoMap = {
-      'municipio-alcaldia': {
-        title: 'Alcaldía de Conchalí',
-        subtitle: 'Conducción estratégica municipal, audiencias ciudadanas y coordinación de direcciones comunales.',
-        cards: [
-          {
-            h: 'Gestión de Cercanía y Terreno',
-            p: 'La Alcaldía coordina semanalmente operativos barriales junto a Juntas de Vecinos, priorizando seguridad preventiva 1425, luminarias LED y mantención de plazas.',
-          },
-          {
-            h: 'Audiencias Ciudadanas (Ley de Lobby)',
-            p: 'Las vecinas, vecinos y organizaciones sociales pueden solicitar audiencia formal con el Alcalde a través de Secretaría Municipal o el Portal de Lobby.',
-          },
-          {
-            h: 'Ubicación de Gabinete',
-            p: 'Edificio Consistorial · Av. Independencia 3499, Piso 2 · Atención de lunes a viernes de 08:30 a 14:00 hrs.',
-          },
-        ],
-      },
       'municipio-organigrama': {
         title: 'Organigrama Municipal',
         subtitle: 'Estructura orgánica vigente conforme a la Ley N° 18.695 Orgánica Constitucional de Municipalidades.',
@@ -602,8 +613,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
           {infoMap.cards.map((c) => (
             <div key={c.h} className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-2.5">
-              <Building2 className="w-6 h-6 text-[#7A48A0]" aria-hidden="true" />
-              <h2 className="font-display font-bold text-lg text-[#662D91] hc-text">{c.h}</h2>
+              <Building2 className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
+              <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">{c.h}</h2>
               <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">{c.p}</p>
             </div>
           ))}
@@ -644,7 +655,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
               <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-4">
                 <div className="flex items-center gap-2.5">
                   <Briefcase className="w-6 h-6 text-[#237A3B]" aria-hidden="true" />
-                  <h2 className="font-display font-bold text-xl text-[#662D91] hc-text">
+                  <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
                     Ofertas Laborales Vigentes en la Zona Norte
                   </h2>
                 </div>
@@ -656,7 +667,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                   ].map((job) => (
                     <div key={job.cargo} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-[#662D91] hc-text">{job.cargo}</p>
+                        <p className="font-semibold text-[#72019c] hc-text">{job.cargo}</p>
                         <p className="text-sm text-[#4A5568] hc-muted">{job.jornada} · {job.vacantes}</p>
                       </div>
                       <button
@@ -674,7 +685,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
 
             {pageId === 'servicios-rsh' && (
               <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
-                <h2 className="font-display font-bold text-xl text-[#662D91] hc-text">
+                <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
                   Actualización y Trámites del Registro Social de Hogares
                 </h2>
                 <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">
@@ -709,7 +720,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                   className="w-full h-64 object-cover"
                 />
                 <div className="p-6 sm:p-8 space-y-4">
-                  <h2 className="font-display font-bold text-xl text-[#662D91] hc-text">
+                  <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
                     Red de Atención Primaria de Salud (CESFAM) y Farmacia Popular
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
@@ -720,7 +731,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                       { name: 'CESFAM Dr. Alberto Bachelet', dir: 'Av. La Palmilla 3780 · Horario 08:00 a 20:00 hrs' },
                     ].map((c) => (
                       <div key={c.name} className="p-4 rounded-lg bg-[#F4F6F9] hc-surface border border-[#DDE3EA]">
-                        <p className="font-bold text-[#662D91] hc-text">{c.name}</p>
+                        <p className="font-bold text-[#72019c] hc-text">{c.name}</p>
                         <p className="text-[#4A5568] hc-muted mt-1">{c.dir}</p>
                       </div>
                     ))}
@@ -731,8 +742,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
 
             {(pageId === 'servicios-dideco' || pageId === 'servicios-adulto-mayor') && (
               <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
-                <Users className="w-7 h-7 text-[#7A48A0]" aria-hidden="true" />
-                <h2 className="font-display font-bold text-xl text-[#662D91] hc-text">
+                <Users className="w-7 h-7 text-[#72019c]" aria-hidden="true" />
+                <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
                   {pageId === 'servicios-dideco'
                     ? 'Programas Sociales y Atención Vecinal DIDECO'
                     : 'Acompañamiento Integral para Personas Mayores'}
@@ -748,7 +759,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
 
           <aside className="lg:col-span-4 space-y-4">
             <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-3">
-              <h3 className="font-display font-bold text-lg text-[#662D91] hc-text">
+              <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">
                 Sede Central DIDECO
               </h3>
               <p className="text-sm text-[#4A5568] hc-muted">
@@ -763,7 +774,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('servicios-veterinaria')}
-                className="w-full mt-2 px-4 py-2.5 rounded-lg bg-[#662D91] text-white font-semibold text-sm cursor-pointer hc-btn-primary"
+                className="w-full mt-2 px-4 py-2.5 rounded-lg bg-[#72019c] text-white font-semibold text-sm cursor-pointer hc-btn-primary"
               >
                 Ir a Hora Veterinaria
               </button>
@@ -810,8 +821,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
               />
             </div>
             <div className="lg:col-span-6 space-y-4">
-              <BookOpen className="w-7 h-7 text-[#7A48A0]" aria-hidden="true" />
-              <h2 className="font-display font-bold text-2xl text-[#662D91] hc-text">
+              <BookOpen className="w-7 h-7 text-[#72019c]" aria-hidden="true" />
+              <h2 className="font-display font-bold text-2xl text-[#72019c] hc-text">
                 {isDeporte
                   ? 'Infraestructura Deportiva y Piscina Temperada'
                   : 'Programación Cultural y Préstamo de Libros'}
@@ -827,12 +838,12 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                     key={w.id}
                     type="button"
                     onClick={() => onSelectWorkshop(w)}
-                    className="p-4 rounded-xl border border-[#DDE3EA] bg-[#F4F6F9] hover:border-[#7A48A0] text-left cursor-pointer"
+                    className="p-4 rounded-xl border border-[#DDE3EA] bg-[#F4F6F9] hover:border-[#72019c] text-left cursor-pointer"
                   >
-                    <p className="text-xs font-bold text-[#7A48A0]">
+                    <p className="text-xs font-bold text-[#72019c]">
                       {w.day} {w.month} · {w.time}
                     </p>
-                    <p className="font-bold text-sm text-[#662D91] hc-text mt-1">{w.title}</p>
+                    <p className="font-bold text-sm text-[#72019c] hc-text mt-1">{w.title}</p>
                     <p className="text-xs text-[#237A3B] font-semibold mt-2">Inscribirme ahora →</p>
                   </button>
                 ))}
@@ -887,8 +898,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           ].map((item) => (
             <div key={item.title} className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <ShieldCheck className="w-6 h-6 text-[#7A48A0]" aria-hidden="true" />
-                <h2 className="font-display font-bold text-lg text-[#662D91] hc-text">{item.title}</h2>
+                <ShieldCheck className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
+                <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">{item.title}</h2>
                 <p className="text-[15px] text-[#4A5568] hc-muted">{item.desc}</p>
               </div>
               <button
@@ -901,7 +912,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                     description: item.desc,
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#662D91] text-white font-semibold text-sm cursor-pointer hc-btn-primary"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#72019c] text-white font-semibold text-sm cursor-pointer hc-btn-primary"
               >
                 <span>Acceder al portal oficial</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -924,8 +935,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
       />
       <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#662D91] hc-text">
-            <Layers className="w-5 h-5 text-[#7A48A0]" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[#72019c] hc-text">
+            <Layers className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
             <h2 className="font-display font-bold text-lg">1. Tema Base, FSE y Rendimiento</h2>
           </div>
           <ul className="space-y-2 text-[15px] text-[#4A5568] hc-muted">
@@ -936,8 +947,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
         </div>
 
         <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#662D91] hc-text">
-            <FileCheck2 className="w-5 h-5 text-[#7A48A0]" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[#72019c] hc-text">
+            <FileCheck2 className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
             <h2 className="font-display font-bold text-lg">2. Custom Post Types y Formularios</h2>
           </div>
           <ul className="space-y-2 text-[15px] text-[#4A5568] hc-muted">
