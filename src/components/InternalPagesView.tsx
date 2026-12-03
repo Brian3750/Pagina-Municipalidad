@@ -33,6 +33,7 @@ import { AlcaldeView } from './AlcaldeView';
 import { ConcejalesView } from './ConcejalesView';
 import { CosocView } from './CosocView';
 import { JuzgadoPoliciaLocalView } from './JuzgadoPoliciaLocalView';
+import { AsistenciaSocialView } from './AsistenciaSocialView';
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -483,6 +484,20 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   }
 
   // 6. MUNICIPIO SUB-PÁGINAS
+  if (pageId === 'municipio-concursos-publicos') {
+    return (
+      <div>
+        <PageBanner
+          section="Municipalidad"
+          title="Concursos Públicos"
+          subtitle=""
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+      </div>
+    );
+  }
+
   if (pageId === 'municipio-juzgado-policia-local') {
     return (
       <div>
@@ -679,6 +694,35 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   }
 
   // 7. SERVICIOS A LA COMUNIDAD (DIDECO, RSH, OMIL, ADULTO MAYOR, SALUD Y EDUCACIÓN)
+  if (pageId === 'servicios-ayudas-sociales') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · DIDECO"
+          title="Ayudas Sociales"
+          subtitle=""
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-asistencia-social') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · DIDECO"
+          title="Asistencia Social"
+          subtitle="Conoce los beneficios sociales, requisitos y vías de atención disponibles para vecinas y vecinos de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <AsistenciaSocialView />
+      </div>
+    );
+  }
+
   if (
     pageId === 'servicios-dideco' ||
     pageId === 'servicios-rsh' ||

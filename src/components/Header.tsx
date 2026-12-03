@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { ExternalRedirectTarget, PageId } from '../types/portal';
 import { MunicipalShield } from './MunicipalShield';
+import { backIn } from 'motion';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -30,7 +31,7 @@ interface HeaderProps {
   onToggleHighContrast: () => void;
 }
 
-type DropdownKey = 'municipio' | 'tramites' | 'servicios' | 'cultura' | null;
+type DropdownKey = 'municipio' | 'sociales' | 'tramites' | 'servicios' | 'cultura' | null;
 
 type MunicipalityLink = { label: string } & (
   | { pageId: PageId; url?: never }
@@ -41,7 +42,7 @@ type MunicipalityLink = { label: string } & (
 const MUNICIPALITY_LINKS = [
   { label: 'Alcalde', pageId: 'municipio-alcaldia' },
   { label: 'Concejales', pageId: 'municipio-concejo' },
-  { label: 'Concursos Públicos', disabled: true },
+  { label: 'Concursos Públicos', pageId: 'municipio-concursos-publicos' },
   { label: 'COSOC Conchalí', pageId: 'municipio-cosoc' },
   { label: 'Dependencias Municipales', pageId: 'municipio-dependencias' },
   { label: 'Juzgado Policía Local', pageId: 'municipio-juzgado-policia-local' },
@@ -260,7 +261,7 @@ export const Header: React.FC<HeaderProps> = ({
             {openDropdown === 'municipio' && (
               <div className="absolute left-0 top-full mt-1 w-72 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
                 {MUNICIPALITY_LINKS.map((item) => (
-                  item.disabled ? (
+                  'disabled' in item && item.disabled ? (
                     <button
                       key={item.label}
                       type="button"
@@ -290,6 +291,41 @@ export const Header: React.FC<HeaderProps> = ({
                     </a>
                   )
                 ))}
+              </div>
+            )}
+          </div>
+
+          {/* Dropdown Servicios Sociales */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => toggleDropdown('sociales')}
+              aria-expanded={openDropdown === 'sociales'}
+              className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
+                currentPage === 'servicios-ayudas-sociales' || currentPage === 'servicios-asistencia-social'
+                  ? 'text-[#72019c] border-[#72019c] hc-link'
+                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
+              }`}
+            >
+              <span>Servicios Sociales</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'sociales' ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+            {openDropdown === 'sociales' && (
+              <div className="absolute left-0 top-full mt-1 w-80 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
+                <button
+                  type="button"
+                  onClick={() => go('servicios-ayudas-sociales')}
+                  className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  Ayudas Sociales
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('servicios-asistencia-social')}
+                  className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  Asistencia Social
+                </button>
               </div>
             )}
           </div>
@@ -421,6 +457,7 @@ export const Header: React.FC<HeaderProps> = ({
                   { id: 'servicios-veterinaria' as PageId, label: 'Atención Veterinaria / Zoonosis' },
                   { id: 'servicios-adulto-mayor' as PageId, label: 'Programa Adulto Mayor' },
                   { id: 'servicios-salud-educacion' as PageId, label: 'Salud (CESFAM) y Educación' },
+                    
                 ].map((item) => (
                   <button
                     key={item.id}
@@ -578,7 +615,7 @@ export const Header: React.FC<HeaderProps> = ({
             {mobileSection === 'municipio' && (
               <div className="pl-4 pb-3 space-y-1">
                 {MUNICIPALITY_LINKS.map((item) => (
-                  item.disabled ? (
+                  'disabled' in item && item.disabled ? (
                     <button
                       key={item.label}
                       type="button"
@@ -615,6 +652,36 @@ export const Header: React.FC<HeaderProps> = ({
                     </a>
                   )
                 ))}
+              </div>
+            )}
+          </div>
+
+          {/* Acordeón Servicios Sociales */}
+          <div className="border-b border-[#DDE3EA]">
+            <button
+              type="button"
+              onClick={() => setMobileSection((s) => (s === 'sociales' ? null : 'sociales'))}
+              className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
+            >
+              <span>Servicios Sociales</span>
+              <ChevronDown className={`w-5 h-5 ${mobileSection === 'sociales' ? 'rotate-180' : ''}`} />
+            </button>
+            {mobileSection === 'sociales' && (
+              <div className="pl-4 pb-3 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => go('servicios-ayudas-sociales')}
+                  className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  Ayudas Sociales
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('servicios-asistencia-social')}
+                  className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  Asistencia Social
+                </button>
               </div>
             )}
           </div>

@@ -37,7 +37,7 @@ const COSOC_MEMBERS = [
     image: christianRealImage,
   },
   {
-    name: 'Delia Suárez Valdivia',
+    name: 'Delia Suárez Valdivia', 
     organization: 'Social y cultural Artesanos y Emprendedores de Conchalí',
     image: deliaSuarezImage,
   },
