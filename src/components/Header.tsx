@@ -43,8 +43,8 @@ const MUNICIPALITY_LINKS = [
   { label: 'Concejales', pageId: 'municipio-concejo' },
   { label: 'Concursos Públicos', disabled: true },
   { label: 'COSOC Conchalí', pageId: 'municipio-cosoc' },
-  { label: 'Dependencias Municipales', url: 'https://conchali.cl/dependencias-municipales/' },
-  { label: 'Juzgado Policía Local', url: 'https://conchali.cl/juzgado-policia-local/' },
+  { label: 'Dependencias Municipales', pageId: 'municipio-dependencias' },
+  { label: 'Juzgado Policía Local', pageId: 'municipio-juzgado-policia-local' },
   { label: 'Registro Civil Conchalí', url: 'https://www.registrocivil.cl/' },
 ] satisfies MunicipalityLink[];
 

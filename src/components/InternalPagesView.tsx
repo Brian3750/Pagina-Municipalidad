@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import {
   DEPORTE_POLI_IMAGE,
+  DEPENDENCIAS_IMAGE,
   NEWS_CULTURA_IMAGE,
   NEWS_SALUD_IMAGE,
   TRAMITES_DATA,
@@ -31,6 +32,7 @@ import { TramiteIcon } from './MunicipalShield';
 import { AlcaldeView } from './AlcaldeView';
 import { ConcejalesView } from './ConcejalesView';
 import { CosocView } from './CosocView';
+import { JuzgadoPoliciaLocalView } from './JuzgadoPoliciaLocalView';
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -481,15 +483,68 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   }
 
   // 6. MUNICIPIO SUB-PÁGINAS
+  if (pageId === 'municipio-juzgado-policia-local') {
+    return (
+      <div>
+        <PageBanner
+          section="Municipalidad · Justicia Local"
+          title="Juzgado de Policía Local"
+          subtitle="Información de atención, notificaciones y trámites del Juzgado de Policía Local de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <JuzgadoPoliciaLocalView />
+      </div>
+    );
+  }
+
   if (pageId === 'municipio-dependencias') {
     return (
       <div>
         <PageBanner
-          section="Municipio · Presencia Territorial"
-          title="Dependencias Municipales de Conchalí"
-          subtitle="Direcciones exactas, teléfonos de atención y horarios de funcionamiento de nuestras cinco sedes comunales."
+          section="Municipalidad · Nuestras instalaciones"
+          title="Dependencias Municipales"
+          subtitle="Explora nuestras instalaciones municipales en Conchalí y conoce los espacios al servicio de nuestra comunidad."
           onBack={() => onNavigate('inicio')}
+          compact
         />
+        <section className="max-w-[1280px] mx-auto px-4 lg:px-6 py-8 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="space-y-5">
+              <div>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#72019c] hc-text mb-2">
+                  Explora nuestras instalaciones municipales en Conchalí
+                </h2>
+                <p className="font-semibold text-[#72019c] hc-text">
+                  ¡Bienvenido a nuestro vibrante enclave municipal en Conchalí!
+                </p>
+              </div>
+              <p className="text-base text-[#4A5568] hc-muted leading-relaxed">
+                Descubre la diversidad de servicios y espacios que ofrecemos para el beneficio de nuestra comunidad.
+              </p>
+              <p className="text-base text-[#4A5568] hc-muted leading-relaxed">
+                Nuestras instalaciones municipales definen la vida comunitaria en Conchalí, que se configura a partir del imponente Edificio Consistorial, donde se albergan oficinas claves de la Administración municipal, hasta la Biblioteca Pública Municipal, un espacio inclusivo que fomenta la lectura y la diversidad cultural.
+              </p>
+              <p className="text-base text-[#4A5568] hc-muted leading-relaxed">
+                Junto a la Biblioteca podrás descubrir el Centro Cultural Leganés, espacio en que se promueve el desarrollo cultural comunal, apoyando a artistas locales y formando audiencias. A su vez, nuestra Área de Cultura se extiende a los 7 Barrios, enriqueciendo la vida cultural con diversas actividades artísticas.
+              </p>
+              <p className="text-base text-[#4A5568] hc-muted leading-relaxed">
+                Para los amantes del deporte, el Polideportivo de Conchalí ofrece instalaciones de primer nivel, mientras que el Balneario y Gimnasio Municipal te invitan a disfrutar de piscinas, gimnasio, canchas y espacios recreativos.
+              </p>
+              <p className="text-base text-[#4A5568] hc-muted leading-relaxed">
+                Explora otros centros cruciales como el Edificio Sagitario DIDECO, comprometido con el bienestar social, y el Edificio Dorsal, que gestiona aspectos financieros y administrativos. En cada edificio, nuestra comunidad florece y se fortalece.
+              </p>
+              <p className="font-semibold text-[#72019c] hc-text">
+                ¡Bienvenido a la esencia de Conchalí!
+              </p>
+            </div>
+            <img
+              src={DEPENDENCIAS_IMAGE}
+              alt="Instalaciones municipales de la comuna de Conchalí"
+              className="w-full aspect-[4/3] object-cover rounded-xl border border-[#DDE3EA] hover:border-[#72019c] transition-colors shadow-lg"
+            />
+          </div>
+        </section>
         <DependenciesMap onNavigate={onNavigate} />
       </div>
     );

@@ -20,12 +20,14 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
     filtered.find((d) => d.id === selectedId) || filtered[0] || DEPENDENCIES_DATA[0];
 
   const filterTabs: { id: 'all' | MunicipalDependency['type']; label: string }[] = [
-    { id: 'all', label: 'Todas las sedes (5)' },
+    { id: 'all', label: `Todas las sedes (${DEPENDENCIES_DATA.length})` },
     { id: 'consistorial', label: 'Consistorial' },
-    { id: 'transito', label: 'Tránsito y Obras' },
-    { id: 'social', label: 'DIDECO Social' },
-    { id: 'seguridad', label: 'Seguridad 1425' },
+    { id: 'transito', label: 'Dorsal y Registro Civil' },
+    { id: 'social', label: 'DIDECO y Social' },
+    { id: 'seguridad', label: 'Seguridad Pública' },
+    { id: 'cultura', label: 'Cultura' },
     { id: 'deporte', label: 'Deporte' },
+    { id: 'aseo', label: 'Aseo y Ornato' },
   ];
 
   return (
@@ -43,7 +45,7 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
               Mapa de Dependencias Municipales y Horarios de Atención
             </h2>
             <p className="text-base text-[#4A5568] hc-muted mt-2">
-              Selecciona una sede en el plano comunal o filtra por área para revisar dirección exacta, teléfonos y líneas de Metro cercanas.
+              Selecciona un marcador o una sede para consultar su descripción, dirección, horario y teléfono de atención.
             </p>
           </div>
 
@@ -177,8 +179,9 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
               </svg>
 
               {/* Marcadores Interactivos sobre el plano */}
-              {filtered.map((dep, idx) => {
+              {filtered.map((dep) => {
                 const isSelected = dep.id === selected.id;
+                const markerNumber = DEPENDENCIES_DATA.indexOf(dep) + 1;
                 return (
                   <button
                     key={dep.id}
@@ -190,21 +193,21 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
                     }}
                     aria-pressed={isSelected}
                     aria-label={`Seleccionar ${dep.shortName} en ${dep.address}`}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-semibold text-xs transition-transform cursor-pointer shadow-md ${
+                    title={dep.shortName}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-full font-semibold text-xs transition-transform cursor-pointer shadow-md ${
                       isSelected
                         ? 'bg-[#237A3B] text-white scale-105 z-20 ring-2 ring-white'
                         : 'bg-[#72019c] text-white hover:bg-[#72019c] z-10'
                     }`}
                   >
-                    <span className="font-mono-tabular font-bold">{idx + 1}.</span>
-                    <span className="whitespace-nowrap">{dep.shortName}</span>
+                    <span className="font-mono-tabular font-bold">{markerNumber}</span>
                   </button>
                 );
               })}
             </div>
 
             {/* Lista rápida inferior */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mt-4">
               {DEPENDENCIES_DATA.map((dep, idx) => {
                 const isSelected = dep.id === selected.id;
                 return (
@@ -222,7 +225,7 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
                     }`}
                   >
                     <span className="block text-[11px] font-mono-tabular font-bold text-[#72019c]">
-                      Sede 0{idx + 1}
+                      Sede {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span className="block text-xs font-semibold truncate text-[#72019c] hc-text">
                       {dep.shortName}
@@ -238,12 +241,18 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
             <div className="space-y-5">
               <div>
                 <p className="text-xs font-semibold text-[#72019c] mb-1">
-                  Dependencia Municipal Seleccionada
+                  Dependencia Municipal Seleccionada · Sede {String(DEPENDENCIES_DATA.indexOf(selected) + 1).padStart(2, '0')}
                 </p>
                 <h3 className="font-display font-bold text-xl text-[#72019c] hc-text">
                   {selected.name}
                 </h3>
               </div>
+
+              {selected.description && (
+                <p className="text-sm text-[#4A5568] hc-muted leading-relaxed">
+                  {selected.description}
+                </p>
+              )}
 
               <div className="space-y-3 pt-2 border-t border-[#DDE3EA] text-[15px]">
                 <div className="flex items-start gap-3">
@@ -273,28 +282,32 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <TrainFront className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="font-semibold text-[#72019c] hc-text">Acceso Transporte Público</p>
-                    <p className="text-[#4A5568] hc-muted">{selected.metroAccess}</p>
+                {selected.metroAccess && (
+                  <div className="flex items-start gap-3">
+                    <TrainFront className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-[#72019c] hc-text">Acceso Transporte Público</p>
+                      <p className="text-[#4A5568] hc-muted">{selected.metroAccess}</p>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
-              <div className="pt-3 border-t border-[#DDE3EA]">
-                <p className="font-display font-bold text-sm text-[#72019c] hc-text mb-2">
-                  Trámites y unidades en esta sede:
-                </p>
-                <ul className="space-y-1.5 text-sm text-[#4A5568] hc-muted">
-                  {selected.services.map((srv) => (
-                    <li key={srv} className="flex items-start gap-2">
-                      <span className="text-[#237A3B] font-bold" aria-hidden="true">•</span>
-                      <span>{srv}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {selected.services.length > 0 && (
+                <div className="pt-3 border-t border-[#DDE3EA]">
+                  <p className="font-display font-bold text-sm text-[#72019c] hc-text mb-2">
+                    Unidades y servicios:
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-[#4A5568] hc-muted">
+                    {selected.services.map((srv) => (
+                      <li key={srv} className="flex items-start gap-2">
+                        <span className="text-[#237A3B] font-bold" aria-hidden="true">•</span>
+                        <span>{srv}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             <div className="pt-6 mt-6 border-t border-[#DDE3EA] flex flex-wrap gap-3">

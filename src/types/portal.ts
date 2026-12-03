@@ -5,6 +5,7 @@ export type PageId =
   | 'municipio-cosoc'
   | 'municipio-organigrama'
   | 'municipio-dependencias'
+  | 'municipio-juzgado-policia-local'
   | 'municipio-cuenta-publica'
   | 'municipio-plan-regulador'
   | 'tramites-circulacion'
@@ -96,9 +97,10 @@ export interface MunicipalDependency {
   phone: string;
   emergencyPhone?: string;
   services: string[];
-  metroAccess: string;
+  metroAccess?: string;
   mapCoords: { x: number; y: number };
-  type: 'consistorial' | 'transito' | 'social' | 'seguridad' | 'deporte';
+  description?: string;
+  type: 'consistorial' | 'transito' | 'social' | 'seguridad' | 'cultura' | 'deporte' | 'aseo';
 }
 
 export interface ExternalRedirectTarget {
