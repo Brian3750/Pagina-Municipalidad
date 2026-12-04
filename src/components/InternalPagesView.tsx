@@ -38,6 +38,8 @@ import { FondosMunicipalesView } from './FondosMunicipalesView';
 import { AdultoMayorView } from './AdultoMayorView';
 import { TurismoFamiliarView } from './TurismoFamiliarView';
 import { InclusionSocialView } from './InclusionSocialView';
+import { SubsidioAguaPotableView } from './SubsidioAguaPotableView';
+import { OfertasTrabajoView } from './OfertasTrabajoView';
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -820,6 +822,36 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           compact
         />
         <InclusionSocialView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-subsidio-agua-potable') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Apoyo social"
+          title="Subsidio Agua Potable"
+          subtitle="Información sobre este apoyo económico para cuentas de agua potable y servicios sanitarios."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <SubsidioAguaPotableView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-ofertas-trabajo') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Laboral"
+          title="Ofertas de Trabajo"
+          subtitle="Oportunidades laborales abiertas para personas que cumplan los requisitos de cada convocatoria."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <OfertasTrabajoView />
       </div>
     );
   }

@@ -30,6 +30,8 @@ export type PageId =
   | 'servicios-adulto-mayor'
   | 'servicios-turismo-familiar'
   | 'servicios-inclusion-social'
+  | 'servicios-subsidio-agua-potable'
+  | 'servicios-ofertas-trabajo'
   | 'servicios-salud-educacion'
   | 'cultura-biblioteca'
   | 'cultura-leganes'
