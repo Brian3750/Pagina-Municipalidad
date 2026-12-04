@@ -61,18 +61,28 @@ export const Header: React.FC<HeaderProps> = ({
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
+  const [organizationsOpen, setOrganizationsOpen] = useState(false);
+  const [mobileOrganizationsOpen, setMobileOrganizationsOpen] = useState(false);
+  const [assistanceOpen, setAssistanceOpen] = useState(false);
+  const [mobileAssistanceOpen, setMobileAssistanceOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
+        setOrganizationsOpen(false);
+        setAssistanceOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenDropdown(null);
         setMobileOpen(false);
+        setOrganizationsOpen(false);
+        setMobileOrganizationsOpen(false);
+        setAssistanceOpen(false);
+        setMobileAssistanceOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -86,6 +96,10 @@ export const Header: React.FC<HeaderProps> = ({
   const go = (page: PageId) => {
     setOpenDropdown(null);
     setMobileOpen(false);
+    setOrganizationsOpen(false);
+    setMobileOrganizationsOpen(false);
+    setAssistanceOpen(false);
+    setMobileAssistanceOpen(false);
     onNavigate(page);
   };
 
@@ -302,7 +316,16 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => toggleDropdown('sociales')}
               aria-expanded={openDropdown === 'sociales'}
               className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
-                currentPage === 'servicios-ayudas-sociales' || currentPage === 'servicios-asistencia-social'
+                currentPage === 'servicios-ayudas-sociales' ||
+                currentPage === 'servicios-asistencia-social' ||
+                currentPage === 'servicios-pension-invalidez' ||
+                currentPage === 'servicios-suf' ||
+                currentPage === 'servicios-beca-escolar' ||
+                currentPage === 'servicios-beca-educacion-superior' ||
+                currentPage === 'servicios-fondos-concursables' ||
+                currentPage === 'servicios-adulto-mayor' ||
+                currentPage === 'servicios-turismo-familiar' ||
+                currentPage === 'servicios-inclusion-social'
                   ? 'text-[#72019c] border-[#72019c] hc-link'
                   : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
               }`}
@@ -319,12 +342,84 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   Ayudas Sociales
                 </button>
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={assistanceOpen}
+                    onClick={() => setAssistanceOpen((open) => !open)}
+                    className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                  >
+                    <span>Asistencia Social</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${assistanceOpen ? 'rotate-180' : '-rotate-90'}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {assistanceOpen && (
+                    <div className="border-l-2 border-[#72019c] ml-4">
+                      {[
+                        { id: 'servicios-pension-invalidez' as PageId, label: 'Pensión Básica por Invalidez' },
+                        { id: 'servicios-suf' as PageId, label: 'Subsidio Único Familiar' },
+                        { id: 'servicios-beca-escolar' as PageId, label: 'Beca Escolar' },
+                        { id: 'servicios-beca-educacion-superior' as PageId, label: 'Beca Educación Superior' },
+                      ].map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => go(item.id)}
+                          className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={organizationsOpen}
+                    onClick={() => setOrganizationsOpen((open) => !open)}
+                    className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                  >
+                    <span>Organizaciones Comunitarias</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${organizationsOpen ? 'rotate-180' : '-rotate-90'}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {organizationsOpen && (
+                    <div className="border-l-2 border-[#72019c] ml-4">
+                      <button
+                        type="button"
+                        onClick={() => go('servicios-fondos-concursables')}
+                        className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                      >
+                        Fondos Participativos
+                      </button>
+                    </div>
+                  )}
+                </div>
                 <button
                   type="button"
-                  onClick={() => go('servicios-asistencia-social')}
+                  onClick={() => go('servicios-adulto-mayor')}
                   className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
                 >
-                  Asistencia Social
+                  Adulto Mayor
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('servicios-turismo-familiar')}
+                  className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  Turismo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('servicios-inclusion-social')}
+                  className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  Inclusión Social
                 </button>
               </div>
             )}
@@ -677,10 +772,70 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => go('servicios-asistencia-social')}
+                  aria-expanded={mobileAssistanceOpen}
+                  onClick={() => setMobileAssistanceOpen((open) => !open)}
+                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Asistencia Social</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileAssistanceOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {mobileAssistanceOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-3">
+                    {[
+                      { id: 'servicios-pension-invalidez' as PageId, label: 'Pensión Básica por Invalidez' },
+                      { id: 'servicios-suf' as PageId, label: 'Subsidio Único Familiar' },
+                      { id: 'servicios-beca-escolar' as PageId, label: 'Beca Escolar' },
+                      { id: 'servicios-beca-educacion-superior' as PageId, label: 'Beca Educación Superior' },
+                    ].map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => go(item.id)}
+                        className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={mobileOrganizationsOpen}
+                  onClick={() => setMobileOrganizationsOpen((open) => !open)}
+                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Organizaciones Comunitarias</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileOrganizationsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {mobileOrganizationsOpen && (
+                  <button
+                    type="button"
+                    onClick={() => go('servicios-fondos-concursables')}
+                    className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                  >
+                    Fondos Participativos
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => go('servicios-adulto-mayor')}
                   className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
                 >
-                  Asistencia Social
+                  Adulto Mayor
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('servicios-turismo-familiar')}
+                  className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  Turismo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('servicios-inclusion-social')}
+                  className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  Inclusión Social
                 </button>
               </div>
             )}

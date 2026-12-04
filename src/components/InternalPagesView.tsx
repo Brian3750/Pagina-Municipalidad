@@ -33,7 +33,11 @@ import { AlcaldeView } from './AlcaldeView';
 import { ConcejalesView } from './ConcejalesView';
 import { CosocView } from './CosocView';
 import { JuzgadoPoliciaLocalView } from './JuzgadoPoliciaLocalView';
-import { AsistenciaSocialView } from './AsistenciaSocialView';
+import { AsistenciaSocialView, AssistanceSocialBenefit } from './AsistenciaSocialView';
+import { FondosMunicipalesView } from './FondosMunicipalesView';
+import { AdultoMayorView } from './AdultoMayorView';
+import { TurismoFamiliarView } from './TurismoFamiliarView';
+import { InclusionSocialView } from './InclusionSocialView';
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -89,6 +93,27 @@ const PageBanner: React.FC<{
   </div>
 );
 
+const ASSISTANCE_BENEFIT_PAGES: Partial<
+  Record<PageId, { title: string; benefit: AssistanceSocialBenefit }>
+> = {
+  'servicios-pension-invalidez': {
+    title: 'Pensión Básica por Invalidez',
+    benefit: 'pension-invalidez',
+  },
+  'servicios-suf': {
+    title: 'Subsidio Único Familiar',
+    benefit: 'suf',
+  },
+  'servicios-beca-escolar': {
+    title: 'Beca Escolar',
+    benefit: 'beca-escolar',
+  },
+  'servicios-beca-educacion-superior': {
+    title: 'Beca Educación Superior',
+    benefit: 'beca-educacion-superior',
+  },
+};
+
 export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   pageId,
   onNavigate,
@@ -113,6 +138,22 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
       return matchesCat && matchesQ;
     });
   }, [catalogCategory, catalogSearch]);
+
+  const assistanceBenefitPage = ASSISTANCE_BENEFIT_PAGES[pageId];
+  if (assistanceBenefitPage) {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Asistencia Social"
+          title={assistanceBenefitPage.title}
+          subtitle="Información y orientación del Departamento de Asistencia Social de DIDECO."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <AsistenciaSocialView benefit={assistanceBenefitPage.benefit} />
+      </div>
+    );
+  }
 
   // 1. PÁGINA CATÁLOGO COMPLETO DE TRÁMITES
   if (pageId === 'tramites-todos') {
@@ -723,11 +764,70 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
     );
   }
 
+  if (pageId === 'servicios-fondos-concursables') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Participación ciudadana"
+          title="Fondos Participativos"
+          subtitle="Conoce los fondos municipales disponibles para apoyar proyectos de organizaciones comunitarias de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <FondosMunicipalesView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-adulto-mayor') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · DIDECO"
+          title="Adulto Mayor"
+          subtitle="Programas, servicios y orientación para las personas mayores de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <AdultoMayorView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-turismo-familiar') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Turismo"
+          title="Turismo Familiar"
+          subtitle="Conoce el programa de turismo familiar y cómo postular desde Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <TurismoFamiliarView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-inclusion-social') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · DIDECO"
+          title="Inclusión Social"
+          subtitle="Orientación y apoyo para promover el respeto, la diversidad y la inclusión en Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <InclusionSocialView />
+      </div>
+    );
+  }
+
   if (
     pageId === 'servicios-dideco' ||
     pageId === 'servicios-rsh' ||
     pageId === 'servicios-omil' ||
-    pageId === 'servicios-adulto-mayor' ||
     pageId === 'servicios-salud-educacion'
   ) {
     return (
@@ -741,8 +841,6 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
               ? 'Registro Social de Hogares (RSH) en Conchalí'
               : pageId === 'servicios-omil'
               ? 'OMIL — Oficina Municipal de Intermediación Laboral'
-              : pageId === 'servicios-adulto-mayor'
-              ? 'Programa y Casa del Adulto Mayor'
               : 'Salud Primaria (CESFAM) y Educación Comunal'
           }
           subtitle="Programas sociales, acompañamiento familiar, intermediación laboral y red de salud y educación pública para vecinos de Conchalí."
@@ -839,18 +937,14 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
               </div>
             )}
 
-            {(pageId === 'servicios-dideco' || pageId === 'servicios-adulto-mayor') && (
+            {pageId === 'servicios-dideco' && (
               <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
                 <Users className="w-7 h-7 text-[#72019c]" aria-hidden="true" />
                 <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
-                  {pageId === 'servicios-dideco'
-                    ? 'Programas Sociales y Atención Vecinal DIDECO'
-                    : 'Acompañamiento Integral para Personas Mayores'}
+                  Programas Sociales y Atención Vecinal DIDECO
                 </h2>
                 <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">
-                  {pageId === 'servicios-dideco'
-                    ? 'DIDECO articula el acceso a subsidios estatales (SUF, Subsidio de Agua Potable, Pensión Garantizada Universal), asistencia social de emergencia, oficina de la vivienda, mujer, discapacidad e inclusión laboral.'
-                    : 'El Programa Adulto Mayor ofrece talleres de estimulación cognitiva, podología preventiva, clubes comunitarios, turismo social y acompañamiento preferente para exención de derechos de aseo.'}
+                  DIDECO articula el acceso a subsidios estatales (SUF, Subsidio de Agua Potable, Pensión Garantizada Universal), asistencia social de emergencia, oficina de la vivienda, mujer, discapacidad e inclusión laboral.
                 </p>
               </div>
             )}
