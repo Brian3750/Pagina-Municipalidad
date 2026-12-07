@@ -31,7 +31,8 @@ interface HeaderProps {
   onToggleHighContrast: () => void;
 }
 
-type DropdownKey = 'municipio' | 'sociales' | 'tramites' | 'servicios' | 'cultura' | null;
+type DropdownKey = 'municipio' | 'sociales' | 'tramites' | 'cultura' | null;
+type MobileSectionKey = DropdownKey | 'laboral' | 'mujer';
 
 type MunicipalityLink = { label: string } & (
   | { pageId: PageId; url?: never }
@@ -60,7 +61,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
+  const [mobileSection, setMobileSection] = useState<MobileSectionKey>(null);
   const [organizationsOpen, setOrganizationsOpen] = useState(false);
   const [mobileOrganizationsOpen, setMobileOrganizationsOpen] = useState(false);
   const [assistanceOpen, setAssistanceOpen] = useState(false);
@@ -69,6 +70,10 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileAyudasOpen, setMobileAyudasOpen] = useState(false);
   const [laboralOpen, setLaboralOpen] = useState(false);
   const [mobileLaboralOpen, setMobileLaboralOpen] = useState(false);
+  const [mujerOpen, setMujerOpen] = useState(false);
+  const [mobileMujerOpen, setMobileMujerOpen] = useState(false);
+  const [secretariaOpen, setSecretariaOpen] = useState(false);
+  const [mobileSecretariaOpen, setMobileSecretariaOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -79,6 +84,8 @@ export const Header: React.FC<HeaderProps> = ({
         setAssistanceOpen(false);
         setAyudasOpen(false);
         setLaboralOpen(false);
+        setMujerOpen(false);
+        setSecretariaOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -93,6 +100,10 @@ export const Header: React.FC<HeaderProps> = ({
         setMobileAyudasOpen(false);
         setLaboralOpen(false);
         setMobileLaboralOpen(false);
+        setMujerOpen(false);
+        setMobileMujerOpen(false);
+        setSecretariaOpen(false);
+        setMobileSecretariaOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -114,6 +125,10 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileAyudasOpen(false);
     setLaboralOpen(false);
     setMobileLaboralOpen(false);
+    setMujerOpen(false);
+    setMobileMujerOpen(false);
+    setSecretariaOpen(false);
+    setMobileSecretariaOpen(false);
     onNavigate(page);
   };
 
@@ -341,7 +356,14 @@ export const Header: React.FC<HeaderProps> = ({
                 currentPage === 'servicios-turismo-familiar' ||
                 currentPage === 'servicios-inclusion-social' ||
                 currentPage === 'servicios-subsidio-agua-potable' ||
-                currentPage === 'servicios-ofertas-trabajo'
+                currentPage === 'servicios-ofertas-trabajo' ||
+                currentPage === 'servicios-capacitacion' ||
+                currentPage === 'servicios-programa-4-a-7' ||
+                currentPage === 'servicios-mujeres-jefas-hogar' ||
+                currentPage === 'servicios-violencia-intrafamiliar' ||
+                currentPage === 'servicios-juventud' ||
+                currentPage === 'servicios-asuntos-religiosos' ||
+                currentPage === 'municipio-constitucion-organizaciones'
                   ? 'text-[#72019c] border-[#72019c] hc-link'
                   : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
               }`}
@@ -365,13 +387,6 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
                 {ayudasOpen && (
                   <div className="border-l-2 border-[#72019c] ml-4">
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-ayudas-sociales')}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                    >
-                      Información de Ayudas Sociales
-                    </button>
                     <div>
                       <button
                         type="button"
@@ -384,13 +399,6 @@ export const Header: React.FC<HeaderProps> = ({
                       </button>
                       {assistanceOpen && (
                         <div className="border-l-2 border-[#72019c] ml-4">
-                          <button
-                            type="button"
-                            onClick={() => go('servicios-asistencia-social')}
-                            className="block w-full text-left px-4 py-2.5 text-xs text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                          >
-                            Información de Asistencia Social
-                          </button>
                           {[
                             { id: 'servicios-pension-invalidez' as PageId, label: 'Pensión Básica por Invalidez' },
                             { id: 'servicios-suf' as PageId, label: 'Subsidio Único Familiar' },
@@ -446,28 +454,82 @@ export const Header: React.FC<HeaderProps> = ({
                         {item.label}
                       </button>
                     ))}
-                    <div>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={laboralOpen}
+                  onClick={() => setLaboralOpen((open) => !open)}
+                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  <span>Laboral</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${laboralOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                </button>
+                {laboralOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-4">
+                    <button
+                      type="button"
+                      onClick={() => go('servicios-ofertas-trabajo')}
+                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                    >
+                      Ofertas de Trabajo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go('servicios-capacitacion')}
+                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                    >
+                      Capacitaciones
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={mujerOpen}
+                  onClick={() => setMujerOpen((open) => !open)}
+                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  <span>Mujer</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mujerOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                </button>
+                {mujerOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-4">
+                    {[
+                      { id: 'servicios-programa-4-a-7' as PageId, label: 'Programa 4 a 7' },
+                      { id: 'servicios-mujeres-jefas-hogar' as PageId, label: 'Programa Mujeres Jefas de Hogar' },
+                      { id: 'servicios-violencia-intrafamiliar' as PageId, label: 'Violencia Intrafamiliar' },
+                      { id: 'servicios-juventud' as PageId, label: 'Juventud' },
+                      { id: 'servicios-asuntos-religiosos' as PageId, label: 'Asuntos Religiosos' },
+                    ].map((item) => (
                       <button
+                        key={item.id}
                         type="button"
-                        aria-expanded={laboralOpen}
-                        onClick={() => setLaboralOpen((open) => !open)}
-                        className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                        onClick={() => go(item.id)}
+                        className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
                       >
-                        <span>Laboral</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform ${laboralOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                        {item.label}
                       </button>
-                      {laboralOpen && (
-                        <div className="border-l-2 border-[#72019c] ml-4">
-                          <button
-                            type="button"
-                            onClick={() => go('servicios-ofertas-trabajo')}
-                            className="block w-full text-left px-4 py-2.5 text-xs text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                          >
-                            Ofertas de Trabajo
-                          </button>
-                        </div>
-                      )}
-                    </div>
+                    ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={secretariaOpen}
+                  onClick={() => setSecretariaOpen((open) => !open)}
+                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  <span>Secretaría Municipal</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${secretariaOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                </button>
+                {secretariaOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-4">
+                    <button
+                      type="button"
+                      onClick={() => go('municipio-constitucion-organizaciones')}
+                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                    >
+                      Constitución de Organizaciones
+                    </button>
                   </div>
                 )}
               </div>
@@ -489,7 +551,6 @@ export const Header: React.FC<HeaderProps> = ({
               <span>Trámites y Pagos</span>
               <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'tramites' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
-
             {openDropdown === 'tramites' && (
               <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-[680px] bg-white hc-card border border-[#DDE3EA] rounded-xl shadow-xl p-6 z-50">
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#DDE3EA]">
@@ -510,45 +571,14 @@ export const Header: React.FC<HeaderProps> = ({
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
-
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    {
-                      id: 'tramites-circulacion' as PageId,
-                      title: 'Permisos de Circulación',
-                      desc: 'Renovación anual, traslado y pagos online',
-                      icon: Car,
-                    },
-                    {
-                      id: 'tramites-patentes' as PageId,
-                      title: 'Patentes Comerciales',
-                      desc: 'Comerciales, industriales, alcoholes y PYME',
-                      icon: Store,
-                    },
-                    {
-                      id: 'tramites-aseo' as PageId,
-                      title: 'Derechos de Aseo',
-                      desc: 'Pago por rol SII y postulación a exención',
-                      icon: Trash2,
-                    },
-                    {
-                      id: 'tramites-tag' as PageId,
-                      title: 'Multas TAG',
-                      desc: 'Consulta empadronada y pago Juzgado Policía Local',
-                      icon: Receipt,
-                    },
-                    {
-                      id: 'tramites-licencia' as PageId,
-                      title: 'Licencias de Conducir',
-                      desc: 'Primera licencia, renovación y hora psicotécnico',
-                      icon: IdCard,
-                    },
-                    {
-                      id: 'tramites-residencia' as PageId,
-                      title: 'Certificado de Residencia',
-                      desc: 'Gestión con Junta de Vecinos y requisitos',
-                      icon: Home,
-                    },
+                    { id: 'tramites-circulacion' as PageId, title: 'Permisos de Circulación', desc: 'Renovación anual, traslado y pagos online', icon: Car },
+                    { id: 'tramites-patentes' as PageId, title: 'Patentes Comerciales', desc: 'Comerciales, industriales, alcoholes y PYME', icon: Store },
+                    { id: 'tramites-aseo' as PageId, title: 'Derechos de Aseo', desc: 'Pago por rol SII y postulación a exención', icon: Trash2 },
+                    { id: 'tramites-tag' as PageId, title: 'Multas TAG', desc: 'Consulta empadronada y pago Juzgado Policía Local', icon: Receipt },
+                    { id: 'tramites-licencia' as PageId, title: 'Licencias de Conducir', desc: 'Primera licencia, renovación y hora psicotécnico', icon: IdCard },
+                    { id: 'tramites-residencia' as PageId, title: 'Certificado de Residencia', desc: 'Gestión con Junta de Vecinos y requisitos', icon: Home },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
@@ -562,12 +592,8 @@ export const Header: React.FC<HeaderProps> = ({
                           <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
                         <div>
-                          <div className="font-semibold text-[15px] text-[#72019c] hc-text">
-                            {item.title}
-                          </div>
-                          <div className="text-[13px] text-[#4A5568] hc-muted leading-snug">
-                            {item.desc}
-                          </div>
+                          <div className="font-semibold text-[15px] text-[#72019c] hc-text">{item.title}</div>
+                          <div className="text-[13px] text-[#4A5568] hc-muted leading-snug">{item.desc}</div>
                         </div>
                       </button>
                     );
@@ -623,6 +649,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Contacto / OPIR
           </button>
+
         </nav>
 
         {/* Botón CTA Principal + Botón Menú Móvil */}
@@ -634,7 +661,6 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <span>Trámites en Línea</span>
           </button>
-
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -786,13 +812,6 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="border-l-2 border-[#72019c] ml-3">
                     <button
                       type="button"
-                      onClick={() => go('servicios-ayudas-sociales')}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      Información de Ayudas Sociales
-                    </button>
-                    <button
-                      type="button"
                       aria-expanded={mobileAssistanceOpen}
                       onClick={() => setMobileAssistanceOpen((open) => !open)}
                       className="w-full flex items-center justify-between text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
@@ -802,13 +821,6 @@ export const Header: React.FC<HeaderProps> = ({
                     </button>
                     {mobileAssistanceOpen && (
                       <div className="border-l-2 border-[#72019c] ml-3">
-                        <button
-                          type="button"
-                          onClick={() => go('servicios-asistencia-social')}
-                          className="block w-full text-left pl-4 py-2.5 text-xs text-[#4A5568] hc-muted"
-                        >
-                          Información de Asistencia Social
-                        </button>
                         {[
                           { id: 'servicios-pension-invalidez' as PageId, label: 'Pensión Básica por Invalidez' },
                           { id: 'servicios-suf' as PageId, label: 'Subsidio Único Familiar' },
@@ -859,36 +871,94 @@ export const Header: React.FC<HeaderProps> = ({
                         {item.label}
                       </button>
                     ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={mobileLaboralOpen}
+                  onClick={() => setMobileLaboralOpen((open) => !open)}
+                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Laboral</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileLaboralOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {mobileLaboralOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-3">
                     <button
                       type="button"
-                      aria-expanded={mobileLaboralOpen}
-                      onClick={() => setMobileLaboralOpen((open) => !open)}
-                      className="w-full flex items-center justify-between text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                      onClick={() => go('servicios-ofertas-trabajo')}
+                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
                     >
-                      <span>Laboral</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${mobileLaboralOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                      Ofertas de Trabajo
                     </button>
-                    {mobileLaboralOpen && (
+                    <button
+                      type="button"
+                      onClick={() => go('servicios-capacitacion')}
+                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                    >
+                      Capacitación
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={mobileMujerOpen}
+                  onClick={() => setMobileMujerOpen((open) => !open)}
+                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Mujer</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileMujerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {mobileMujerOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-3">
+                    {[
+                      { id: 'servicios-programa-4-a-7' as PageId, label: 'Programa 4 a 7' },
+                      { id: 'servicios-mujeres-jefas-hogar' as PageId, label: 'Programa Mujeres Jefas de Hogar' },
+                      { id: 'servicios-violencia-intrafamiliar' as PageId, label: 'Violencia Intrafamiliar' },
+                      { id: 'servicios-juventud' as PageId, label: 'Juventud' },
+                      { id: 'servicios-asuntos-religiosos' as PageId, label: 'Asuntos Religiosos' },
+                    ].map((item) => (
                       <button
+                        key={item.id}
                         type="button"
-                        onClick={() => go('servicios-ofertas-trabajo')}
-                        className="block w-full text-left pl-7 py-2.5 text-xs text-[#4A5568] hc-muted"
+                        onClick={() => go(item.id)}
+                        className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
                       >
-                        Ofertas de Trabajo
+                        {item.label}
                       </button>
-                    )}
+                    ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={mobileSecretariaOpen}
+                  onClick={() => setMobileSecretariaOpen((open) => !open)}
+                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Secretaría Municipal</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileSecretariaOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {mobileSecretariaOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-3">
+                    <button
+                      type="button"
+                      onClick={() => go('municipio-constitucion-organizaciones')}
+                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                    >
+                      Constitución de Organizaciones
+                    </button>
                   </div>
                 )}
               </div>
             )}
           </div>
 
-          {/* Acordeón Trámites */}
           <div className="border-b border-[#DDE3EA]">
             <button
               type="button"
-              onClick={() => setMobileSection((s) => (s === 'tramites' ? null : 'tramites'))}
+              onClick={() => setMobileSection((section) => (section === 'tramites' ? null : 'tramites'))}
               className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
+              aria-expanded={mobileSection === 'tramites'}
             >
               <span>Trámites y Pagos</span>
               <ChevronDown className={`w-5 h-5 ${mobileSection === 'tramites' ? 'rotate-180' : ''}`} />
@@ -916,12 +986,12 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* Acordeón Cultura y Deporte */}
           <div className="border-b border-[#DDE3EA]">
             <button
               type="button"
-              onClick={() => setMobileSection((s) => (s === 'cultura' ? null : 'cultura'))}
+              onClick={() => setMobileSection((section) => (section === 'cultura' ? null : 'cultura'))}
               className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
+              aria-expanded={mobileSection === 'cultura'}
             >
               <span>Cultura y Deporte</span>
               <ChevronDown className={`w-5 h-5 ${mobileSection === 'cultura' ? 'rotate-180' : ''}`} />

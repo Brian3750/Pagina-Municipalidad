@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Search,
   ArrowRight,
@@ -12,12 +12,13 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import {
-  HERO_IMAGE,
   NEWS_DATA,
   TRAMITES_DATA,
   WORKSHOPS_DATA,
 } from '../data/municipalData';
 import institutionalColorStrip from '../assets/images/institutional-color-strip.png';
+import activityDayImage from '../assets/images/dia-actividad-fisica-coresam.png';
+import dependenciesImage from '../assets/images/dependencias-municipales.png';
 import {
   ExternalRedirectTarget,
   NewsArticle,
@@ -27,6 +28,17 @@ import {
 } from '../types/portal';
 import { TramiteIcon } from './MunicipalShield';
 import { DependenciesMap } from './DependenciesMap';
+
+const HERO_SLIDES = [
+  {
+    src: activityDayImage,
+    alt: 'Niñas, niños y equipo municipal participan en una actividad deportiva en un gimnasio.',
+  },
+  {
+    src: dependenciesImage,
+    alt: 'Dependencias municipales de Conchalí.',
+  },
+];
 
 interface HomeViewProps {
   onNavigate: (page: PageId) => void;
@@ -44,6 +56,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [newsFilter, setNewsFilter] = useState<'Todas' | NewsArticle['category']>('Todas');
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setHeroSlide((currentSlide) => (currentSlide + 1) % HERO_SLIDES.length);
+    }, 3000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const featuredTramites = useMemo(
     () => TRAMITES_DATA.filter((t) => t.featured),
@@ -96,12 +117,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 1. HERO SECTION FUNCIONAL */}
       <section className="relative bg-[#72019c] text-white overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src={HERO_IMAGE}
-            alt="Centro Cívico y Plaza de la Ilustre Municipalidad de Conchalí"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center"
-          />
+          {HERO_SLIDES.map((slide, index) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              aria-hidden={index !== heroSlide}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+                index === heroSlide ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
           <div
             className="absolute inset-0 bg-gradient-to-r from-[#72019c]/95 via-[#72019c]/85 to-[#72019c]/55"
             aria-hidden="true"
@@ -244,6 +270,21 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   );
                 })}
               </div>
+            </div>
+
+            <div className="flex items-center gap-2 pt-1" role="group" aria-label="Imágenes destacadas">
+              {HERO_SLIDES.map((slide, index) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setHeroSlide(index)}
+                  aria-label={`Mostrar imagen ${index + 1}: ${slide.alt}`}
+                  aria-pressed={heroSlide === index}
+                  className={`h-2.5 rounded-full transition-all ${
+                    heroSlide === index ? 'w-8 bg-white' : 'w-2.5 bg-white/55 hover:bg-white/80'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>

@@ -40,6 +40,10 @@ import { TurismoFamiliarView } from './TurismoFamiliarView';
 import { InclusionSocialView } from './InclusionSocialView';
 import { SubsidioAguaPotableView } from './SubsidioAguaPotableView';
 import { OfertasTrabajoView } from './OfertasTrabajoView';
+import { CapacitacionView } from './CapacitacionView';
+import { MujeresJefasHogarView } from './MujeresJefasHogarView';
+import { ViolenciaIntrafamiliarView } from './ViolenciaIntrafamiliarView';
+import { ConstitucionOrganizacionesView } from './ConstitucionOrganizacionesView';
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -115,6 +119,37 @@ const ASSISTANCE_BENEFIT_PAGES: Partial<
     benefit: 'beca-educacion-superior',
   },
 };
+
+const Programa4a7View: React.FC = () => (
+  <section className="max-w-[1000px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-6">
+    <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
+      <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
+        ¿En qué consiste el Programa 4 a 7?
+      </h2>
+      <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">
+        El programa brinda apoyo al cuidado de niñas y niños después de la jornada escolar,
+        para facilitar que sus madres o cuidadoras puedan trabajar, buscar empleo o participar
+        en actividades de capacitación.
+      </p>
+    </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-2">
+        <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">A quién está dirigido</h3>
+        <p className="text-sm text-[#4A5568] hc-muted leading-relaxed">
+          Mujeres responsables del cuidado de niñas y niños en edad escolar que trabajan,
+          buscan empleo o participan en procesos de formación.
+        </p>
+      </div>
+      <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-2">
+        <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Postulación y orientación</h3>
+        <p className="text-sm text-[#4A5568] hc-muted leading-relaxed">
+          Los cupos, requisitos y fechas de inscripción pueden variar. Consulta la información
+          vigente y los establecimientos participantes directamente con DIDECO.
+        </p>
+      </div>
+    </div>
+  </section>
+);
 
 export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   pageId,
@@ -852,6 +887,95 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           compact
         />
         <OfertasTrabajoView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-capacitacion') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Laboral"
+          title="Capacitación"
+          subtitle="Cursos y talleres gratuitos de capacitación laboral para vecinos y vecinas de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <CapacitacionView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-programa-4-a-7') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Mujer"
+          title="Programa 4 a 7"
+          subtitle="Apoyo al cuidado de niñas y niños para acompañar el desarrollo laboral y formativo de las mujeres."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <Programa4a7View />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-mujeres-jefas-hogar') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Mujer"
+          title="Programa Mujeres Jefas de Hogar"
+          subtitle="Acompañamiento para fortalecer la autonomía y el desarrollo laboral de mujeres con responsabilidades familiares."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <MujeresJefasHogarView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-violencia-intrafamiliar') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Mujer"
+          title="Violencia Intrafamiliar"
+          subtitle="Orientación y acompañamiento confidencial para mujeres que viven o vivieron situaciones de violencia."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <ViolenciaIntrafamiliarView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-juventud' || pageId === 'servicios-asuntos-religiosos') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Mujer"
+          title={pageId === 'servicios-juventud' ? 'Juventud' : 'Asuntos Religiosos'}
+          subtitle=""
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+      </div>
+    );
+  }
+
+  if (pageId === 'municipio-constitucion-organizaciones') {
+    return (
+      <div>
+        <PageBanner
+          section="Secretaría Municipal"
+          title="Constitución de Organizaciones"
+          subtitle="Información sobre la obtención de personalidad jurídica para organizaciones comunitarias de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <ConstitucionOrganizacionesView />
       </div>
     );
   }
