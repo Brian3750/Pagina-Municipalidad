@@ -44,6 +44,9 @@ import { CapacitacionView } from './CapacitacionView';
 import { MujeresJefasHogarView } from './MujeresJefasHogarView';
 import { ViolenciaIntrafamiliarView } from './ViolenciaIntrafamiliarView';
 import { ConstitucionOrganizacionesView } from './ConstitucionOrganizacionesView';
+import { AtencionVeterinariaMunicipalView } from './AtencionVeterinariaMunicipalView';
+import { DesratizacionView } from './DesratizacionView';
+import { RecepcionOpirView } from './RecepcionOpirView';
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -976,6 +979,51 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           compact
         />
         <ConstitucionOrganizacionesView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-atencion-veterinaria') {
+    return (
+      <div>
+        <PageBanner
+          section="Veterinaria Municipal"
+          title="Atención veterinaria"
+          subtitle="Consultas y servicios veterinarios para perros y gatos de la comuna."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <AtencionVeterinariaMunicipalView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-desratizacion') {
+    return (
+      <div>
+        <PageBanner
+          section="Veterinaria Municipal"
+          title="Desratización"
+          subtitle="Información sobre requisitos, plazos y solicitudes del servicio municipal de desratización."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <DesratizacionView />
+      </div>
+    );
+  }
+
+  if (pageId === 'contacto-recepcion-opir') {
+    return (
+      <div>
+        <PageBanner
+          section="Oficina de Partes"
+          title="Recepción de parte, reclamo o sugerencia"
+          subtitle="Canal de atención dirigido al público en general para ingresar consultas, partes, reclamos y sugerencias."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <RecepcionOpirView />
       </div>
     );
   }

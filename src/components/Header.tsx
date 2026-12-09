@@ -74,6 +74,10 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMujerOpen, setMobileMujerOpen] = useState(false);
   const [secretariaOpen, setSecretariaOpen] = useState(false);
   const [mobileSecretariaOpen, setMobileSecretariaOpen] = useState(false);
+  const [veterinariaMunicipalOpen, setVeterinariaMunicipalOpen] = useState(false);
+  const [mobileVeterinariaMunicipalOpen, setMobileVeterinariaMunicipalOpen] = useState(false);
+  const [oficinaPartesOpen, setOficinaPartesOpen] = useState(false);
+  const [mobileOficinaPartesOpen, setMobileOficinaPartesOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -86,6 +90,8 @@ export const Header: React.FC<HeaderProps> = ({
         setLaboralOpen(false);
         setMujerOpen(false);
         setSecretariaOpen(false);
+        setVeterinariaMunicipalOpen(false);
+        setOficinaPartesOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -104,6 +110,10 @@ export const Header: React.FC<HeaderProps> = ({
         setMobileMujerOpen(false);
         setSecretariaOpen(false);
         setMobileSecretariaOpen(false);
+        setVeterinariaMunicipalOpen(false);
+        setMobileVeterinariaMunicipalOpen(false);
+        setOficinaPartesOpen(false);
+        setMobileOficinaPartesOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -129,6 +139,10 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileMujerOpen(false);
     setSecretariaOpen(false);
     setMobileSecretariaOpen(false);
+    setVeterinariaMunicipalOpen(false);
+    setMobileVeterinariaMunicipalOpen(false);
+    setOficinaPartesOpen(false);
+    setMobileOficinaPartesOpen(false);
     onNavigate(page);
   };
 
@@ -363,7 +377,10 @@ export const Header: React.FC<HeaderProps> = ({
                 currentPage === 'servicios-violencia-intrafamiliar' ||
                 currentPage === 'servicios-juventud' ||
                 currentPage === 'servicios-asuntos-religiosos' ||
-                currentPage === 'municipio-constitucion-organizaciones'
+                currentPage === 'municipio-constitucion-organizaciones' ||
+                currentPage === 'servicios-atencion-veterinaria' ||
+                currentPage === 'servicios-desratizacion' ||
+                currentPage === 'contacto-recepcion-opir'
                   ? 'text-[#72019c] border-[#72019c] hc-link'
                   : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
               }`}
@@ -529,6 +546,53 @@ export const Header: React.FC<HeaderProps> = ({
                       className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
                     >
                       Constitución de Organizaciones
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={veterinariaMunicipalOpen}
+                  onClick={() => setVeterinariaMunicipalOpen((open) => !open)}
+                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  <span>Veterinaria Municipal</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${veterinariaMunicipalOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                </button>
+                {veterinariaMunicipalOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-4">
+                    <button
+                      type="button"
+                      onClick={() => go('servicios-atencion-veterinaria')}
+                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                    >
+                      Atención veterinaria
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go('servicios-desratizacion')}
+                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                    >
+                      Desratización
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={oficinaPartesOpen}
+                  onClick={() => setOficinaPartesOpen((open) => !open)}
+                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  <span>Oficina de Partes</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${oficinaPartesOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                </button>
+                {oficinaPartesOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-4">
+                    <button
+                      type="button"
+                      onClick={() => go('contacto-recepcion-opir')}
+                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
+                    >
+                      Recepción de parte, reclamo o sugerencia
                     </button>
                   </div>
                 )}
@@ -946,6 +1010,53 @@ export const Header: React.FC<HeaderProps> = ({
                       className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
                     >
                       Constitución de Organizaciones
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={mobileVeterinariaMunicipalOpen}
+                  onClick={() => setMobileVeterinariaMunicipalOpen((open) => !open)}
+                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Veterinaria Municipal</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileVeterinariaMunicipalOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {mobileVeterinariaMunicipalOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-3">
+                    <button
+                      type="button"
+                      onClick={() => go('servicios-atencion-veterinaria')}
+                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                    >
+                      Atención veterinaria
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go('servicios-desratizacion')}
+                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                    >
+                      Desratización
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={mobileOficinaPartesOpen}
+                  onClick={() => setMobileOficinaPartesOpen((open) => !open)}
+                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Oficina de Partes</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileOficinaPartesOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {mobileOficinaPartesOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-3">
+                    <button
+                      type="button"
+                      onClick={() => go('contacto-recepcion-opir')}
+                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                    >
+                      Recepción de parte, reclamo o sugerencia
                     </button>
                   </div>
                 )}
