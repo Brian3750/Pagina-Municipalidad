@@ -58,7 +58,7 @@ export const AtencionVeterinariaMunicipalView: React.FC = () => (
       </p>
       <p className="flex items-start gap-2 text-[15px] text-[#4A5568] hc-muted leading-relaxed">
         <MapPin className="w-4 h-4 mt-1 shrink-0 text-[#72019c]" aria-hidden="true" />
-        <span> 
+        <span>
           <strong className="text-[#1A2332] hc-text">Lugar:</strong> Ingreso de solicitud en Av. Independencia 3499, Conchalí. Atención presencial en Zoonosis de DIMAO, La Palmilla 3673, Conchalí.
         </span>
       </p>

@@ -6,13 +6,6 @@ import {
   X,
   ExternalLink,
   Contrast,
-  ArrowRight,
-  Car,
-  Store,
-  Trash2,
-  Receipt,
-  IdCard,
-  Home,
   Eye,
   FileText,
   Scale,
@@ -31,7 +24,7 @@ interface HeaderProps {
   onToggleHighContrast: () => void;
 }
 
-type DropdownKey = 'municipio' | 'sociales' | 'tramites' | 'cultura' | null;
+type DropdownKey = 'municipio' | 'sociales' | 'tramites-linea' | 'cultura' | null;
 type MobileSectionKey = DropdownKey | 'laboral' | 'mujer';
 
 type MunicipalityLink = { label: string } & (
@@ -78,6 +71,8 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileVeterinariaMunicipalOpen, setMobileVeterinariaMunicipalOpen] = useState(false);
   const [oficinaPartesOpen, setOficinaPartesOpen] = useState(false);
   const [mobileOficinaPartesOpen, setMobileOficinaPartesOpen] = useState(false);
+  const [direccionObrasOpen, setDireccionObrasOpen] = useState(false);
+  const [mobileDireccionObrasOpen, setMobileDireccionObrasOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -92,6 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
         setSecretariaOpen(false);
         setVeterinariaMunicipalOpen(false);
         setOficinaPartesOpen(false);
+        setDireccionObrasOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -114,6 +110,8 @@ export const Header: React.FC<HeaderProps> = ({
         setMobileVeterinariaMunicipalOpen(false);
         setOficinaPartesOpen(false);
         setMobileOficinaPartesOpen(false);
+        setDireccionObrasOpen(false);
+        setMobileDireccionObrasOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -143,6 +141,8 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileVeterinariaMunicipalOpen(false);
     setOficinaPartesOpen(false);
     setMobileOficinaPartesOpen(false);
+    setDireccionObrasOpen(false);
+    setMobileDireccionObrasOpen(false);
     onNavigate(page);
   };
 
@@ -382,7 +382,7 @@ export const Header: React.FC<HeaderProps> = ({
                 currentPage === 'servicios-desratizacion' ||
                 currentPage === 'contacto-recepcion-opir'
                   ? 'text-[#72019c] border-[#72019c] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
+                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'  
               }`}
             >
               <span>Servicios Sociales</span>
@@ -600,69 +600,43 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* Megamenú Trámites y Pagos */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => toggleDropdown('tramites')}
-              aria-expanded={openDropdown === 'tramites'}
-              className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
-                currentPage.startsWith('tramites-')
-                  ? 'text-[#72019c] border-[#72019c] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
-              }`}
+              onClick={() => toggleDropdown('tramites-linea')}
+              aria-expanded={openDropdown === 'tramites-linea'}
+              className="inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 border-transparent text-[#1A2332] hover:text-[#72019c] hc-text transition-colors cursor-pointer"
             >
-              <span>Trámites y Pagos</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'tramites' ? 'rotate-180' : ''}`} aria-hidden="true" />
+              <span>Trámites en Línea</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'tramites-linea' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
-            {openDropdown === 'tramites' && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-[680px] bg-white hc-card border border-[#DDE3EA] rounded-xl shadow-xl p-6 z-50">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#DDE3EA]">
-                  <div>
-                    <p className="font-display font-bold text-[#72019c] hc-text text-base">
-                      Trámites, Pagos y Licencias Municipales
-                    </p>
-                    <p className="text-sm text-[#4A5568] hc-muted">
-                      Acceso directo a plataformas de pago oficiales y reserva de horas
-                    </p>
+            {openDropdown === 'tramites-linea' && (
+              <div className="absolute left-0 top-full mt-1 w-72 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
+                <button
+                  type="button"
+                  aria-expanded={direccionObrasOpen}
+                  onClick={() => setDireccionObrasOpen((open) => !open)}
+                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
+                >
+                  <span>Dirección de Obras</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${direccionObrasOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                </button>
+                {direccionObrasOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-4">
+                    <a
+                      href="https://domenlinea.minvu.cl/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        setOpenDropdown(null);
+                        setDireccionObrasOpen(false);
+                      }}
+                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors"
+                    >
+                      DOM en Línea
+                    </a>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => go('tramites-todos')}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#72019c] hover:underline whitespace-nowrap cursor-pointer"
-                  >
-                    <span>Ver todos los trámites</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { id: 'tramites-circulacion' as PageId, title: 'Permisos de Circulación', desc: 'Renovación anual, traslado y pagos online', icon: Car },
-                    { id: 'tramites-patentes' as PageId, title: 'Patentes Comerciales', desc: 'Comerciales, industriales, alcoholes y PYME', icon: Store },
-                    { id: 'tramites-aseo' as PageId, title: 'Derechos de Aseo', desc: 'Pago por rol SII y postulación a exención', icon: Trash2 },
-                    { id: 'tramites-tag' as PageId, title: 'Multas TAG', desc: 'Consulta empadronada y pago Juzgado Policía Local', icon: Receipt },
-                    { id: 'tramites-licencia' as PageId, title: 'Licencias de Conducir', desc: 'Primera licencia, renovación y hora psicotécnico', icon: IdCard },
-                    { id: 'tramites-residencia' as PageId, title: 'Certificado de Residencia', desc: 'Gestión con Junta de Vecinos y requisitos', icon: Home },
-                  ].map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => go(item.id)}
-                        className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F4F6F9] text-left transition-colors cursor-pointer group"
-                      >
-                        <div className="p-2 rounded-md bg-[#F4F6F9] text-[#72019c] group-hover:bg-[#72019c] group-hover:text-white transition-colors shrink-0">
-                          <Icon className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <div className="font-semibold text-[15px] text-[#72019c] hc-text">{item.title}</div>
-                          <div className="text-[13px] text-[#4A5568] hc-muted leading-snug">{item.desc}</div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+                )}
               </div>
             )}
           </div>
@@ -716,15 +690,8 @@ export const Header: React.FC<HeaderProps> = ({
 
         </nav>
 
-        {/* Botón CTA Principal + Botón Menú Móvil */}
+        {/* Menú móvil */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => go('tramites-todos')}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#237A3B] hover:bg-[#195F31] text-white font-semibold text-[15px] transition-colors whitespace-nowrap shrink-0 cursor-pointer hc-btn-primary"
-          >
-            <span>Trámites en Línea</span>
-          </button>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -780,14 +747,6 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => go('tramites-todos')}
-            className="w-full py-3 px-4 rounded-lg bg-[#237A3B] text-white font-semibold text-base text-center hc-btn-primary"
-          >
-            Trámites en Línea
-          </button>
 
           <button
             type="button"
@@ -1067,32 +1026,41 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="border-b border-[#DDE3EA]">
             <button
               type="button"
-              onClick={() => setMobileSection((section) => (section === 'tramites' ? null : 'tramites'))}
+              onClick={() => setMobileSection((section) => (section === 'tramites-linea' ? null : 'tramites-linea'))}
               className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
-              aria-expanded={mobileSection === 'tramites'}
+              aria-expanded={mobileSection === 'tramites-linea'}
             >
-              <span>Trámites y Pagos</span>
-              <ChevronDown className={`w-5 h-5 ${mobileSection === 'tramites' ? 'rotate-180' : ''}`} />
+              <span>Trámites en Línea</span>
+              <ChevronDown className={`w-5 h-5 ${mobileSection === 'tramites-linea' ? 'rotate-180' : ''}`} />
             </button>
-            {mobileSection === 'tramites' && (
+            {mobileSection === 'tramites-linea' && (
               <div className="pl-4 pb-3 space-y-1">
-                {[
-                  { id: 'tramites-circulacion' as PageId, label: 'Permisos de Circulación' },
-                  { id: 'tramites-patentes' as PageId, label: 'Patentes Comerciales' },
-                  { id: 'tramites-aseo' as PageId, label: 'Derechos de Aseo' },
-                  { id: 'tramites-tag' as PageId, label: 'Multas TAG' },
-                  { id: 'tramites-licencia' as PageId, label: 'Licencias de Conducir' },
-                  { id: 'tramites-residencia' as PageId, label: 'Certificado de Residencia' },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => go(item.id)}
-                    className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                  >
-                    {item.label}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  aria-expanded={mobileDireccionObrasOpen}
+                  onClick={() => setMobileDireccionObrasOpen((open) => !open)}
+                  className="w-full flex items-center justify-between py-2.5 text-left text-[15px] text-[#4A5568] hc-muted"
+                >
+                  <span>Dirección de Obras</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileDireccionObrasOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
+                </button>
+                {mobileDireccionObrasOpen && (
+                  <div className="border-l-2 border-[#72019c] ml-3">
+                    <a
+                      href="https://domenlinea.minvu.cl/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setMobileSection(null);
+                        setMobileDireccionObrasOpen(false);
+                      }}
+                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+                    >
+                      DOM en Línea
+                    </a>
+                  </div>
+                )}
               </div>
             )}
           </div>
