@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -47,6 +47,23 @@ import { ConstitucionOrganizacionesView } from './ConstitucionOrganizacionesView
 import { AtencionVeterinariaMunicipalView } from './AtencionVeterinariaMunicipalView';
 import { DesratizacionView } from './DesratizacionView';
 import { RecepcionOpirView } from './RecepcionOpirView';
+import type { LicenseDetailId } from './LicenciaConducirDetalleView';
+
+const LicenciaConducirDetalleView = lazy(() =>
+  import('./LicenciaConducirDetalleView').then((module) => ({
+    default: module.LicenciaConducirDetalleView,
+  })),
+);
+const PatentesComercialesView = lazy(() =>
+  import('./PatentesComercialesView').then((module) => ({
+    default: module.PatentesComercialesView,
+  })),
+);
+const PermisoCirculacionView = lazy(() =>
+  import('./PermisoCirculacionView').then((module) => ({
+    default: module.PermisoCirculacionView,
+  })),
+);
 
 interface InternalPagesViewProps {
   pageId: Exclude<PageId, 'inicio'>;
@@ -62,43 +79,30 @@ const PageBanner: React.FC<{
   onBack: () => void;
   compact?: boolean;
 }> = ({ section, title, subtitle, onBack, compact = false }) => (
-    <div className={compact
-      ? 'max-w-[960px] mx-4 sm:mx-auto mt-5 rounded-xl bg-[#72019c] text-white py-4'
-      : 'bg-[#72019c] text-white py-10 lg:py-12 border-b border-white/10'
-    }>
-      {compact ? (
-        <div className="max-w-[960px] mx-auto px-5 flex items-center justify-between gap-4">
+  <div className="max-w-[960px] mx-4 sm:mx-auto mt-5 rounded-xl bg-[#72019c] text-white py-4">
+    <div className="px-5 space-y-2">
+      <div className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          {!compact && <p className="text-sm font-semibold text-[#E4D6ED]">{section}</p>}
           <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white text-balance">
             {title}
           </h1>
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white whitespace-nowrap cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Volver al Inicio</span>
-          </button>
         </div>
-      ) : (
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 space-y-3">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E4D6ED] hover:text-white cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Volver al Inicio</span>
-          </button>
-          <p className="text-sm font-semibold text-[#E4D6ED]">{section}</p>
-          <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-white text-balance">
-            {title}
-          </h1>
-          <p className="text-base sm:text-lg text-white/85 max-w-3xl leading-relaxed">
-            {subtitle}
-          </p>
-        </div>
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white whitespace-nowrap cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Volver al Inicio</span>
+        </button>
+      </div>
+      {!compact && (
+        <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+          {subtitle}
+        </p>
       )}
+    </div>
   </div>
 );
 
@@ -121,6 +125,12 @@ const ASSISTANCE_BENEFIT_PAGES: Partial<
     title: 'Beca Educación Superior',
     benefit: 'beca-educacion-superior',
   },
+};
+
+const LICENSE_DETAIL_PAGE_IDS: Partial<Record<PageId, LicenseDetailId>> = {
+  'tramites-licencia-nueva': 'nueva',
+  'tramites-licencia-renovacion': 'renovacion',
+  'tramites-licencia-duplicado': 'duplicado',
 };
 
 const Programa4a7View: React.FC = () => (
@@ -180,6 +190,16 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   }, [catalogCategory, catalogSearch]);
 
   const assistanceBenefitPage = ASSISTANCE_BENEFIT_PAGES[pageId];
+  const licenseDetailId = LICENSE_DETAIL_PAGE_IDS[pageId];
+
+  if (licenseDetailId) {
+    return (
+      <Suspense fallback={<div className="p-8 text-center text-[#4A5568] hc-muted">Cargando información del trámite...</div>}>
+        <LicenciaConducirDetalleView detailId={licenseDetailId} onNavigate={onNavigate} />
+      </Suspense>
+    );
+  }
+
   if (assistanceBenefitPage) {
     return (
       <div>
@@ -294,10 +314,32 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
     );
   }
 
+  if (pageId === 'tramites-patentes') {
+    return (
+      <div>
+        <PageBanner
+          section="Trámites y Pagos Municipales"
+          title="Patentes Comerciales"
+          subtitle="Información, contacto y requisitos para patentes comerciales, industriales, profesionales, de alcoholes y microempresa familiar."
+          onBack={() => onNavigate('inicio')}
+        />
+        <Suspense fallback={<div className="p-8 text-center text-[#4A5568] hc-muted">Cargando información de patentes...</div>}>
+          <PatentesComercialesView />
+        </Suspense>
+      </div>
+    );
+  }
+
+  if (pageId === 'tramites-circulacion') {
+    return (
+      <Suspense fallback={<div className="p-8 text-center text-[#4A5568] hc-muted">Cargando información de permisos de circulación...</div>}>
+        <PermisoCirculacionView onNavigate={onNavigate} />
+      </Suspense>
+    );
+  }
+
   // 2. FICHAS INDIVIDUALES DE TRÁMITES Y PAGOS
   const tramiteMap: Partial<Record<PageId, string>> = {
-    'tramites-circulacion': 'permiso-circulacion',
-    'tramites-patentes': 'patentes-comerciales',
     'tramites-aseo': 'derechos-aseo',
     'tramites-tag': 'multas-tag',
     'tramites-licencia': 'licencia-conducir',

@@ -9,7 +9,14 @@ import {
   Eye,
   FileText,
   Scale,
+  HardHat,
+  CarFront,
+  LampDesk,
+  CreditCard,
+  Brush,
+  ChevronRight,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { ExternalRedirectTarget, PageId } from '../types/portal';
 import { MunicipalShield } from './MunicipalShield';
 import { backIn } from 'motion';
@@ -43,6 +50,65 @@ const MUNICIPALITY_LINKS = [
   { label: 'Registro Civil Conchalí', url: 'https://www.registrocivil.cl/' },
 ] satisfies MunicipalityLink[];
 
+type TramitesOnlineLink =
+  | { label: string; type: 'page'; pageId: PageId }
+  | { label: string; type: 'external'; url: string }
+  | { label: string; type: 'empty' };
+
+type TramitesOnlineGroup = {
+  label: string;
+  icon: LucideIcon;
+  links: TramitesOnlineLink[];
+};
+
+const TRAMITES_ONLINE_COLUMNS: TramitesOnlineGroup[][] = [
+  [
+    {
+      label: 'Dirección de Obras',
+      icon: HardHat,
+      links: [{ label: 'DOM en Línea', type: 'external', url: 'https://domenlinea.minvu.cl/' }],
+    },
+    {
+      label: 'Licencias de Conducir',
+      icon: CarFront,
+      links: [
+        { label: 'Obtener Licencia Nueva', type: 'page', pageId: 'tramites-licencia-nueva' },
+        { label: 'Renovación Licencia', type: 'page', pageId: 'tramites-licencia-renovacion' },
+        { label: 'Duplicado de Licencia', type: 'page', pageId: 'tramites-licencia-duplicado' },
+      ],
+    },
+    {
+      label: 'Luminarias',
+      icon: LampDesk,
+      links: [{ label: 'Denuncia de Luminaria Defectuosa', type: 'empty' }],
+    },
+  ],
+  [
+    {
+      label: 'Pagos',
+      icon: CreditCard,
+      links: [
+        { label: 'Patentes Comerciales', type: 'page', pageId: 'tramites-patentes' },
+        { label: 'Permisos de Circulación', type: 'page', pageId: 'tramites-circulacion' },
+      ],
+    },
+    {
+      label: 'Derechos de Aseo',
+      icon: Brush,
+      links: [
+        { label: 'Pago Derechos de Aseo', type: 'page', pageId: 'tramites-aseo' },
+        { label: 'Exención Derechos de Aseo', type: 'page', pageId: 'tramites-aseo' },
+      ],
+    },
+  ],
+];
+
+const TRAMITES_ONLINE_QUICK_LINKS: { label: string; pageId: PageId }[] = [
+  { label: 'Multas', pageId: 'tramites-tag' },
+  { label: 'Convenio TAG', pageId: 'tramites-tag' },
+  { label: 'Pagos Varios', pageId: 'tramites-todos' },
+];
+
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
   onNavigate,
@@ -71,8 +137,6 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileVeterinariaMunicipalOpen, setMobileVeterinariaMunicipalOpen] = useState(false);
   const [oficinaPartesOpen, setOficinaPartesOpen] = useState(false);
   const [mobileOficinaPartesOpen, setMobileOficinaPartesOpen] = useState(false);
-  const [direccionObrasOpen, setDireccionObrasOpen] = useState(false);
-  const [mobileDireccionObrasOpen, setMobileDireccionObrasOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -87,7 +151,6 @@ export const Header: React.FC<HeaderProps> = ({
         setSecretariaOpen(false);
         setVeterinariaMunicipalOpen(false);
         setOficinaPartesOpen(false);
-        setDireccionObrasOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -110,8 +173,6 @@ export const Header: React.FC<HeaderProps> = ({
         setMobileVeterinariaMunicipalOpen(false);
         setOficinaPartesOpen(false);
         setMobileOficinaPartesOpen(false);
-        setDireccionObrasOpen(false);
-        setMobileDireccionObrasOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -141,8 +202,6 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileVeterinariaMunicipalOpen(false);
     setOficinaPartesOpen(false);
     setMobileOficinaPartesOpen(false);
-    setDireccionObrasOpen(false);
-    setMobileDireccionObrasOpen(false);
     onNavigate(page);
   };
 
@@ -611,32 +670,75 @@ export const Header: React.FC<HeaderProps> = ({
               <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'tramites-linea' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             {openDropdown === 'tramites-linea' && (
-              <div className="absolute left-0 top-full mt-1 w-72 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
-                <button
-                  type="button"
-                  aria-expanded={direccionObrasOpen}
-                  onClick={() => setDireccionObrasOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                >
-                  <span>Dirección de Obras</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${direccionObrasOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                </button>
-                {direccionObrasOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-4">
-                    <a
-                      href="https://domenlinea.minvu.cl/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => {
-                        setOpenDropdown(null);
-                        setDireccionObrasOpen(false);
-                      }}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors"
+              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[min(760px,calc(100vw-2rem))] max-h-[75vh] overflow-y-auto bg-white hc-card border border-[#DDE3EA] rounded-xl shadow-xl p-5 sm:p-6 z-50">
+                <div className="grid grid-cols-2 gap-5">
+                  {TRAMITES_ONLINE_COLUMNS.map((column, columnIndex) => (
+                    <div
+                      key={columnIndex}
+                      className={columnIndex === 0 ? 'space-y-5 pr-5 border-r border-[#DDE3EA]' : 'space-y-5'}
                     >
-                      DOM en Línea
-                    </a>
-                  </div>
-                )}
+                      {column.map((group) => {
+                        const Icon = group.icon;
+                        return (
+                          <section key={group.label}>
+                            <div className="flex items-center gap-3 pb-2 border-b border-[#CDA9DF] text-[#72019c]">
+                              <Icon className="w-8 h-8 shrink-0" aria-hidden="true" />
+                              <h3 className="flex-1 font-bold text-[15px]">{group.label}</h3>
+                              <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            </div>
+                            <div className="pt-1">
+                              {group.links.map((link) => (
+                                link.type === 'external' ? (
+                                  <a
+                                    key={link.label}
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => setOpenDropdown(null)}
+                                    className="flex items-center gap-3 px-1 py-2 text-[14px] text-[#1A2332] hc-text hover:text-[#72019c] transition-colors"
+                                  >
+                                    <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                                    {link.label}
+                                  </a>
+                                ) : link.type === 'empty' ? (
+                                  <div key={link.label} className="flex items-center gap-3 px-1 py-2 text-[14px] text-[#1A2332] hc-text">
+                                    <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                                    {link.label}
+                                  </div>
+                                ) : (
+                                  <button
+                                    key={link.label}
+                                    type="button"
+                                    onClick={() => go(link.pageId)}
+                                    className="flex w-full items-center gap-3 px-1 py-2 text-left text-[14px] text-[#1A2332] hc-text hover:text-[#72019c] transition-colors cursor-pointer"
+                                  >
+                                    <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                                    {link.label}
+                                  </button>
+                                )
+                              ))}
+                            </div>
+                          </section>
+                        );
+                      })}
+                      {columnIndex === 1 && (
+                        <div className="space-y-1">
+                          {TRAMITES_ONLINE_QUICK_LINKS.map((link) => (
+                            <button
+                              key={link.label}
+                              type="button"
+                              onClick={() => go(link.pageId)}
+                              className="flex w-full items-center gap-3 px-1 py-2 text-left text-[14px] font-medium text-[#1A2332] hc-text hover:text-[#72019c] transition-colors cursor-pointer"
+                            >
+                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                              {link.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -1034,33 +1136,67 @@ export const Header: React.FC<HeaderProps> = ({
               <ChevronDown className={`w-5 h-5 ${mobileSection === 'tramites-linea' ? 'rotate-180' : ''}`} />
             </button>
             {mobileSection === 'tramites-linea' && (
-              <div className="pl-4 pb-3 space-y-1">
-                <button
-                  type="button"
-                  aria-expanded={mobileDireccionObrasOpen}
-                  onClick={() => setMobileDireccionObrasOpen((open) => !open)}
-                  className="w-full flex items-center justify-between py-2.5 text-left text-[15px] text-[#4A5568] hc-muted"
-                >
-                  <span>Dirección de Obras</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileDireccionObrasOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                </button>
-                {mobileDireccionObrasOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-3">
-                    <a
-                      href="https://domenlinea.minvu.cl/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        setMobileSection(null);
-                        setMobileDireccionObrasOpen(false);
-                      }}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
+              <div className="pl-3 pb-3 space-y-4">
+                {TRAMITES_ONLINE_COLUMNS.map((column) => column.map((group) => {
+                  const Icon = group.icon;
+                  return (
+                    <section key={group.label}>
+                      <div className="flex items-center gap-2 pb-2 border-b border-[#CDA9DF] text-[#72019c]">
+                        <Icon className="w-6 h-6 shrink-0" aria-hidden="true" />
+                        <h3 className="flex-1 font-bold text-[15px]">{group.label}</h3>
+                        <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </div>
+                      <div className="pt-1 pl-1">
+                        {group.links.map((link) => (
+                          link.type === 'external' ? (
+                            <a
+                              key={link.label}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => {
+                                setMobileOpen(false);
+                                setMobileSection(null);
+                              }}
+                              className="flex items-center gap-2 py-2 text-sm text-[#4A5568] hc-muted"
+                            >
+                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                              {link.label}
+                            </a>
+                          ) : link.type === 'empty' ? (
+                            <div key={link.label} className="flex items-center gap-2 py-2 text-sm text-[#4A5568] hc-muted">
+                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                              {link.label}
+                            </div>
+                          ) : (
+                            <button
+                              key={link.label}
+                              type="button"
+                              onClick={() => go(link.pageId)}
+                              className="flex w-full items-center gap-2 py-2 text-left text-sm text-[#4A5568] hc-muted"
+                            >
+                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                              {link.label}
+                            </button>
+                          )
+                        ))}
+                      </div>
+                    </section>
+                  );
+                }))}
+                <div className="space-y-1">
+                  {TRAMITES_ONLINE_QUICK_LINKS.map((link) => (
+                    <button
+                      key={link.label}
+                      type="button"
+                      onClick={() => go(link.pageId)}
+                      className="flex w-full items-center gap-2 py-2 text-left text-sm font-medium text-[#4A5568] hc-muted"
                     >
-                      DOM en Línea
-                    </a>
-                  </div>
-                )}
+                      <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                      {link.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
