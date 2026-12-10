@@ -69,7 +69,7 @@ export const TRAMITES_DATA: TramiteItem[] = [
     featured: true,
     keywords: ['aseo', 'basura', 'derechos', 'rol', 'propiedad', 'exencion', 'cuota'],
     targetPage: 'tramites-aseo',
-    externalPaymentUrl: 'https://portalpagos.conchali.cl/derechos-aseo',
+    externalPaymentUrl: 'https://pago.smc.cl/pagoAseov2/Login.aspx?ReturnUrl=%2fpagoAseov2%2fSistema%2fPrincipal.aspx',
     externalGatewayName: 'Tesorería Municipal — Derechos de Aseo Domiciliario',
     actionLabel: 'Pagar Derechos de Aseo',
     isPrimaryOnlineAction: true,

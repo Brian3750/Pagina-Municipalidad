@@ -96,8 +96,12 @@ const TRAMITES_ONLINE_COLUMNS: TramitesOnlineGroup[][] = [
       label: 'Derechos de Aseo',
       icon: Brush,
       links: [
-        { label: 'Pago Derechos de Aseo', type: 'page', pageId: 'tramites-aseo' },
-        { label: 'Exención Derechos de Aseo', type: 'page', pageId: 'tramites-aseo' },
+        {
+          label: 'Pago Derechos de Aseo',
+          type: 'external',
+          url: 'https://pago.smc.cl/pagoAseov2/Login.aspx?ReturnUrl=%2fpagoAseov2%2fSistema%2fPrincipal.aspx',
+        },
+        { label: 'Exención Derechos de Aseo', type: 'page', pageId: 'tramites-aseo-exencion' },
       ],
     },
   ],

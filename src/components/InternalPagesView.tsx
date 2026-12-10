@@ -47,6 +47,7 @@ import { ConstitucionOrganizacionesView } from './ConstitucionOrganizacionesView
 import { AtencionVeterinariaMunicipalView } from './AtencionVeterinariaMunicipalView';
 import { DesratizacionView } from './DesratizacionView';
 import { RecepcionOpirView } from './RecepcionOpirView';
+import { ExencionDerechosAseoView } from './ExencionDerechosAseoView';
 import type { LicenseDetailId } from './LicenciaConducirDetalleView';
 
 const LicenciaConducirDetalleView = lazy(() =>
@@ -335,6 +336,20 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
       <Suspense fallback={<div className="p-8 text-center text-[#4A5568] hc-muted">Cargando información de permisos de circulación...</div>}>
         <PermisoCirculacionView onNavigate={onNavigate} />
       </Suspense>
+    );
+  }
+
+  if (pageId === 'tramites-aseo-exencion') {
+    return (
+      <div>
+        <PageBanner
+          section="Trámites y Pagos · Derechos de Aseo"
+          title="Exención del derecho de aseo"
+          subtitle="Conoce las condiciones y documentos necesarios para solicitar la exención."
+          onBack={() => onNavigate('inicio')}
+        />
+        <ExencionDerechosAseoView />
+      </div>
     );
   }
 

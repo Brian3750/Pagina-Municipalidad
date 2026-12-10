@@ -12,6 +12,7 @@ export type PageId =
   | 'tramites-circulacion'
   | 'tramites-patentes'
   | 'tramites-aseo'
+  | 'tramites-aseo-exencion'
   | 'tramites-tag'
   | 'tramites-licencia'
   | 'tramites-licencia-nueva'
