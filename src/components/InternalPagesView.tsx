@@ -27,7 +27,7 @@ import {
 } from '../data/municipalData';
 import { ExternalRedirectTarget, PageId, WorkshopEvent } from '../types/portal';
 import { DependenciesMap } from './DependenciesMap';
-import { LeyKarinForm, OpirForm, VeterinariaForm } from './FormsSection';
+import { OpirForm, VeterinariaForm } from './FormsSection';
 import { TramiteIcon } from './MunicipalShield';
 import { AlcaldeView } from './AlcaldeView';
 import { ConcejalesView } from './ConcejalesView';
@@ -48,6 +48,7 @@ import { AtencionVeterinariaMunicipalView } from './AtencionVeterinariaMunicipal
 import { DesratizacionView } from './DesratizacionView';
 import { RecepcionOpirView } from './RecepcionOpirView';
 import { ExencionDerechosAseoView } from './ExencionDerechosAseoView';
+import { LeyKarinInfoView } from './LeyKarinInfoView';
 import type { LicenseDetailId } from './LicenciaConducirDetalleView';
 
 const LicenciaConducirDetalleView = lazy(() =>
@@ -615,7 +616,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           <div className="p-5 rounded-xl bg-[#F4F6F9] hc-card border border-[#DDE3EA] text-[15px] text-[#1A2332] hc-text">
             <strong>Garantía de confidencialidad:</strong> Todas las presentaciones recibidas en este canal son derivadas directamente al Comité de Integridad y Contraloría Municipal, resguardando la identidad de la persona denunciante y activando medidas de protección inmediatas.
           </div>
-          <LeyKarinForm />
+          <LeyKarinInfoView />
         </div>
       </div>
     );

@@ -31,7 +31,7 @@ interface HeaderProps {
   onToggleHighContrast: () => void;
 }
 
-type DropdownKey = 'municipio' | 'sociales' | 'tramites-linea' | 'cultura' | null;
+type DropdownKey = 'municipio' | 'sociales' | 'tramites-linea' | null;
 type MobileSectionKey = DropdownKey | 'laboral' | 'mujer';
 
 type MunicipalityLink = { label: string } & (
@@ -107,10 +107,26 @@ const TRAMITES_ONLINE_COLUMNS: TramitesOnlineGroup[][] = [
   ],
 ];
 
-const TRAMITES_ONLINE_QUICK_LINKS: { label: string; pageId: PageId }[] = [
-  { label: 'Multas', pageId: 'tramites-tag' },
-  { label: 'Convenio TAG', pageId: 'tramites-tag' },
-  { label: 'Pagos Varios', pageId: 'tramites-todos' },
+type TramitesOnlineQuickLink =
+  | { label: string; type: 'page'; pageId: PageId }
+  | { label: string; type: 'external'; url: string };
+
+const TRAMITES_ONLINE_QUICK_LINKS: TramitesOnlineQuickLink[] = [
+  {
+    label: 'Multas',
+    type: 'external',
+    url: 'https://pago.smc.cl/pagoRMNPv2/(S(1oq0aeeoue4b4vroigmfehlw))/Login.aspx?ReturnUrl=%2fpagoRMNPv2%2fSistema%2fPrincipal.aspx%3fparam1%3dvP6%2fmd4I4bvcVwUDrCKY5OA7EY6ps1R%2bB9yuVRQrxQQB7%2fHEe4q%2bHTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ%2bSqYirRB9sctnm%2fI%2blM%2boPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN%2fHxrjnKE%2bVcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa%2fysqjpf%2fmTFWKxaQzij5gbQih8vqaFlwD0ATiu%2fkNDCFC6T1Lt1M%2b3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR%26param2%3dCnj%2feMidRKR95uw7ecYghsROKaw7CCLB7bDs2m%2buB74%3d&param1=vP6/md4I4bvcVwUDrCKY5OA7EY6ps1R+B9yuVRQrxQQB7/HEe4q+HTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ+SqYirRB9sctnm/I+lM+oPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN/HxrjnKE+VcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa/ysqjpf/mTFWKxaQzij5gbQih8vqaFlwD0ATiu/kNDCFC6T1Lt1M+3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR&param2=Cnj/eMidRKR95uw7ecYghsROKaw7CCLB7bDs2m+uB74=',
+  },
+  {
+    label: 'Convenio TAG',
+    type: 'external',
+    url: 'https://pago.smc.cl/pagoVARIOSv2/Login.aspx?ReturnUrl=%2fpagoVARIOSv2%2fSistema%2fPrincipal.aspx',
+  },
+  {
+    label: 'Pagos Varios',
+    type: 'external',
+    url: 'https://pago.smc.cl/pagoVARIOSv2/Login.aspx?ReturnUrl=%2fpagoVARIOSv2%2fSistema%2fPrincipal.aspx',
+  },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -727,17 +743,31 @@ export const Header: React.FC<HeaderProps> = ({
                       })}
                       {columnIndex === 1 && (
                         <div className="space-y-1">
-                          {TRAMITES_ONLINE_QUICK_LINKS.map((link) => (
-                            <button
-                              key={link.label}
-                              type="button"
-                              onClick={() => go(link.pageId)}
-                              className="flex w-full items-center gap-3 px-1 py-2 text-left text-[14px] font-medium text-[#1A2332] hc-text hover:text-[#72019c] transition-colors cursor-pointer"
-                            >
-                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                              {link.label}
-                            </button>
-                          ))}
+                          {TRAMITES_ONLINE_QUICK_LINKS.map((link) =>
+                            link.type === 'external' ? (
+                              <a
+                                key={link.label}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setOpenDropdown(null)}
+                                className="flex items-center gap-3 px-1 py-2 text-[14px] font-medium text-[#1A2332] hc-text hover:text-[#72019c] transition-colors"
+                              >
+                                <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                                {link.label}
+                              </a>
+                            ) : (
+                              <button
+                                key={link.label}
+                                type="button"
+                                onClick={() => go(link.pageId)}
+                                className="flex w-full items-center gap-3 px-1 py-2 text-left text-[14px] font-medium text-[#1A2332] hc-text hover:text-[#72019c] transition-colors cursor-pointer"
+                              >
+                                <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                                {link.label}
+                              </button>
+                            )
+                          )}
                         </div>
                       )}
                     </div>
@@ -746,53 +776,6 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             )}
           </div>
-
-          {/* Dropdown Cultura y Deporte */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => toggleDropdown('cultura')}
-              aria-expanded={openDropdown === 'cultura'}
-              className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
-                currentPage.startsWith('cultura-')
-                  ? 'text-[#72019c] border-[#72019c] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
-              }`}
-            >
-              <span>Cultura y Deporte</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'cultura' ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            {openDropdown === 'cultura' && (
-              <div className="absolute left-0 top-full mt-1 w-72 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
-                {[
-                  { id: 'cultura-biblioteca' as PageId, label: 'Biblioteca Pública Municipal' },
-                  { id: 'cultura-leganes' as PageId, label: 'Centro Cultural Leganés' },
-                  { id: 'cultura-polideportivo' as PageId, label: 'Polideportivo y Balneario Municipal' },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => go(item.id)}
-                    className="w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => go('contacto-opir')}
-            className={`text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
-              currentPage === 'contacto-opir'
-                ? 'text-[#72019c] border-[#72019c] hc-link'
-                : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
-            }`}
-          >
-            Contacto / OPIR
-          </button>
 
         </nav>
 
@@ -1189,59 +1172,38 @@ export const Header: React.FC<HeaderProps> = ({
                   );
                 }))}
                 <div className="space-y-1">
-                  {TRAMITES_ONLINE_QUICK_LINKS.map((link) => (
-                    <button
-                      key={link.label}
-                      type="button"
-                      onClick={() => go(link.pageId)}
-                      className="flex w-full items-center gap-2 py-2 text-left text-sm font-medium text-[#4A5568] hc-muted"
-                    >
-                      <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                      {link.label}
-                    </button>
-                  ))}
+                  {TRAMITES_ONLINE_QUICK_LINKS.map((link) =>
+                    link.type === 'external' ? (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          setMobileOpen(false);
+                          setMobileSection(null);
+                        }}
+                        className="flex items-center gap-2 py-2 text-sm font-medium text-[#4A5568] hc-muted"
+                      >
+                        <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                        {link.label}
+                      </a>
+                    ) : (
+                      <button
+                        key={link.label}
+                        type="button"
+                        onClick={() => go(link.pageId)}
+                        className="flex w-full items-center gap-2 py-2 text-left text-sm font-medium text-[#4A5568] hc-muted"
+                      >
+                        <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
+                        {link.label}
+                      </button>
+                    )
+                  )}
                 </div>
               </div>
             )}
           </div>
-
-          <div className="border-b border-[#DDE3EA]">
-            <button
-              type="button"
-              onClick={() => setMobileSection((section) => (section === 'cultura' ? null : 'cultura'))}
-              className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
-              aria-expanded={mobileSection === 'cultura'}
-            >
-              <span>Cultura y Deporte</span>
-              <ChevronDown className={`w-5 h-5 ${mobileSection === 'cultura' ? 'rotate-180' : ''}`} />
-            </button>
-            {mobileSection === 'cultura' && (
-              <div className="pl-4 pb-3 space-y-1">
-                {[
-                  { id: 'cultura-biblioteca' as PageId, label: 'Biblioteca Pública' },
-                  { id: 'cultura-leganes' as PageId, label: 'Centro Cultural Leganés' },
-                  { id: 'cultura-polideportivo' as PageId, label: 'Polideportivo y Balneario Municipal' },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => go(item.id)}
-                    className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => go('contacto-opir')}
-            className="w-full text-left py-3 px-2 font-semibold text-base border-b border-[#DDE3EA]"
-          >
-            Contacto / Oficina de Partes Digital (OPIR)
-          </button>
 
           <div className="pt-2 flex flex-wrap gap-3 text-sm text-[#72019c] font-semibold">
             <a
