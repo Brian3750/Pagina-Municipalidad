@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Search,
   ArrowRight,
-  Calendar,
   MapPin,
   ExternalLink,
   Car,
@@ -14,7 +13,6 @@ import {
 import {
   NEWS_DATA,
   TRAMITES_DATA,
-  WORKSHOPS_DATA,
 } from '../data/municipalData';
 import institutionalColorStrip from '../assets/images/institutional-color-strip.png';
 import activityDayImage from '../assets/images/dia-actividad-fisica-coresam.png';
@@ -24,7 +22,6 @@ import {
   NewsArticle,
   PageId,
   TramiteItem,
-  WorkshopEvent,
 } from '../types/portal';
 import { TramiteIcon } from './MunicipalShield';
 import { DependenciesMap } from './DependenciesMap';
@@ -43,14 +40,12 @@ const HERO_SLIDES = [
 interface HomeViewProps {
   onNavigate: (page: PageId) => void;
   onSelectArticle: (article: NewsArticle) => void;
-  onSelectWorkshop: (workshop: WorkshopEvent) => void;
   onRequestRedirect: (target: ExternalRedirectTarget) => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
   onNavigate,
   onSelectArticle,
-  onSelectWorkshop,
   onRequestRedirect,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -476,86 +471,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4. AGENDA DE ACTIVIDADES Y TALLERES */}
-      <section className="py-16 lg:py-20 bg-[#72019c] text-white">
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-sm font-semibold text-[#E4D6ED] mb-1">
-                Participación, Cultura y Deporte
-              </p>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-white text-balance">
-                Agenda de Actividades y Talleres Comunitarios
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('cultura-leganes')}
-              className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#E4D6ED] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Ver programación Centro Cultural Leganés</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {WORKSHOPS_DATA.map((ev) => (
-              <article
-                key={ev.id}
-                className="bg-white text-[#1A2332] hc-card rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5"
-              >
-                {/* Bloque de fecha destacado */}
-                <div className="flex sm:flex-col items-center justify-center gap-1.5 sm:gap-0 px-4 py-2.5 sm:w-20 sm:h-20 rounded-lg bg-[#72019c] text-white shrink-0">
-                  <span className="font-display font-extrabold text-2xl leading-none font-mono-tabular">
-                    {ev.day}
-                  </span>
-                  <span className="text-xs font-bold tracking-wider uppercase text-[#E4D6ED]">
-                    {ev.month}
-                  </span>
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#72019c] mb-1">
-                    <span>{ev.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#4A5568] hc-muted">
-                      {ev.spotsAvailable} cupos disponibles
-                    </span>
-                  </div>
-
-                  <h3 className="font-display font-bold text-lg text-[#72019c] hc-text leading-snug">
-                    {ev.title}
-                  </h3>
-
-                  <div className="mt-2 space-y-1 text-sm text-[#4A5568] hc-muted">
-                    <p className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                      <span>{ev.time}</span>
-                    </p>
-                    <p className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                      <span>{ev.venue}</span>
-                    </p>
-                  </div>
-
-                  <div className="pt-4">
-                    <button
-                      type="button"
-                      onClick={() => onSelectWorkshop(ev)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#237A3B] hover:bg-[#195F31] text-white font-semibold text-sm transition-colors cursor-pointer hc-btn-primary"
-                    >
-                      <span>Inscribirme / Ver detalles</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. MAPA INTERACTIVO DE DEPENDENCIAS MUNICIPALES */}
+      {/* 4. MAPA INTERACTIVO DE DEPENDENCIAS MUNICIPALES */}
       <DependenciesMap onNavigate={onNavigate} />
     </div>
   );

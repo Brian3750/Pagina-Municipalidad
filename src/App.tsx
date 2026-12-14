@@ -71,7 +71,6 @@ export default function App() {
           <HomeView
             onNavigate={handleNavigate}
             onSelectArticle={handleSelectArticle}
-            onSelectWorkshop={setSelectedWorkshop}
             onRequestRedirect={setRedirectTarget}
           />
         ) : (

@@ -9,7 +9,7 @@ const DECLARATION_PDF = new URL(
 
 const SOAP_URL =
   'https://www.comparaonline.cl/seguro-obligatorio-soap?gclid=CjwKCAiAo4OQBhBBEiwA5KWu_0A4UdTH0Sda0pMT0XsUwgdyOCO7_VZYXGyRuABMxwyfSeEQhmJX1xoCNK0QAvD_BwE';
-const CIRCULATION_PAYMENT_URL = 'https://portalpagos.smc.cl/CONCHALI/PV/Login';
+const CIRCULATION_PAYMENT_URL = 'https://portalpagos.smc.cl/CONCHALI/PV/Inicio';
 
 interface PermitProcedure {
   title: string;

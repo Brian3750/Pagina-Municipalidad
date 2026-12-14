@@ -90,7 +90,7 @@ const TRAMITES_ONLINE_COLUMNS: TramitesOnlineGroup[][] = [
       icon: CreditCard,
       links: [
         { label: 'Patentes Comerciales', type: 'page', pageId: 'tramites-patentes' },
-        { label: 'Permisos de Circulación', type: 'external', url: 'https://portalpagos.smc.cl/CONCHALI/PV/Login' },
+        { label: 'Permisos de Circulación', type: 'page', pageId: 'tramites-circulacion' },
       ],
     },
     {
@@ -99,8 +99,8 @@ const TRAMITES_ONLINE_COLUMNS: TramitesOnlineGroup[][] = [
       links: [
         {
           label: 'Pago Derechos de Aseo',
-          type: 'external',
-          url: 'https://pago.smc.cl/pagoAseov2/Login.aspx?ReturnUrl=%2fpagoAseov2%2fSistema%2fPrincipal.aspx',
+          type: 'page',
+          pageId: 'tramites-aseo',
         },
         { label: 'Exención Derechos de Aseo', type: 'page', pageId: 'tramites-aseo-exencion' },
       ],
@@ -116,17 +116,17 @@ const TRAMITES_ONLINE_QUICK_LINKS: TramitesOnlineQuickLink[] = [
   {
     label: 'Multas',
     type: 'external',
-    url: 'https://pago.smc.cl/pagoRMNPv2/(S(qibb10tq2vhsx1a2ru4bpb3q))/Login.aspx?ReturnUrl=%2fpagoRMNPv2%2fSistema%2fPrincipal.aspx%3fparam1%3dvP6%2fmd4I4bvcVwUDrCKY5OA7EY6ps1R%2bB9yuVRQrxQQB7%2fHEe4q%2bHTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ%2bSqYirRB9sctnm%2fI%2blM%2boPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN%2fHxrjnKE%2bVcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa%2fysqjpf%2fmTFWKxaQzij5gbQih8vqaFlwD0ATiu%2fkNDCFC6T1Lt1M%2b3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR%26param2%3dCnj%2feMidRKR95uw7ecYghsROKaw7CCLB7bDs2m%2buB74%3d&param1=vP6/md4I4bvcVwUDrCKY5OA7EY6ps1R+B9yuVRQrxQQB7/HEe4q+HTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ+SqYirRB9sctnm/I+lM+oPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN/HxrjnKE+VcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa/ysqjpf/mTFWKxaQzij5gbQih8vqaFlwD0ATiu/kNDCFC6T1Lt1M+3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR&param2=Cnj/eMidRKR95uw7ecYghsROKaw7CCLB7bDs2m+uB74=',
+    url: 'https://pago.smc.cl/pagoRMNPv2/muni/conchali.aspx',
   },
   {
     label: 'Convenio TAG',
     type: 'external',
-    url: 'https://pago.smc.cl/pagoVARIOSv2/Login.aspx?ReturnUrl=%2fpagoVARIOSv2%2fSistema%2fPrincipal.aspx',
+    url: 'https://appl.smc.cl/PagoVARIOS/muni/conchali.aspx',
   },
   {
     label: 'Pagos Varios',
     type: 'external',
-    url: 'https://pago.smc.cl/pagoVARIOSv2/Login.aspx?ReturnUrl=%2fpagoVARIOSv2%2fSistema%2fPrincipal.aspx',
+    url: 'https://pago.smc.cl/pagoVARIOSv2/muni/conchali.aspx',
   },
 ];
 
@@ -796,7 +796,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={openDropdown === 'pagar'}
               className="inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 border-transparent text-[#1A2332] hover:text-[#72019c] hc-text transition-colors cursor-pointer"
             >
-              <span>Pagar</span>
+              <span>Pagos</span>
               <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             {openDropdown === 'pagar' && (
@@ -1252,7 +1252,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
               aria-expanded={mobileSection === 'pagar'}
             >
-              <span>Pagar</span>
+              <span>Pagos</span>
               <ChevronDown className={`w-5 h-5 ${mobileSection === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             {mobileSection === 'pagar' && (
