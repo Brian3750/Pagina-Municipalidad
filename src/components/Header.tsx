@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ExternalRedirectTarget, PageId } from '../types/portal';
+import { TRAMITES_DATA } from '../data/municipalData';
 import { MunicipalShield } from './MunicipalShield';
 import { backIn } from 'motion';
 
@@ -31,7 +32,7 @@ interface HeaderProps {
   onToggleHighContrast: () => void;
 }
 
-type DropdownKey = 'municipio' | 'sociales' | 'tramites-linea' | null;
+type DropdownKey = 'municipio' | 'sociales' | 'tramites-linea' | 'pagar' | null;
 type MobileSectionKey = DropdownKey | 'laboral' | 'mujer';
 
 type MunicipalityLink = { label: string } & (
@@ -89,7 +90,7 @@ const TRAMITES_ONLINE_COLUMNS: TramitesOnlineGroup[][] = [
       icon: CreditCard,
       links: [
         { label: 'Patentes Comerciales', type: 'page', pageId: 'tramites-patentes' },
-        { label: 'Permisos de Circulación', type: 'page', pageId: 'tramites-circulacion' },
+        { label: 'Permisos de Circulación', type: 'external', url: 'https://portalpagos.smc.cl/CONCHALI/PV/Login' },
       ],
     },
     {
@@ -115,7 +116,7 @@ const TRAMITES_ONLINE_QUICK_LINKS: TramitesOnlineQuickLink[] = [
   {
     label: 'Multas',
     type: 'external',
-    url: 'https://pago.smc.cl/pagoRMNPv2/(S(1oq0aeeoue4b4vroigmfehlw))/Login.aspx?ReturnUrl=%2fpagoRMNPv2%2fSistema%2fPrincipal.aspx%3fparam1%3dvP6%2fmd4I4bvcVwUDrCKY5OA7EY6ps1R%2bB9yuVRQrxQQB7%2fHEe4q%2bHTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ%2bSqYirRB9sctnm%2fI%2blM%2boPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN%2fHxrjnKE%2bVcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa%2fysqjpf%2fmTFWKxaQzij5gbQih8vqaFlwD0ATiu%2fkNDCFC6T1Lt1M%2b3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR%26param2%3dCnj%2feMidRKR95uw7ecYghsROKaw7CCLB7bDs2m%2buB74%3d&param1=vP6/md4I4bvcVwUDrCKY5OA7EY6ps1R+B9yuVRQrxQQB7/HEe4q+HTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ+SqYirRB9sctnm/I+lM+oPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN/HxrjnKE+VcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa/ysqjpf/mTFWKxaQzij5gbQih8vqaFlwD0ATiu/kNDCFC6T1Lt1M+3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR&param2=Cnj/eMidRKR95uw7ecYghsROKaw7CCLB7bDs2m+uB74=',
+    url: 'https://pago.smc.cl/pagoRMNPv2/(S(qibb10tq2vhsx1a2ru4bpb3q))/Login.aspx?ReturnUrl=%2fpagoRMNPv2%2fSistema%2fPrincipal.aspx%3fparam1%3dvP6%2fmd4I4bvcVwUDrCKY5OA7EY6ps1R%2bB9yuVRQrxQQB7%2fHEe4q%2bHTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ%2bSqYirRB9sctnm%2fI%2blM%2boPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN%2fHxrjnKE%2bVcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa%2fysqjpf%2fmTFWKxaQzij5gbQih8vqaFlwD0ATiu%2fkNDCFC6T1Lt1M%2b3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR%26param2%3dCnj%2feMidRKR95uw7ecYghsROKaw7CCLB7bDs2m%2buB74%3d&param1=vP6/md4I4bvcVwUDrCKY5OA7EY6ps1R+B9yuVRQrxQQB7/HEe4q+HTKjYpi1MlrlXMjvOlXrttNsvC1vo5L3fAoUpvRuV3Uw6jJ+SqYirRB9sctnm/I+lM+oPL4F4AOXFSEHVAQOXLn7H3cdrgGCKdFCPZgyvSIK5mbSqj63m1c36zuUQuvyTfY0Zm6S7aJ2MAY9f8jptlr42zPN/HxrjnKE+VcEBQdlVakFWckKKDKZiyvLrNd48DJGn06y3YwCxOIylzkHSecwgX2ODNYNYILpCMPljwjzMV8VKQa/ysqjpf/mTFWKxaQzij5gbQih8vqaFlwD0ATiu/kNDCFC6T1Lt1M+3ccyvP89dwK2RoyFGRoQxqzFfgCC3lIs5CFR&param2=Cnj/eMidRKR95uw7ecYghsROKaw7CCLB7bDs2m+uB74=',
   },
   {
     label: 'Convenio TAG',
@@ -127,6 +128,17 @@ const TRAMITES_ONLINE_QUICK_LINKS: TramitesOnlineQuickLink[] = [
     type: 'external',
     url: 'https://pago.smc.cl/pagoVARIOSv2/Login.aspx?ReturnUrl=%2fpagoVARIOSv2%2fSistema%2fPrincipal.aspx',
   },
+];
+
+const PAGAR_LINKS = [
+  ...TRAMITES_DATA.flatMap((tramite) =>
+    tramite.id !== 'multas-tag' && tramite.externalPaymentUrl
+      ? [{ label: tramite.title, url: tramite.externalPaymentUrl }]
+      : []
+  ),
+  ...TRAMITES_ONLINE_QUICK_LINKS.flatMap((link) =>
+    link.type === 'external' ? [{ label: link.label, url: link.url }] : []
+  ),
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -777,6 +789,34 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => toggleDropdown('pagar')}
+              aria-expanded={openDropdown === 'pagar'}
+              className="inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 border-transparent text-[#1A2332] hover:text-[#72019c] hc-text transition-colors cursor-pointer"
+            >
+              <span>Pagar</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+            {openDropdown === 'pagar' && (
+              <div className="absolute right-0 top-full mt-2 w-64 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
+                {PAGAR_LINKS.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpenDropdown(null)}
+                    className="block px-4 py-2.5 text-[14px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
         </nav>
 
         {/* Menú móvil */}
@@ -1201,6 +1241,37 @@ export const Header: React.FC<HeaderProps> = ({
                     )
                   )}
                 </div>
+              </div>
+            )}
+          </div>
+
+          <div className="border-b border-[#DDE3EA]">
+            <button
+              type="button"
+              onClick={() => setMobileSection((section) => (section === 'pagar' ? null : 'pagar'))}
+              className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
+              aria-expanded={mobileSection === 'pagar'}
+            >
+              <span>Pagar</span>
+              <ChevronDown className={`w-5 h-5 ${mobileSection === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+            {mobileSection === 'pagar' && (
+              <div className="pl-3 pb-3">
+                {PAGAR_LINKS.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      setMobileSection(null);
+                    }}
+                    className="block py-2.5 text-sm text-[#4A5568] hc-muted"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
             )}
           </div>
