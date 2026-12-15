@@ -110,26 +110,24 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div>
       {/* 1. HERO SECTION FUNCIONAL */}
-      <section className="relative bg-[#72019c] text-white overflow-hidden">
-        <div className="absolute inset-0">
+      <section className="relative isolate grid grid-cols-1 bg-[#72019c] text-white overflow-hidden lg:grid-cols-2">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {HERO_SLIDES.map((slide, index) => (
             <img
               key={slide.src}
               src={slide.src}
-              alt={slide.alt}
-              aria-hidden={index !== heroSlide}
+              alt=""
               className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
                 index === heroSlide ? 'opacity-100' : 'opacity-0'
               }`}
             />
           ))}
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#72019c]/95 via-[#72019c]/85 to-[#72019c]/55"
-            aria-hidden="true"
-          />
+          <div className="absolute left-0 right-0 top-0 h-[calc(100%-260px)] bg-[#72019c]/85 lg:inset-y-0 lg:right-1/2 lg:h-auto" />
         </div>
 
-        <div className="relative max-w-[1280px] mx-auto px-4 lg:px-6 py-14 sm:py-20 lg:py-24">
+        <div className="relative z-10 order-2 min-h-[260px] lg:order-2 lg:min-h-0" aria-hidden="true" />
+
+        <div className="relative z-10 order-1 w-full max-w-[640px] px-4 lg:px-6 py-14 sm:py-20 lg:py-24 lg:justify-self-end">
           <div className="max-w-3xl space-y-6">
             <p className="text-sm sm:text-base font-semibold text-[#E4D6ED]">
               Ilustre Municipalidad de Conchalí · Región Metropolitana
@@ -228,7 +226,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="text-xs font-semibold text-white/80 mb-2.5">
                 Accesos rápidos frecuentes:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 max-w-3xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 max-w-3xl">
                 {[
                   {
                     label: 'Permiso Circulación',

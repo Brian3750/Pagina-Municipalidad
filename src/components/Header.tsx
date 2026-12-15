@@ -76,6 +76,16 @@ import domEnLineaImage from '../assets/images/menu-previews/dom-en-linea.png';
 import licenciaNuevaImage from '../assets/images/menu-previews/licencia-nueva.png';
 import renovacionLicenciaImage from '../assets/images/menu-previews/renovacion-licencia.png';
 import duplicadoLicenciaImage from '../assets/images/menu-previews/duplicado-licencia.png';
+import patentesComercialesImage from '../assets/images/menu-previews/patentes-comerciales.png';
+import permisosCirculacionImage from '../assets/images/menu-previews/permisos-circulacion.png';
+import pagoDerechosAseoImage from '../assets/images/menu-previews/pago-derechos-aseo.png';
+import multasImage from '../assets/images/menu-previews/multas.png';
+import pagosVariosImage from '../assets/images/menu-previews/pagos-varios.png';
+import exencionDerechosAseoImage from '../assets/images/menu-previews/exencion-derechos-aseo.png';
+import convenioTagImage from '../assets/images/menu-previews/convenio-tag.png';
+import pagosEnLineaPanelImage from '../assets/images/menu-previews/panel-pagos-en-linea.png';
+import tramitesEnLineaPanelImage from '../assets/images/menu-previews/panel-tramites-en-linea.png';
+import serviciosSocialesPanelImage from '../assets/images/menu-previews/panel-servicios-sociales.png';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -354,25 +364,27 @@ const MENU_PREVIEW_IMAGES: Partial<Record<PageId, string>> = {
   'tramites-licencia-nueva': licenciaNuevaImage,
   'tramites-licencia-renovacion': renovacionLicenciaImage,
   'tramites-licencia-duplicado': duplicadoLicenciaImage,
-  'tramites-circulacion': civicImage,
-  'tramites-patentes': worksImage,
-  'tramites-aseo': dependenciesImage,
-  'tramites-aseo-exencion': dependenciesImage,
+  'tramites-circulacion': permisosCirculacionImage,
+  'tramites-patentes': patentesComercialesImage,
+  'tramites-aseo': pagoDerechosAseoImage,
+  'tramites-aseo-exencion': exencionDerechosAseoImage,
 };
 
 const MENU_PREVIEW_IMAGES_BY_LABEL: Record<string, string> = {
   'Registro Civil Conchalí': registroCivilImage,
   'DOM en Línea': domEnLineaImage,
   'Denuncia de Luminaria Defectuosa': denunciaLuminariaImage,
-  'Convenio TAG': civicImage,
-  'Pagos Varios': dependenciesImage,
-  Multas: civicImage,
+  'Pago Permiso de Circulación': permisosCirculacionImage,
+  'Pago Derechos de Aseo': pagoDerechosAseoImage,
+  'Convenio TAG': convenioTagImage,
+  'Pagos Varios': pagosVariosImage,
+  Multas: multasImage,
 };
 
 const DEFAULT_MENU_IMAGES: Record<string, string> = {
   'Tu Municipalidad': dependenciesImage,
-  'Servicios Sociales': alcaldeCommunityImage,
-  'Trámites en Línea': civicImage,
+  'Servicios Sociales': serviciosSocialesPanelImage,
+  'Trámites en Línea': tramitesEnLineaPanelImage,
 };
 
 const containsPage = (groups: MenuGroup[], page: PageId) =>
@@ -856,7 +868,7 @@ export const Header: React.FC<HeaderProps> = ({
                   'Pagos en línea',
                   'Accede a los portales oficiales de pago municipal.',
                   { label: 'Ver trámites en línea', onClick: () => setOpenMenu('tramites') },
-                  alcaldeCommunityImage,
+                  pagosEnLineaPanelImage,
                 )}
                 <div className="min-h-0 overflow-y-auto bg-[#FAF8FC] hc-surface p-4">
                   <p className="mb-3 text-sm text-[#4A5568] hc-muted">Se abren en el portal de pago, en una pestaña nueva.</p>
