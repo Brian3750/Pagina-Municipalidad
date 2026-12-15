@@ -1,26 +1,81 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Phone,
+  Accessibility,
+  ArrowRight,
+  Banknote,
+  Building2,
+  Briefcase,
+  Brush,
+  CarFront,
   ChevronDown,
-  Menu,
-  X,
-  ExternalLink,
+  ChevronRight,
   Contrast,
+  CreditCard,
+  Crown,
+  ExternalLink,
   Eye,
   FileText,
-  Scale,
+  HandHeart,
   HardHat,
-  CarFront,
+  IdCard,
+  Inbox,
   LampDesk,
-  CreditCard,
-  Brush,
-  ChevronRight,
+  Landmark,
+  MapPin,
+  Menu,
+  PawPrint,
+  Phone,
+  Receipt,
+  Scale,
+  ScrollText,
+  Store,
+  Trash2,
+  Users,
+  Venus,
+  Wallet,
+  X,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ExternalRedirectTarget, PageId } from '../types/portal';
 import { TRAMITES_DATA } from '../data/municipalData';
 import { MunicipalShield } from './MunicipalShield';
-import { backIn } from 'motion';
+import alcaldeCommunityImage from '../assets/images/alcalde-comunidad.jpg';
+import alcaldePortraitImage from '../assets/images/alcalde-retrato.jpg';
+import civicImage from '../assets/images/hero_conchali_civic_1795294792667.jpg';
+import cultureImage from '../assets/images/news_cultura_leganes_1795294792847.jpg';
+import dependenciesImage from '../assets/images/dependencias-municipales.png';
+import healthImage from '../assets/images/news_salud_cesfam_1795294793921.jpg';
+import worksImage from '../assets/images/news_obras_pavimentacion_1795294792060.jpg';
+import concejalesImage from '../assets/images/menu-previews/concejales.png';
+import concursosPublicosImage from '../assets/images/menu-previews/concursos-publicos.png';
+import cosocImage from '../assets/images/menu-previews/cosoc-conchali.png';
+import juzgadoImage from '../assets/images/menu-previews/juzgado-policia-local.png';
+import registroCivilImage from '../assets/images/menu-previews/registro-civil-conchali.png';
+import adultoMayorImage from '../assets/images/menu-previews/adulto-mayor.png';
+import turismoImage from '../assets/images/menu-previews/turismo.png';
+import inclusionSocialImage from '../assets/images/menu-previews/inclusion-social.png';
+import subsidioAguaImage from '../assets/images/menu-previews/subsidio-agua-potable.png';
+import fondosParticipativosImage from '../assets/images/menu-previews/fondos-participativos.png';
+import pensionInvalidezImage from '../assets/images/menu-previews/pension-basica-invalidez.png';
+import subsidioFamiliarImage from '../assets/images/menu-previews/subsidio-unico-familiar.png';
+import becaEscolarImage from '../assets/images/menu-previews/beca-escolar.png';
+import becaSuperiorImage from '../assets/images/menu-previews/beca-educacion-superior.png';
+import programa4a7Image from '../assets/images/menu-previews/programa-4-a-7.png';
+import mujeresJefasHogarImage from '../assets/images/menu-previews/mujeres-jefas-hogar.png';
+import violenciaIntrafamiliarImage from '../assets/images/menu-previews/violencia-intrafamiliar.png';
+import juventudImage from '../assets/images/menu-previews/juventud.png';
+import asuntosReligiososImage from '../assets/images/menu-previews/asuntos-religiosos.png';
+import ofertasTrabajoImage from '../assets/images/menu-previews/ofertas-trabajo.png';
+import capacitacionesImage from '../assets/images/menu-previews/capacitaciones.png';
+import atencionVeterinariaImage from '../assets/images/menu-previews/atencion-veterinaria.png';
+import desratizacionImage from '../assets/images/menu-previews/desratizacion.png';
+import constitucionOrganizacionesImage from '../assets/images/menu-previews/constitucion-organizaciones.png';
+import oficinaPartesImage from '../assets/images/menu-previews/oficina-partes-opir.png';
+import denunciaLuminariaImage from '../assets/images/menu-previews/denuncia-luminaria.png';
+import domEnLineaImage from '../assets/images/menu-previews/dom-en-linea.png';
+import licenciaNuevaImage from '../assets/images/menu-previews/licencia-nueva.png';
+import renovacionLicenciaImage from '../assets/images/menu-previews/renovacion-licencia.png';
+import duplicadoLicenciaImage from '../assets/images/menu-previews/duplicado-licencia.png';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -32,14 +87,11 @@ interface HeaderProps {
   onToggleHighContrast: () => void;
 }
 
-type DropdownKey = 'municipio' | 'sociales' | 'tramites-linea' | 'pagar' | null;
-type MobileSectionKey = DropdownKey | 'laboral' | 'mujer';
+type MenuKey = 'municipio' | 'sociales' | 'tramites' | 'pagar';
 
-type MunicipalityLink = { label: string } & (
-  | { pageId: PageId; url?: never }
-  | { url: string; pageId?: never }
-  | { disabled: true; pageId?: never; url?: never }
-);
+type MenuLink = { label: string; pageId?: PageId; url?: string; disabled?: boolean };
+
+type MenuGroup = { label: string; icon: LucideIcon; links: MenuLink[] };
 
 const MUNICIPALITY_LINKS = [
   { label: 'Alcalde', pageId: 'municipio-alcaldia' },
@@ -49,7 +101,68 @@ const MUNICIPALITY_LINKS = [
   { label: 'Dependencias Municipales', pageId: 'municipio-dependencias' },
   { label: 'Juzgado Policía Local', pageId: 'municipio-juzgado-policia-local' },
   { label: 'Registro Civil Conchalí', url: 'https://www.registrocivil.cl/' },
-] satisfies MunicipalityLink[];
+] satisfies MenuLink[];
+
+const SOCIAL_GROUPS: MenuGroup[] = [
+  {
+    label: 'Ayudas Sociales',
+    icon: HandHeart,
+    links: [
+      { label: 'Adulto Mayor', pageId: 'servicios-adulto-mayor' },
+      { label: 'Turismo', pageId: 'servicios-turismo-familiar' },
+      { label: 'Inclusión Social', pageId: 'servicios-inclusion-social' },
+      { label: 'Subsidio Agua Potable', pageId: 'servicios-subsidio-agua-potable' },
+      { label: 'Fondos Participativos', pageId: 'servicios-fondos-concursables' },
+    ],
+  },
+  {
+    label: 'Asistencia Social',
+    icon: Accessibility,
+    links: [
+      { label: 'Pensión Básica por Invalidez', pageId: 'servicios-pension-invalidez' },
+      { label: 'Subsidio Único Familiar', pageId: 'servicios-suf' },
+      { label: 'Beca Escolar', pageId: 'servicios-beca-escolar' },
+      { label: 'Beca Educación Superior', pageId: 'servicios-beca-educacion-superior' },
+    ],
+  },
+  {
+    label: 'Mujer',
+    icon: Venus,
+    links: [
+      { label: 'Programa 4 a 7', pageId: 'servicios-programa-4-a-7' },
+      { label: 'Programa Mujeres Jefas de Hogar', pageId: 'servicios-mujeres-jefas-hogar' },
+      { label: 'Violencia Intrafamiliar', pageId: 'servicios-violencia-intrafamiliar' },
+      { label: 'Juventud', pageId: 'servicios-juventud' },
+      { label: 'Asuntos Religiosos', pageId: 'servicios-asuntos-religiosos' },
+    ],
+  },
+  {
+    label: 'Laboral',
+    icon: Briefcase,
+    links: [
+      { label: 'Ofertas de Trabajo', pageId: 'servicios-ofertas-trabajo' },
+      { label: 'Capacitaciones', pageId: 'servicios-capacitacion' },
+    ],
+  },
+  {
+    label: 'Veterinaria Municipal',
+    icon: PawPrint,
+    links: [
+      { label: 'Atención Veterinaria', pageId: 'servicios-atencion-veterinaria' },
+      { label: 'Desratización', pageId: 'servicios-desratizacion' },
+    ],
+  },
+  {
+    label: 'Secretaría Municipal',
+    icon: ScrollText,
+    links: [{ label: 'Constitución de Organizaciones', pageId: 'municipio-constitucion-organizaciones' }],
+  },
+  {
+    label: 'Oficina de Partes',
+    icon: Inbox,
+    links: [{ label: 'Recepción de parte, reclamo o sugerencia', pageId: 'contacto-recepcion-opir' }],
+  },
+];
 
 type TramitesOnlineLink =
   | { label: string; type: 'page'; pageId: PageId }
@@ -84,28 +197,6 @@ const TRAMITES_ONLINE_COLUMNS: TramitesOnlineGroup[][] = [
       links: [{ label: 'Denuncia de Luminaria Defectuosa', type: 'empty' }],
     },
   ],
-  [
-    {
-      label: 'Pagos',
-      icon: CreditCard,
-      links: [
-        { label: 'Patentes Comerciales', type: 'page', pageId: 'tramites-patentes' },
-        { label: 'Permisos de Circulación', type: 'page', pageId: 'tramites-circulacion' },
-      ],
-    },
-    {
-      label: 'Derechos de Aseo',
-      icon: Brush,
-      links: [
-        {
-          label: 'Pago Derechos de Aseo',
-          type: 'page',
-          pageId: 'tramites-aseo',
-        },
-        { label: 'Exención Derechos de Aseo', type: 'page', pageId: 'tramites-aseo-exencion' },
-      ],
-    },
-  ],
 ];
 
 type TramitesOnlineQuickLink =
@@ -130,9 +221,15 @@ const TRAMITES_ONLINE_QUICK_LINKS: TramitesOnlineQuickLink[] = [
   },
 ];
 
-const PAGAR_LINKS = [
+const PAGAR_LINKS: MenuLink[] = [
+  { label: 'Patentes Comerciales', pageId: 'tramites-patentes' },
+  { label: 'Permisos de Circulación', pageId: 'tramites-circulacion' },
+  { label: 'Exención Derechos de Aseo', pageId: 'tramites-aseo-exencion' },
   ...TRAMITES_DATA.flatMap((tramite) =>
-    tramite.id !== 'multas-tag' && tramite.externalPaymentUrl
+    tramite.id !== 'multas-tag' &&
+    tramite.id !== 'permiso-circulacion' &&
+    tramite.id !== 'patentes-comerciales' &&
+    tramite.externalPaymentUrl
       ? [{ label: tramite.title, url: tramite.externalPaymentUrl }]
       : []
   ),
@@ -140,6 +237,146 @@ const PAGAR_LINKS = [
     link.type === 'external' ? [{ label: link.label, url: link.url }] : []
   ),
 ];
+
+const toMenuLink = (link: TramitesOnlineLink | TramitesOnlineQuickLink): MenuLink =>
+  link.type === 'page'
+    ? { label: link.label, pageId: link.pageId }
+    : link.type === 'external'
+      ? { label: link.label, url: link.url }
+      : { label: link.label, disabled: true };
+
+const TRAMITES_GROUPS: MenuGroup[] = [
+  ...TRAMITES_ONLINE_COLUMNS.flat().map((group) => ({ ...group, links: group.links.map(toMenuLink) })),
+];
+
+const TOP_LINKS = [
+  {
+    label: 'Transparencia Activa',
+    title: 'Transparencia Activa Ley de Transparencia',
+    icon: Eye,
+    url: 'https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU062',
+  },
+  {
+    label: 'Solicitar Información',
+    title: 'Solicitar Información Ley de Transparencia',
+    icon: FileText,
+    url: 'https://www.portaltransparencia.cl/PortalPdT/web/guest/directorio-de-organismos-regulados?p_p_id=pdtorganismos_WAR_pdtorganismosportlet&orgcode=4e09b6516f56031b388b2060db53fc06',
+  },
+  {
+    label: 'Ley del Lobby',
+    title: 'Plataforma Ley del Lobby',
+    icon: Scale,
+    url: 'https://www.leylobby.gob.cl/instituciones/MU062',
+  },
+];
+
+const MUNICIPALITY_DETAILS: Record<string, { icon: LucideIcon; text: string }> = {
+  Alcalde: { icon: Crown, text: 'La máxima autoridad comunal' },
+  Concejales: { icon: Users, text: 'Concejo Municipal de Conchalí' },
+  'Concursos Públicos': { icon: Briefcase, text: 'Postula a cargos municipales' },
+  'COSOC Conchalí': { icon: HandHeart, text: 'Consejo de la sociedad civil' },
+  'Dependencias Municipales': { icon: MapPin, text: 'Direcciones y horarios' },
+  'Juzgado Policía Local': { icon: Scale, text: 'Causas, multas y formularios' },
+  'Registro Civil Conchalí': { icon: IdCard, text: 'Sitio del Registro Civil' },
+};
+
+const PAYMENT_ICONS: Record<string, LucideIcon> = {
+  'Pago Permiso de Circulación': CarFront,
+  'Permisos de Circulación': CarFront,
+  'Pago Derechos de Aseo': Trash2,
+  'Exención Derechos de Aseo': Brush,
+  'Patentes Comerciales': Store,
+  Multas: Receipt,
+  'Convenio TAG': CreditCard,
+  'Pagos Varios': Wallet,
+};
+
+const MENU_PREVIEW_DESCRIPTIONS: Partial<Record<PageId, string>> = {
+  'municipio-alcaldia': 'Conoce al alcalde y su trabajo junto a las vecinas y vecinos de Conchalí.',
+  'municipio-concejo': 'Revisa quiénes integran el Concejo Municipal y su labor comunal.',
+  'municipio-concursos-publicos': 'Encuentra convocatorias vigentes y oportunidades para trabajar en el municipio.',
+  'municipio-cosoc': 'Conoce el Consejo Comunal de Organizaciones de la Sociedad Civil y sus funciones.',
+  'municipio-dependencias': 'Ubica las direcciones municipales, sus servicios y lugares de atención.',
+  'municipio-juzgado-policia-local': 'Información sobre causas, trámites y atención del Juzgado de Policía Local.',
+  'municipio-constitucion-organizaciones': 'Orientación para constituir y registrar organizaciones comunitarias.',
+  'servicios-adulto-mayor': 'Programas, orientación y actividades municipales para personas mayores.',
+  'servicios-turismo-familiar': 'Conoce las alternativas de turismo familiar y recreación disponibles.',
+  'servicios-inclusion-social': 'Apoyos y orientación para avanzar hacia una comuna más inclusiva.',
+  'servicios-subsidio-agua-potable': 'Infórmate sobre los requisitos para solicitar el subsidio de agua potable.',
+  'servicios-fondos-concursables': 'Revisa fondos participativos y oportunidades para organizaciones comunitarias.',
+  'servicios-pension-invalidez': 'Orientación para acceder a la Pensión Básica Solidaria de Invalidez.',
+  'servicios-suf': 'Información y requisitos para solicitar el Subsidio Único Familiar.',
+  'servicios-beca-escolar': 'Conoce los apoyos y requisitos de las becas escolares municipales.',
+  'servicios-beca-educacion-superior': 'Información sobre becas y apoyo para estudiantes de educación superior.',
+  'servicios-programa-4-a-7': 'Apoyo para mujeres responsables de niñas y niños entre 6 y 13 años.',
+  'servicios-mujeres-jefas-hogar': 'Programa de fortalecimiento de la autonomía económica de las mujeres.',
+  'servicios-violencia-intrafamiliar': 'Encuentra orientación y apoyo municipal ante situaciones de violencia.',
+  'servicios-juventud': 'Programas, actividades y orientación para jóvenes de la comuna.',
+  'servicios-asuntos-religiosos': 'Información y apoyo para comunidades y organizaciones religiosas.',
+  'servicios-ofertas-trabajo': 'Revisa ofertas laborales y servicios municipales de intermediación.',
+  'servicios-capacitacion': 'Conoce cursos y oportunidades de capacitación para la comunidad.',
+  'servicios-atencion-veterinaria': 'Atención, vacunación y orientación para el cuidado de mascotas.',
+  'servicios-desratizacion': 'Solicita orientación municipal sobre control de plagas y desratización.',
+  'contacto-recepcion-opir': 'Ingresa consultas, reclamos o sugerencias y conoce cómo hacer seguimiento.',
+  'tramites-licencia-nueva': 'Requisitos y pasos para obtener una licencia de conducir por primera vez.',
+  'tramites-licencia-renovacion': 'Revisa cómo renovar tu licencia de conducir y qué documentos necesitas.',
+  'tramites-licencia-duplicado': 'Conoce los requisitos para solicitar un duplicado de licencia.',
+  'tramites-aseo-exencion': 'Infórmate sobre los requisitos para solicitar exención de derechos de aseo.',
+};
+
+const MENU_PREVIEW_IMAGES: Partial<Record<PageId, string>> = {
+  'municipio-alcaldia': alcaldePortraitImage,
+  'municipio-concejo': concejalesImage,
+  'municipio-concursos-publicos': concursosPublicosImage,
+  'municipio-cosoc': cosocImage,
+  'municipio-dependencias': dependenciesImage,
+  'municipio-juzgado-policia-local': juzgadoImage,
+  'municipio-constitucion-organizaciones': constitucionOrganizacionesImage,
+  'servicios-adulto-mayor': adultoMayorImage,
+  'servicios-turismo-familiar': turismoImage,
+  'servicios-inclusion-social': inclusionSocialImage,
+  'servicios-subsidio-agua-potable': subsidioAguaImage,
+  'servicios-fondos-concursables': fondosParticipativosImage,
+  'servicios-pension-invalidez': pensionInvalidezImage,
+  'servicios-suf': subsidioFamiliarImage,
+  'servicios-beca-escolar': becaEscolarImage,
+  'servicios-beca-educacion-superior': becaSuperiorImage,
+  'servicios-programa-4-a-7': programa4a7Image,
+  'servicios-mujeres-jefas-hogar': mujeresJefasHogarImage,
+  'servicios-violencia-intrafamiliar': violenciaIntrafamiliarImage,
+  'servicios-juventud': juventudImage,
+  'servicios-asuntos-religiosos': asuntosReligiososImage,
+  'servicios-ofertas-trabajo': ofertasTrabajoImage,
+  'servicios-capacitacion': capacitacionesImage,
+  'servicios-atencion-veterinaria': atencionVeterinariaImage,
+  'servicios-desratizacion': desratizacionImage,
+  'contacto-recepcion-opir': oficinaPartesImage,
+  'tramites-licencia-nueva': licenciaNuevaImage,
+  'tramites-licencia-renovacion': renovacionLicenciaImage,
+  'tramites-licencia-duplicado': duplicadoLicenciaImage,
+  'tramites-circulacion': civicImage,
+  'tramites-patentes': worksImage,
+  'tramites-aseo': dependenciesImage,
+  'tramites-aseo-exencion': dependenciesImage,
+};
+
+const MENU_PREVIEW_IMAGES_BY_LABEL: Record<string, string> = {
+  'Registro Civil Conchalí': registroCivilImage,
+  'DOM en Línea': domEnLineaImage,
+  'Denuncia de Luminaria Defectuosa': denunciaLuminariaImage,
+  'Convenio TAG': civicImage,
+  'Pagos Varios': dependenciesImage,
+  Multas: civicImage,
+};
+
+const DEFAULT_MENU_IMAGES: Record<string, string> = {
+  'Tu Municipalidad': dependenciesImage,
+  'Servicios Sociales': alcaldeCommunityImage,
+  'Trámites en Línea': civicImage,
+};
+
+const containsPage = (groups: MenuGroup[], page: PageId) =>
+  groups.some((group) => group.links.some((link) => link.pageId === page));
 
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
@@ -150,62 +387,133 @@ export const Header: React.FC<HeaderProps> = ({
   highContrast,
   onToggleHighContrast,
 }) => {
-  const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
+  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSection, setMobileSection] = useState<MobileSectionKey>(null);
-  const [organizationsOpen, setOrganizationsOpen] = useState(false);
-  const [mobileOrganizationsOpen, setMobileOrganizationsOpen] = useState(false);
-  const [assistanceOpen, setAssistanceOpen] = useState(false);
-  const [mobileAssistanceOpen, setMobileAssistanceOpen] = useState(false);
-  const [ayudasOpen, setAyudasOpen] = useState(false);
-  const [mobileAyudasOpen, setMobileAyudasOpen] = useState(false);
-  const [laboralOpen, setLaboralOpen] = useState(false);
-  const [mobileLaboralOpen, setMobileLaboralOpen] = useState(false);
-  const [mujerOpen, setMujerOpen] = useState(false);
-  const [mobileMujerOpen, setMobileMujerOpen] = useState(false);
-  const [secretariaOpen, setSecretariaOpen] = useState(false);
-  const [mobileSecretariaOpen, setMobileSecretariaOpen] = useState(false);
-  const [veterinariaMunicipalOpen, setVeterinariaMunicipalOpen] = useState(false);
-  const [mobileVeterinariaMunicipalOpen, setMobileVeterinariaMunicipalOpen] = useState(false);
-  const [oficinaPartesOpen, setOficinaPartesOpen] = useState(false);
-  const [mobileOficinaPartesOpen, setMobileOficinaPartesOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
+  const [hoveredItem, setHoveredItem] = useState<{ link: MenuLink; icon: LucideIcon } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  const closeAll = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+    setMobileSection(null);
+    setHoveredItem(null);
+  };
+
+  const previewDetails = (link: MenuLink) => {
+    const tramite = TRAMITES_DATA.find(
+      (item) =>
+        item.targetPage === link.pageId ||
+        item.title === link.label ||
+        (link.label === 'Multas' && item.id === 'multas-tag'),
+    );
+    const description =
+      (link.pageId && MENU_PREVIEW_DESCRIPTIONS[link.pageId]) ||
+      tramite?.shortDesc ||
+      MUNICIPALITY_DETAILS[link.label]?.text ||
+      (link.disabled
+        ? 'Este servicio aún no está disponible en línea.'
+        : link.url
+          ? `Accede a la plataforma oficial de ${link.label}.`
+          : `Información, orientación y atención municipal para ${link.label}.`);
+    const image =
+      (link.pageId && MENU_PREVIEW_IMAGES[link.pageId]) ||
+      MENU_PREVIEW_IMAGES_BY_LABEL[link.label] ||
+      civicImage;
+
+    return { description, image };
+  };
+
+  const renderPreviewContent = (
+    Icon: LucideIcon,
+    title: string,
+    text: string,
+    action: { label: string; onClick: () => void },
+    defaultImage: string,
+  ) => {
+    const preview = hoveredItem ? previewDetails(hoveredItem.link) : null;
+    const PreviewIcon = hoveredItem?.icon ?? Icon;
+
+    return (
+      <div className="flex flex-col gap-3 bg-gradient-to-br from-[#72019c] to-[#3A0151] p-6 text-white">
+        <span className="grid place-items-center w-12 h-12 rounded-xl bg-white/15">
+          <PreviewIcon className="w-6 h-6" aria-hidden="true" />
+        </span>
+        <p className="font-display font-extrabold text-[22px] leading-tight">
+          {hoveredItem?.link.label ?? title}
+        </p>
+        <p className="text-[13.5px] leading-relaxed text-white/85">
+          {preview?.description ?? text}
+        </p>
+        <img
+          src={preview?.image ?? defaultImage}
+          alt={hoveredItem ? `Imagen relacionada con ${hoveredItem.link.label}` : `Imagen de ${title}`}
+          className="mt-1 h-32 w-full rounded-lg object-cover"
+        />
+        {hoveredItem?.link.pageId ? (
+          <button
+            type="button"
+            onClick={() => go(hoveredItem.link.pageId!)}
+            className="mt-auto inline-flex items-center justify-between gap-2 rounded-lg bg-white px-4 py-2.5 text-[13.5px] font-bold text-[#72019c] hover:bg-[#F2ECF6] cursor-pointer"
+          >
+            Ver {hoveredItem.link.label}
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </button>
+        ) : hoveredItem?.link.url ? (
+          <a
+            href={hoveredItem.link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeAll}
+            className="mt-auto inline-flex items-center justify-between gap-2 rounded-lg bg-white px-4 py-2.5 text-[13.5px] font-bold text-[#72019c] hover:bg-[#F2ECF6]"
+          >
+            Abrir {hoveredItem.link.label}
+            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </a>
+        ) : hoveredItem ? null : (
+          <button
+            type="button"
+            onClick={action.onClick}
+            className="mt-auto inline-flex items-center justify-between gap-2 rounded-lg bg-white px-4 py-2.5 text-[13.5px] font-bold text-[#72019c] hover:bg-[#F2ECF6] cursor-pointer"
+          >
+            {action.label}
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    );
+  };
+
+  const renderCompactPreview = () => {
+    if (!hoveredItem) return null;
+    const preview = previewDetails(hoveredItem.link);
+    const PreviewIcon = hoveredItem.icon;
+
+    return (
+      <aside className="mx-3 mb-3 rounded-xl border border-[#E8E1EE] bg-[#FAF8FC] p-3 hc-card">
+        <div className="mb-2 flex items-center gap-2 font-semibold text-[#72019c] hc-link">
+          <PreviewIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{hoveredItem.link.label}</span>
+        </div>
+        <p className="mb-3 text-sm text-[#4A5568] hc-muted">{preview.description}</p>
+        <img
+          src={preview.image}
+          alt={`Imagen relacionada con ${hoveredItem.link.label}`}
+          className="h-36 w-full rounded-lg object-cover"
+        />
+      </aside>
+    );
+  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null);
-        setOrganizationsOpen(false);
-        setAssistanceOpen(false);
-        setAyudasOpen(false);
-        setLaboralOpen(false);
-        setMujerOpen(false);
-        setSecretariaOpen(false);
-        setVeterinariaMunicipalOpen(false);
-        setOficinaPartesOpen(false);
+        setOpenMenu(null);
+        setHoveredItem(null);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpenDropdown(null);
-        setMobileOpen(false);
-        setOrganizationsOpen(false);
-        setMobileOrganizationsOpen(false);
-        setAssistanceOpen(false);
-        setMobileAssistanceOpen(false);
-        setAyudasOpen(false);
-        setMobileAyudasOpen(false);
-        setLaboralOpen(false);
-        setMobileLaboralOpen(false);
-        setMujerOpen(false);
-        setMobileMujerOpen(false);
-        setSecretariaOpen(false);
-        setMobileSecretariaOpen(false);
-        setVeterinariaMunicipalOpen(false);
-        setMobileVeterinariaMunicipalOpen(false);
-        setOficinaPartesOpen(false);
-        setMobileOficinaPartesOpen(false);
-      }
+      if (e.key === 'Escape') closeAll();
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
@@ -216,36 +524,203 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   const go = (page: PageId) => {
-    setOpenDropdown(null);
-    setMobileOpen(false);
-    setOrganizationsOpen(false);
-    setMobileOrganizationsOpen(false);
-    setAssistanceOpen(false);
-    setMobileAssistanceOpen(false);
-    setAyudasOpen(false);
-    setMobileAyudasOpen(false);
-    setLaboralOpen(false);
-    setMobileLaboralOpen(false);
-    setMujerOpen(false);
-    setMobileMujerOpen(false);
-    setSecretariaOpen(false);
-    setMobileSecretariaOpen(false);
-    setVeterinariaMunicipalOpen(false);
-    setMobileVeterinariaMunicipalOpen(false);
-    setOficinaPartesOpen(false);
-    setMobileOficinaPartesOpen(false);
+    closeAll();
     onNavigate(page);
   };
 
-  const toggleDropdown = (key: DropdownKey) => {
-    setOpenDropdown((prev) => (prev === key ? null : key));
+  const renderLink = (link: MenuLink, Icon: LucideIcon = FileText) => {
+    const active = link.pageId === currentPage;
+    const style = `group flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 min-h-10 text-left text-[14px] leading-snug transition-colors ${
+      active
+        ? 'bg-[#F2ECF6] text-[#72019c] font-semibold hc-link'
+        : 'text-[#1A2332] hover:bg-[#F2ECF6] hover:text-[#72019c] hc-text'
+    }`;
+
+    if (link.disabled) {
+      return (
+        <span
+          key={link.label}
+          tabIndex={0}
+          onMouseEnter={() => setHoveredItem({ link, icon: Icon })}
+          onFocus={() => setHoveredItem({ link, icon: Icon })}
+          className="flex items-center justify-between gap-3 px-3 py-2 min-h-10 text-[14px] leading-snug text-[#4A5568] hc-muted"
+        >
+          {link.label}
+          <span className="shrink-0 rounded-full bg-[#F4F6F9] hc-surface px-2 py-0.5 text-[11px] font-semibold">Pronto</span>
+        </span>
+      );
+    }
+    if (link.url) {
+      return (
+        <a
+          key={link.label}
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={closeAll}
+          onMouseEnter={() => setHoveredItem({ link, icon: Icon })}
+          onFocus={() => setHoveredItem({ link, icon: Icon })}
+          className={style}
+        >
+          {link.label}
+          <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-50 group-hover:opacity-100" aria-label="(se abre en una pestaña nueva)" />
+        </a>
+      );
+    }
+    return (
+      <button
+        key={link.label}
+        type="button"
+        onClick={() => go(link.pageId!)}
+        onMouseEnter={() => setHoveredItem({ link, icon: Icon })}
+        onFocus={() => setHoveredItem({ link, icon: Icon })}
+        aria-current={active ? 'page' : undefined}
+        className={`${style} cursor-pointer`}
+      >
+        {link.label}
+        <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover:opacity-100" aria-hidden="true" />
+      </button>
+    );
   };
 
-  return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 w-full bg-white border-b border-[#DDE3EA] hc-surface shadow-xs"
+  const renderGroup = (group: MenuGroup) => {
+    const Icon = group.icon;
+    return (
+      <section key={group.label} className="break-inside-avoid mb-4 rounded-xl border border-[#E8E1EE] bg-white hc-card p-2">
+        <h3 className="flex items-center gap-3 px-2 py-1.5 text-[14px] font-bold text-[#1A2332] hc-text">
+          <span className="grid place-items-center w-9 h-9 shrink-0 rounded-lg bg-[#F2ECF6] text-[#72019c] hc-surface hc-link">
+            <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+          </span>
+          {group.label}
+        </h3>
+        <div className="mt-1">{group.links.map((link) => renderLink(link, group.icon))}</div>
+      </section>
+    );
+  };
+
+  const renderTile = (link: MenuLink, Icon: LucideIcon, text?: string) => {
+    const active = link.pageId === currentPage;
+    const style = `group flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all hover:border-[#72019c] hover:shadow-md hc-card cursor-pointer ${
+      active ? 'border-[#72019c] bg-[#F2ECF6]' : 'border-[#E8E1EE] bg-white'
+    }`;
+    const content = (
+      <>
+        <span className="grid place-items-center w-11 h-11 shrink-0 rounded-lg bg-[#F2ECF6] text-[#72019c] transition-colors group-hover:bg-[#72019c] group-hover:text-white hc-surface">
+          <Icon className="w-5 h-5" aria-hidden="true" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block text-[14px] font-bold leading-snug text-[#1A2332] hc-text">{link.label}</span>
+          {text && <span className="block text-[12.5px] leading-snug text-[#4A5568] hc-muted">{text}</span>}
+        </span>
+        {link.url ? (
+          <ExternalLink className="w-4 h-4 shrink-0 text-[#72019c] opacity-50 group-hover:opacity-100 hc-link" aria-label="(se abre en una pestaña nueva)" />
+        ) : (
+          <ArrowRight className="w-4 h-4 shrink-0 text-[#72019c] opacity-0 group-hover:opacity-100 hc-link" aria-hidden="true" />
+        )}
+      </>
+    );
+    return link.url ? (
+      <a
+        key={link.label}
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={closeAll}
+        onMouseEnter={() => setHoveredItem({ link, icon: Icon })}
+        onFocus={() => setHoveredItem({ link, icon: Icon })}
+        className={style}
+      >
+        {content}
+      </a>
+    ) : (
+      <button
+        key={link.label}
+        type="button"
+        onClick={() => go(link.pageId!)}
+        onMouseEnter={() => setHoveredItem({ link, icon: Icon })}
+        onFocus={() => setHoveredItem({ link, icon: Icon })}
+        className={style}
+      >
+        {content}
+      </button>
+    );
+  };
+
+  const megaPanel = (
+    Icon: LucideIcon,
+    title: string,
+    text: string,
+    action: { label: string; onClick: () => void },
+    children: React.ReactNode,
+  ) => (
+    <div className="menu-panel absolute inset-x-0 top-full px-6 pt-2">
+      <div className="max-w-[1232px] mx-auto grid grid-cols-[260px_1fr] max-h-[calc(100vh-9rem)] overflow-hidden rounded-2xl border border-[#DDE3EA] bg-white hc-card shadow-2xl">
+        {renderPreviewContent(Icon, title, text, action, DEFAULT_MENU_IMAGES[title] ?? civicImage)}
+        <div className="min-h-0 overflow-y-auto bg-[#FAF8FC] hc-surface p-5">{children}</div>
+      </div>
+    </div>
+  );
+
+  const menuButton = (key: MenuKey, label: string, active: boolean) => (
+    <button
+      type="button"
+      onClick={() => {
+        setHoveredItem(null);
+        setOpenMenu((prev) => (prev === key ? null : key));
+      }}
+      aria-expanded={openMenu === key}
+      className={`relative inline-flex h-full items-center gap-1.5 px-3 text-[15px] font-semibold whitespace-nowrap cursor-pointer transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-full ${
+        openMenu === key || active
+          ? 'text-[#72019c] after:bg-[#72019c] hc-link'
+          : 'text-[#1A2332] hover:text-[#72019c] hc-text'
+      }`}
     >
+      {label}
+      <ChevronDown className={`w-4 h-4 transition-transform ${openMenu === key ? 'rotate-180' : ''}`} aria-hidden="true" />
+    </button>
+  );
+
+  const isMunicipio = MUNICIPALITY_LINKS.some((item) => 'pageId' in item && item.pageId === currentPage);
+
+  const accessibility = (size: string) => (
+    <div className="flex items-center gap-1.5" role="group" aria-label="Herramientas de accesibilidad">
+      <button type="button" onClick={() => onChangeFontScale(-0.125)} disabled={fontScale <= 1} aria-label="Disminuir tamaño de texto" className={`${size} rounded border border-current/30 text-xs font-bold cursor-pointer disabled:opacity-40`}>
+        A-
+      </button>
+      <button type="button" onClick={() => onChangeFontScale(0.125)} disabled={fontScale >= 1.25} aria-label="Aumentar tamaño de texto" className={`${size} rounded border border-current/30 text-xs font-bold cursor-pointer disabled:opacity-40`}>
+        A+
+      </button>
+      <button type="button" onClick={onToggleHighContrast} aria-pressed={highContrast} aria-label="Alto contraste" title="Alto contraste" className={`${size} inline-flex items-center justify-center rounded border cursor-pointer ${highContrast ? 'bg-[#FFD400] text-black border-[#FFD400]' : 'border-current/30'}`}>
+        <Contrast className="w-3.5 h-3.5" aria-hidden="true" />
+      </button>
+    </div>
+  );
+
+  const mobileAccordion = (key: MenuKey, label: string, children: React.ReactNode) => (
+    <div className="border-b border-[#DDE3EA]">
+      <button
+        type="button"
+        onClick={() => {
+          setHoveredItem(null);
+          setMobileSection((s) => (s === key ? null : key));
+        }}
+        aria-expanded={mobileSection === key}
+        className="w-full flex items-center justify-between py-3 px-3 min-h-12 font-semibold text-base cursor-pointer"
+      >
+        {label}
+        <ChevronDown className={`w-5 h-5 transition-transform ${mobileSection === key ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {mobileSection === key && (
+        <>
+          <div className="pb-3">{children}</div>
+          {renderCompactPreview()}
+        </>
+      )}
+    </div>
+  );
+
+  return (
+    <header ref={headerRef} className="sticky top-0 z-40 w-full bg-white border-b border-[#DDE3EA] hc-surface shadow-sm">
       <a
         href="#contenido-principal"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#72019c] focus:text-white focus:rounded-md focus:font-semibold"
@@ -253,57 +728,29 @@ export const Header: React.FC<HeaderProps> = ({
         Saltar al contenido principal
       </a>
 
-      {/* Barra Superior Institucional (Desktop) — compacta y accesible */}
-      <div className="hidden lg:block bg-[#72019c] text-white text-[13px] border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-6 h-14 flex items-center justify-between gap-6">
-          <div className="flex flex-col items-start gap-0.5">
-            <a
-              href="tel:1425"
-              className="inline-flex items-center gap-2 font-semibold text-white hover:text-white/80 transition-colors whitespace-nowrap shrink-0"
-              title="Llamar a Seguridad Pública y Emergencias Comunales"
-            >
-              <Phone className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-              <span>Emergencias y Seguridad Pública: 1425</span>
+      <div className="h-1 bg-gradient-to-r from-[#72019c] via-[#B455D6] to-[#237A3B]" aria-hidden="true" />
+
+      {/* Barra superior */}
+      <div className="hidden xl:block bg-[#4E016B] text-white text-[13px]">
+        <div className="max-w-[1280px] mx-auto px-6 min-h-10 py-1 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-5 whitespace-nowrap">
+            <a href="tel:1425" className="inline-flex items-center gap-1.5 font-semibold hover:underline">
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              Emergencias 1425
             </a>
-            <a
-              href="tel:+56228286100"
-              className="inline-flex items-center gap-2 pl-5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0"
-              title="Llamar a Central Telefónica Municipalidad de Conchalí"
-            >
-              <Phone className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-              <span>Central Telefónico: 228286100</span>
+            <a href="tel:+56228286100" className="text-white/85 hover:text-white hover:underline">
+              Central 228286100
             </a>
           </div>
 
-          <div className="flex items-center gap-5">
-            <nav aria-label="Accesos institucionales superiores" className="flex items-center gap-4">
-              <a
-                href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU062"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Eye className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-                <span>Transparencia Activa Ley de Transparencia</span>
-              </a>
-              <a
-                href="https://www.portaltransparencia.cl/PortalPdT/web/guest/directorio-de-organismos-regulados?p_p_id=pdtorganismos_WAR_pdtorganismosportlet&orgcode=4e09b6516f56031b388b2060db53fc06"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-                <span>Solicitar Información Ley de Transparencia</span>
-              </a>
-              <a
-                href="https://www.leylobby.gob.cl/instituciones/MU062"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Scale className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-                <span>Plataforma Ley del Lobby</span>
-              </a>
+          <div className="flex items-center gap-5 whitespace-nowrap">
+            <nav aria-label="Accesos institucionales" className="flex items-center gap-5">
+              {TOP_LINKS.map((item) => (
+                <a key={item.label} href={item.url} title={item.title} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/85 hover:text-white hover:underline">
+                  <item.icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  {item.label}
+                </a>
+              ))}
               <button
                 type="button"
                 onClick={() =>
@@ -311,1005 +758,163 @@ export const Header: React.FC<HeaderProps> = ({
                     title: 'Webmail Funcionarios Municipales',
                     gatewayName: 'Correo Institucional Municipalidad de Conchalí',
                     url: 'https://webmail.conchali.cl',
-                    description:
-                      'Acceso exclusivo para funcionarias y funcionarios municipales al sistema de correo institucional.',
-                      
+                    description: 'Acceso exclusivo para funcionarias y funcionarios municipales al sistema de correo institucional.',
                   })
                 }
-                className="inline-flex items-center gap-1 text-white/90 hover:text-white hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-white/85 hover:text-white hover:underline cursor-pointer"
               >
-                <span>Webmail Funcionarios</span>
+                Webmail
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </button>
             </nav>
-
-            <span className="text-white/30" aria-hidden="true">|</span>
-
-            {/* Selector de Accesibilidad WCAG 2.1 AA */}
-            <div className="flex items-center gap-1.5" role="group" aria-label="Herramientas de accesibilidad">
-              <button
-                type="button"
-                onClick={() => onChangeFontScale(-0.125)}
-                disabled={fontScale <= 1}
-                aria-label="Disminuir tamaño de texto"
-                className="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 disabled:opacity-40 text-xs font-bold cursor-pointer transition-colors"
-              >
-                A-
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeFontScale(0.125)}
-                disabled={fontScale >= 1.25}
-                aria-label="Aumentar tamaño de texto"
-                className="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 disabled:opacity-40 text-xs font-bold cursor-pointer transition-colors"
-              >
-                A+
-              </button>
-              <button
-                type="button"
-                onClick={onToggleHighContrast}
-                aria-pressed={highContrast}
-                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
-                  highContrast
-                    ? 'bg-[#FFD400] text-black'
-                    : 'bg-white/10 text-white hover:bg-white/20'
-                }`}
-              >
-                <Contrast className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Alto Contraste</span>
-              </button>
-            </div>
+            <span className="h-4 w-px bg-white/30" aria-hidden="true" />
+            {accessibility('h-7 min-w-8 px-1.5')}
           </div>
         </div>
       </div>
 
-      {/* Navegación Principal */}
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-6 h-16 lg:h-[72px] flex items-center justify-between gap-4">
-        {/* Identidad Institucional */}
-        <button
-          type="button"
-          onClick={() => go('inicio')}
-          className="flex items-center gap-2.5 text-left cursor-pointer shrink-0 group"
-        >
-          <MunicipalShield className="w-8 h-9 lg:w-9 lg:h-10 shrink-0" />
-          <span className="font-display font-bold text-[17px] lg:text-[18px] tracking-tight text-[#72019c] hc-text whitespace-nowrap shrink-0">
-            Municipalidad de Conchalí
+      {/* Navegación principal */}
+      <div className="max-w-[1280px] mx-auto px-4 xl:px-6 h-16 xl:h-[76px] flex items-center justify-between gap-4">
+        <button type="button" onClick={() => go('inicio')} className="flex items-center gap-3 text-left cursor-pointer shrink-0">
+          <MunicipalShield className="w-10 h-11 shrink-0" />
+          <span className="flex flex-col leading-tight whitespace-nowrap">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4A5568] hc-muted">Municipalidad de</span>
+            <span className="font-display font-extrabold text-[21px] tracking-tight text-[#72019c] hc-text">Conchalí</span>
           </span>
         </button>
 
-        {/* Menú Principal Desktop */}
-        <nav aria-label="Menú principal" className="hidden lg:flex items-center gap-5 xl:gap-6">
+        <nav aria-label="Menú principal" className="hidden xl:flex h-full items-stretch gap-1">
           <button
             type="button"
             onClick={() => go('inicio')}
-            className={`text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
-              currentPage === 'inicio'
-                ? 'text-[#72019c] border-[#72019c] hc-link'
-                : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
+            className={`relative px-3 text-[15px] font-semibold cursor-pointer after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-full ${
+              currentPage === 'inicio' && !openMenu ? 'text-[#72019c] after:bg-[#72019c] hc-link' : 'text-[#1A2332] hover:text-[#72019c] hc-text'
             }`}
           >
             Inicio
           </button>
 
-          {/* Dropdown Municipio */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => toggleDropdown('municipio')}
-              aria-expanded={openDropdown === 'municipio'}
-              className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
-                currentPage.startsWith('municipio-')
-                  ? 'text-[#72019c] border-[#72019c] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'
-              }`}
-            >
-              <span>Municipalidad</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'municipio' ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            {openDropdown === 'municipio' && (
-              <div className="absolute left-0 top-full mt-1 w-72 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
-                {MUNICIPALITY_LINKS.map((item) => (
-                  'disabled' in item && item.disabled ? (
-                    <button
-                      key={item.label}
-                      type="button"
-                      disabled
-                      className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332]/50 hc-text font-medium cursor-not-allowed"
-                    >
-                      {item.label}
-                    </button>
-                  ) : item.pageId ? (
-                    <button
-                      key={item.label}
-                      type="button"
-                      onClick={() => go(item.pageId)}
-                      className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </button>
-                  ) : (
-                    <a
-                      key={item.label}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </a>
-                  )
-                ))}
-              </div>
-            )}
+          <div className="flex">
+            {menuButton('municipio', 'Municipalidad', isMunicipio)}
+            {openMenu === 'municipio' &&
+              megaPanel(
+                Landmark,
+                'Tu Municipalidad',
+                'Autoridades, organismos y dependencias de la comuna.',
+                { label: 'Ver dependencias', onClick: () => go('municipio-dependencias') },
+                <div className="grid grid-cols-3 gap-3">
+                  {MUNICIPALITY_LINKS.map((item) => {
+                    const detail = MUNICIPALITY_DETAILS[item.label];
+                    return renderTile(item, detail?.icon ?? Building2, detail?.text);
+                  })}
+                </div>,
+              )}
           </div>
 
-          {/* Dropdown Servicios Sociales */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => toggleDropdown('sociales')}
-              aria-expanded={openDropdown === 'sociales'}
-              className={`inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 transition-colors cursor-pointer ${
-                currentPage === 'servicios-ayudas-sociales' ||
-                currentPage === 'servicios-asistencia-social' ||
-                currentPage === 'servicios-pension-invalidez' ||
-                currentPage === 'servicios-suf' ||
-                currentPage === 'servicios-beca-escolar' ||
-                currentPage === 'servicios-beca-educacion-superior' ||
-                currentPage === 'servicios-fondos-concursables' ||
-                currentPage === 'servicios-adulto-mayor' ||
-                currentPage === 'servicios-turismo-familiar' ||
-                currentPage === 'servicios-inclusion-social' ||
-                currentPage === 'servicios-subsidio-agua-potable' ||
-                currentPage === 'servicios-ofertas-trabajo' ||
-                currentPage === 'servicios-capacitacion' ||
-                currentPage === 'servicios-programa-4-a-7' ||
-                currentPage === 'servicios-mujeres-jefas-hogar' ||
-                currentPage === 'servicios-violencia-intrafamiliar' ||
-                currentPage === 'servicios-juventud' ||
-                currentPage === 'servicios-asuntos-religiosos' ||
-                currentPage === 'municipio-constitucion-organizaciones' ||
-                currentPage === 'servicios-atencion-veterinaria' ||
-                currentPage === 'servicios-desratizacion' ||
-                currentPage === 'contacto-recepcion-opir'
-                  ? 'text-[#72019c] border-[#72019c] hc-link'
-                  : 'text-[#1A2332] border-transparent hover:text-[#72019c] hc-text'  
-              }`}
-            >
-              <span>Servicios Sociales</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'sociales' ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            {openDropdown === 'sociales' && (
-              <div className="absolute left-0 top-full mt-1 w-80 max-h-[calc(100vh-7rem)] overflow-y-auto bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
-                <button
-                  type="button"
-                  aria-expanded={ayudasOpen}
-                  onClick={() => setAyudasOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                >
-                  <span>Ayudas Sociales</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${ayudasOpen ? 'rotate-180' : '-rotate-90'}`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {ayudasOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-4">
-                    <div>
-                      <button
-                        type="button"
-                        aria-expanded={assistanceOpen}
-                        onClick={() => setAssistanceOpen((open) => !open)}
-                        className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                      >
-                        <span>Asistencia Social</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform ${assistanceOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                      </button>
-                      {assistanceOpen && (
-                        <div className="border-l-2 border-[#72019c] ml-4">
-                          {[
-                            { id: 'servicios-pension-invalidez' as PageId, label: 'Pensión Básica por Invalidez' },
-                            { id: 'servicios-suf' as PageId, label: 'Subsidio Único Familiar' },
-                            { id: 'servicios-beca-escolar' as PageId, label: 'Beca Escolar' },
-                            { id: 'servicios-beca-educacion-superior' as PageId, label: 'Beca Educación Superior' },
-                          ].map((item) => (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => go(item.id)}
-                              className="block w-full text-left px-4 py-2.5 text-xs text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                            >
-                              {item.label}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                    <div>
-                      <button
-                        type="button"
-                        aria-expanded={organizationsOpen}
-                        onClick={() => setOrganizationsOpen((open) => !open)}
-                        className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                      >
-                        <span>Organizaciones Comunitarias</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform ${organizationsOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                      </button>
-                      {organizationsOpen && (
-                        <div className="border-l-2 border-[#72019c] ml-4">
-                          <button
-                            type="button"
-                            onClick={() => go('servicios-fondos-concursables')}
-                            className="block w-full text-left px-4 py-2.5 text-xs text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                          >
-                            Fondos Participativos
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                    {[
-                      { id: 'servicios-adulto-mayor' as PageId, label: 'Adulto Mayor' },
-                      { id: 'servicios-turismo-familiar' as PageId, label: 'Turismo' },
-                      { id: 'servicios-inclusion-social' as PageId, label: 'Inclusión Social' },
-                      { id: 'servicios-subsidio-agua-potable' as PageId, label: 'Subsidio Agua Potable' },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => go(item.id)}
-                        className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={laboralOpen}
-                  onClick={() => setLaboralOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                >
-                  <span>Laboral</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${laboralOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                </button>
-                {laboralOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-4">
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-ofertas-trabajo')}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                    >
-                      Ofertas de Trabajo
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-capacitacion')}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                    >
-                      Capacitaciones
-                    </button>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={mujerOpen}
-                  onClick={() => setMujerOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                >
-                  <span>Mujer</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mujerOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                </button>
-                {mujerOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-4">
-                    {[
-                      { id: 'servicios-programa-4-a-7' as PageId, label: 'Programa 4 a 7' },
-                      { id: 'servicios-mujeres-jefas-hogar' as PageId, label: 'Programa Mujeres Jefas de Hogar' },
-                      { id: 'servicios-violencia-intrafamiliar' as PageId, label: 'Violencia Intrafamiliar' },
-                      { id: 'servicios-juventud' as PageId, label: 'Juventud' },
-                      { id: 'servicios-asuntos-religiosos' as PageId, label: 'Asuntos Religiosos' },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => go(item.id)}
-                        className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={secretariaOpen}
-                  onClick={() => setSecretariaOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                >
-                  <span>Secretaría Municipal</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${secretariaOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                </button>
-                {secretariaOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-4">
-                    <button
-                      type="button"
-                      onClick={() => go('municipio-constitucion-organizaciones')}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                    >
-                      Constitución de Organizaciones
-                    </button>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={veterinariaMunicipalOpen}
-                  onClick={() => setVeterinariaMunicipalOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                >
-                  <span>Veterinaria Municipal</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${veterinariaMunicipalOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                </button>
-                {veterinariaMunicipalOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-4">
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-atencion-veterinaria')}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                    >
-                      Atención veterinaria
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-desratizacion')}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                    >
-                      Desratización
-                    </button>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={oficinaPartesOpen}
-                  onClick={() => setOficinaPartesOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-[15px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] font-medium transition-colors cursor-pointer"
-                >
-                  <span>Oficina de Partes</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${oficinaPartesOpen ? 'rotate-180' : '-rotate-90'}`} aria-hidden="true" />
-                </button>
-                {oficinaPartesOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-4">
-                    <button
-                      type="button"
-                      onClick={() => go('contacto-recepcion-opir')}
-                      className="block w-full text-left px-4 py-2.5 text-sm text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors cursor-pointer"
-                    >
-                      Recepción de parte, reclamo o sugerencia
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
+          <div className="flex">
+            {menuButton('sociales', 'Servicios Sociales', containsPage(SOCIAL_GROUPS, currentPage))}
+            {openMenu === 'sociales' &&
+              megaPanel(
+                HandHeart,
+                'Servicios Sociales',
+                'Apoyos, programas y atención para las vecinas y vecinos de Conchalí.',
+                { label: 'Enviar una solicitud', onClick: () => go('contacto-recepcion-opir') },
+                <div className="columns-3 gap-4">{SOCIAL_GROUPS.map(renderGroup)}</div>,
+              )}
           </div>
 
-          <div className="relative">
+          <div className="flex">
+            {menuButton('tramites', 'Trámites en Línea', containsPage(TRAMITES_GROUPS, currentPage))}
+            {openMenu === 'tramites' &&
+              megaPanel(
+                FileText,
+                'Trámites en Línea',
+                'Gestiona tus licencias, permisos y derechos desde tu casa.',
+                { label: 'Ir a pagos en línea', onClick: () => setOpenMenu('pagar') },
+                <div className="columns-3 gap-4">{TRAMITES_GROUPS.map(renderGroup)}</div>,
+              )}
+          </div>
+
+          <div className="relative flex items-center ml-3">
             <button
               type="button"
-              onClick={() => toggleDropdown('tramites-linea')}
-              aria-expanded={openDropdown === 'tramites-linea'}
-              className="inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 border-transparent text-[#1A2332] hover:text-[#72019c] hc-text transition-colors cursor-pointer"
+              onClick={() => {
+                setHoveredItem(null);
+                setOpenMenu((prev) => (prev === 'pagar' ? null : 'pagar'));
+              }}
+              aria-expanded={openMenu === 'pagar'}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-[#237A3B] hover:bg-[#195F31] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer transition-colors hc-btn-primary"
             >
-              <span>Trámites en Línea</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'tramites-linea' ? 'rotate-180' : ''}`} aria-hidden="true" />
+              <CreditCard className="w-4 h-4" aria-hidden="true" />
+              Pagos en línea
+              <ChevronDown className={`w-4 h-4 transition-transform ${openMenu === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
-            {openDropdown === 'tramites-linea' && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[min(760px,calc(100vw-2rem))] max-h-[75vh] overflow-y-auto bg-white hc-card border border-[#DDE3EA] rounded-xl shadow-xl p-5 sm:p-6 z-50">
-                <div className="grid grid-cols-2 gap-5">
-                  {TRAMITES_ONLINE_COLUMNS.map((column, columnIndex) => (
-                    <div
-                      key={columnIndex}
-                      className={columnIndex === 0 ? 'space-y-5 pr-5 border-r border-[#DDE3EA]' : 'space-y-5'}
-                    >
-                      {column.map((group) => {
-                        const Icon = group.icon;
-                        return (
-                          <section key={group.label}>
-                            <div className="flex items-center gap-3 pb-2 border-b border-[#CDA9DF] text-[#72019c]">
-                              <Icon className="w-8 h-8 shrink-0" aria-hidden="true" />
-                              <h3 className="flex-1 font-bold text-[15px]">{group.label}</h3>
-                              <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
-                            </div>
-                            <div className="pt-1">
-                              {group.links.map((link) => (
-                                link.type === 'external' ? (
-                                  <a
-                                    key={link.label}
-                                    href={link.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => setOpenDropdown(null)}
-                                    className="flex items-center gap-3 px-1 py-2 text-[14px] text-[#1A2332] hc-text hover:text-[#72019c] transition-colors"
-                                  >
-                                    <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                                    {link.label}
-                                  </a>
-                                ) : link.type === 'empty' ? (
-                                  <div key={link.label} className="flex items-center gap-3 px-1 py-2 text-[14px] text-[#1A2332] hc-text">
-                                    <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                                    {link.label}
-                                  </div>
-                                ) : (
-                                  <button
-                                    key={link.label}
-                                    type="button"
-                                    onClick={() => go(link.pageId)}
-                                    className="flex w-full items-center gap-3 px-1 py-2 text-left text-[14px] text-[#1A2332] hc-text hover:text-[#72019c] transition-colors cursor-pointer"
-                                  >
-                                    <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                                    {link.label}
-                                  </button>
-                                )
-                              ))}
-                            </div>
-                          </section>
-                        );
-                      })}
-                      {columnIndex === 1 && (
-                        <div className="space-y-1">
-                          {TRAMITES_ONLINE_QUICK_LINKS.map((link) =>
-                            link.type === 'external' ? (
-                              <a
-                                key={link.label}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setOpenDropdown(null)}
-                                className="flex items-center gap-3 px-1 py-2 text-[14px] font-medium text-[#1A2332] hc-text hover:text-[#72019c] transition-colors"
-                              >
-                                <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                                {link.label}
-                              </a>
-                            ) : (
-                              <button
-                                key={link.label}
-                                type="button"
-                                onClick={() => go(link.pageId)}
-                                className="flex w-full items-center gap-3 px-1 py-2 text-left text-[14px] font-medium text-[#1A2332] hc-text hover:text-[#72019c] transition-colors cursor-pointer"
-                              >
-                                <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                                {link.label}
-                              </button>
-                            )
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ))}
+            {openMenu === 'pagar' && (
+              <div className="menu-panel absolute right-0 top-full -mt-1 grid w-[min(780px,calc(100vw-2rem))] max-h-[calc(100vh-8rem)] grid-cols-[230px_1fr] overflow-hidden rounded-2xl border border-[#DDE3EA] bg-white hc-card shadow-2xl">
+                {renderPreviewContent(
+                  Banknote,
+                  'Pagos en línea',
+                  'Accede a los portales oficiales de pago municipal.',
+                  { label: 'Ver trámites en línea', onClick: () => setOpenMenu('tramites') },
+                  alcaldeCommunityImage,
+                )}
+                <div className="min-h-0 overflow-y-auto bg-[#FAF8FC] hc-surface p-4">
+                  <p className="mb-3 text-sm text-[#4A5568] hc-muted">Se abren en el portal de pago, en una pestaña nueva.</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    {PAGAR_LINKS.map((link) => renderTile(link, PAYMENT_ICONS[link.label] ?? Banknote))}
+                  </div>
                 </div>
               </div>
             )}
           </div>
-
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => toggleDropdown('pagar')}
-              aria-expanded={openDropdown === 'pagar'}
-              className="inline-flex items-center gap-1 text-[15px] font-semibold whitespace-nowrap shrink-0 py-2 border-b-2 border-transparent text-[#1A2332] hover:text-[#72019c] hc-text transition-colors cursor-pointer"
-            >
-              <span>Pagos</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            {openDropdown === 'pagar' && (
-              <div className="absolute right-0 top-full mt-2 w-64 bg-white hc-card border border-[#DDE3EA] rounded-lg shadow-lg py-2 z-50">
-                {PAGAR_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setOpenDropdown(null)}
-                    className="block px-4 py-2.5 text-[14px] text-[#1A2332] hc-text hover:bg-[#F4F6F9] hover:text-[#72019c] transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-
         </nav>
 
-        {/* Menú móvil */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DDE3EA] text-[#72019c] hc-text hover:bg-[#F4F6F9] cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+          className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DDE3EA] text-[#72019c] hc-text hover:bg-[#F4F6F9] cursor-pointer"
+        >
+          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
 
-      {/* Menú Móvil Responsivo (Mobile-First, botones >= 44px) */}
+      {openMenu && (
+        <div className="hidden xl:block absolute inset-x-0 top-full h-screen bg-[#1A0524]/45 -z-10" onClick={() => setOpenMenu(null)} aria-hidden="true" />
+      )}
+
+      {/* Menú móvil y tablet */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white hc-surface border-t border-[#DDE3EA] max-h-[82vh] overflow-y-auto px-4 py-4 space-y-3">
-          {/* Accesibilidad + Emergencia rápida */}
+        <div className="xl:hidden bg-white hc-surface border-t border-[#DDE3EA] max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DDE3EA]">
-            <a
-              href="tel:1425"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#72019c] text-white text-sm font-semibold"
-            >
+            <a href="tel:1425" className="inline-flex items-center gap-2 px-3 min-h-11 rounded-lg bg-[#72019c] text-white text-sm font-semibold">
               <Phone className="w-4 h-4" aria-hidden="true" />
-              <span>Emergencias: 1425</span>
+              Emergencias 1425
             </a>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => onChangeFontScale(-0.125)}
-                className="min-w-[44px] min-h-[44px] rounded-lg border border-[#DDE3EA] font-bold text-sm"
-                aria-label="Disminuir tamaño de texto"
-              >
-                A-
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeFontScale(0.125)}
-                className="min-w-[44px] min-h-[44px] rounded-lg border border-[#DDE3EA] font-bold text-sm"
-                aria-label="Aumentar tamaño de texto"
-              >
-                A+
-              </button>
-              <button
-                type="button"
-                onClick={onToggleHighContrast}
-                aria-pressed={highContrast}
-                className={`min-h-[44px] px-3 rounded-lg border text-sm font-semibold ${
-                  highContrast ? 'bg-[#FFD400] text-black border-black' : 'border-[#DDE3EA]'
-
-                }`}
-              >
-                Contraste
-              </button>
-            </div>
+            {accessibility('h-11 min-w-11')}
           </div>
 
-          <button
-            type="button"
-            onClick={() => go('inicio')}
-            className="w-full text-left py-3 px-2 font-semibold text-base border-b border-[#DDE3EA]"
-          >
+          <button type="button" onClick={() => go('inicio')} className="w-full text-left py-3 px-3 min-h-12 font-semibold text-base border-b border-[#DDE3EA] cursor-pointer">
             Inicio
           </button>
+          {mobileAccordion('municipio', 'Municipalidad', MUNICIPALITY_LINKS.map((link) => renderLink(link)))}
+          {mobileAccordion('sociales', 'Servicios Sociales', SOCIAL_GROUPS.map(renderGroup))}
+          {mobileAccordion('tramites', 'Trámites en Línea', TRAMITES_GROUPS.map(renderGroup))}
+          {mobileAccordion('pagar', 'Pagos en línea', PAGAR_LINKS.map((link) => renderLink(link)))}
 
-          {/* Acordeón Municipio */}
-          <div className="border-b border-[#DDE3EA]">
-            <button
-              type="button"
-              onClick={() => setMobileSection((s) => (s === 'municipio' ? null : 'municipio'))}
-              className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
-            >
-              <span>Municipalidad</span>
-              <ChevronDown className={`w-5 h-5 ${mobileSection === 'municipio' ? 'rotate-180' : ''}`} />
-            </button>
-            {mobileSection === 'municipio' && (
-              <div className="pl-4 pb-3 space-y-1">
-                {MUNICIPALITY_LINKS.map((item) => (
-                  'disabled' in item && item.disabled ? (
-                    <button
-                      key={item.label}
-                      type="button"
-                      disabled
-                      className="block w-full text-left py-2.5 text-[15px] text-[#4A5568]/50 hc-muted cursor-not-allowed"
-                    >
-                      {item.label}
-                    </button>
-                  ) : item.pageId ? (
-                    <button
-                      key={item.label}
-                      type="button"
-                      onClick={() => {
-                        setMobileSection(null);
-                        go(item.pageId);
-                      }}
-                      className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                    >
-                      {item.label}
-                    </button>
-                  ) : (
-                    <a
-                      key={item.label}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        setMobileSection(null);
-                      }}
-                      className="block w-full text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                    >
-                      {item.label}
-                    </a>
-                  )
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Acordeón Servicios Sociales */}
-          <div className="border-b border-[#DDE3EA]">
-            <button
-              type="button"
-              onClick={() => setMobileSection((s) => (s === 'sociales' ? null : 'sociales'))}
-              className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
-            >
-              <span>Servicios Sociales</span>
-              <ChevronDown className={`w-5 h-5 ${mobileSection === 'sociales' ? 'rotate-180' : ''}`} />
-            </button>
-            {mobileSection === 'sociales' && (
-              <div className="pl-4 pb-3 space-y-1">
-                <button
-                  type="button"
-                  aria-expanded={mobileAyudasOpen}
-                  onClick={() => setMobileAyudasOpen((open) => !open)}
-                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                >
-                  <span>Ayudas Sociales</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileAyudasOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-                {mobileAyudasOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-3">
-                    <button
-                      type="button"
-                      aria-expanded={mobileAssistanceOpen}
-                      onClick={() => setMobileAssistanceOpen((open) => !open)}
-                      className="w-full flex items-center justify-between text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      <span>Asistencia Social</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${mobileAssistanceOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                    </button>
-                    {mobileAssistanceOpen && (
-                      <div className="border-l-2 border-[#72019c] ml-3">
-                        {[
-                          { id: 'servicios-pension-invalidez' as PageId, label: 'Pensión Básica por Invalidez' },
-                          { id: 'servicios-suf' as PageId, label: 'Subsidio Único Familiar' },
-                          { id: 'servicios-beca-escolar' as PageId, label: 'Beca Escolar' },
-                          { id: 'servicios-beca-educacion-superior' as PageId, label: 'Beca Educación Superior' },
-                        ].map((item) => (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => go(item.id)}
-                            className="block w-full text-left pl-4 py-2.5 text-xs text-[#4A5568] hc-muted"
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      aria-expanded={mobileOrganizationsOpen}
-                      onClick={() => setMobileOrganizationsOpen((open) => !open)}
-                      className="w-full flex items-center justify-between text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      <span>Organizaciones Comunitarias</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${mobileOrganizationsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                    </button>
-                    {mobileOrganizationsOpen && (
-                      <button
-                        type="button"
-                        onClick={() => go('servicios-fondos-concursables')}
-                        className="block w-full text-left pl-7 py-2.5 text-xs text-[#4A5568] hc-muted"
-                      >
-                        Fondos Participativos
-                      </button>
-                    )}
-                    {[
-                      { id: 'servicios-adulto-mayor' as PageId, label: 'Adulto Mayor' },
-                      { id: 'servicios-turismo-familiar' as PageId, label: 'Turismo' },
-                      { id: 'servicios-inclusion-social' as PageId, label: 'Inclusión Social' },
-                      { id: 'servicios-subsidio-agua-potable' as PageId, label: 'Subsidio Agua Potable' },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => go(item.id)}
-                        className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={mobileLaboralOpen}
-                  onClick={() => setMobileLaboralOpen((open) => !open)}
-                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                >
-                  <span>Laboral</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileLaboralOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-                {mobileLaboralOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-3">
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-ofertas-trabajo')}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      Ofertas de Trabajo
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-capacitacion')}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      Capacitación
-                    </button>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={mobileMujerOpen}
-                  onClick={() => setMobileMujerOpen((open) => !open)}
-                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                >
-                  <span>Mujer</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileMujerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-                {mobileMujerOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-3">
-                    {[
-                      { id: 'servicios-programa-4-a-7' as PageId, label: 'Programa 4 a 7' },
-                      { id: 'servicios-mujeres-jefas-hogar' as PageId, label: 'Programa Mujeres Jefas de Hogar' },
-                      { id: 'servicios-violencia-intrafamiliar' as PageId, label: 'Violencia Intrafamiliar' },
-                      { id: 'servicios-juventud' as PageId, label: 'Juventud' },
-                      { id: 'servicios-asuntos-religiosos' as PageId, label: 'Asuntos Religiosos' },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => go(item.id)}
-                        className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={mobileSecretariaOpen}
-                  onClick={() => setMobileSecretariaOpen((open) => !open)}
-                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                >
-                  <span>Secretaría Municipal</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileSecretariaOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-                {mobileSecretariaOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-3">
-                    <button
-                      type="button"
-                      onClick={() => go('municipio-constitucion-organizaciones')}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      Constitución de Organizaciones
-                    </button>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={mobileVeterinariaMunicipalOpen}
-                  onClick={() => setMobileVeterinariaMunicipalOpen((open) => !open)}
-                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                >
-                  <span>Veterinaria Municipal</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileVeterinariaMunicipalOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-                {mobileVeterinariaMunicipalOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-3">
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-atencion-veterinaria')}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      Atención veterinaria
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => go('servicios-desratizacion')}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      Desratización
-                    </button>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  aria-expanded={mobileOficinaPartesOpen}
-                  onClick={() => setMobileOficinaPartesOpen((open) => !open)}
-                  className="w-full flex items-center justify-between text-left py-2.5 text-[15px] text-[#4A5568] hc-muted"
-                >
-                  <span>Oficina de Partes</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileOficinaPartesOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-                {mobileOficinaPartesOpen && (
-                  <div className="border-l-2 border-[#72019c] ml-3">
-                    <button
-                      type="button"
-                      onClick={() => go('contacto-recepcion-opir')}
-                      className="block w-full text-left pl-4 py-2.5 text-sm text-[#4A5568] hc-muted"
-                    >
-                      Recepción de parte, reclamo o sugerencia
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          <div className="border-b border-[#DDE3EA]">
-            <button
-              type="button"
-              onClick={() => setMobileSection((section) => (section === 'tramites-linea' ? null : 'tramites-linea'))}
-              className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
-              aria-expanded={mobileSection === 'tramites-linea'}
-            >
-              <span>Trámites en Línea</span>
-              <ChevronDown className={`w-5 h-5 ${mobileSection === 'tramites-linea' ? 'rotate-180' : ''}`} />
-            </button>
-            {mobileSection === 'tramites-linea' && (
-              <div className="pl-3 pb-3 space-y-4">
-                {TRAMITES_ONLINE_COLUMNS.map((column) => column.map((group) => {
-                  const Icon = group.icon;
-                  return (
-                    <section key={group.label}>
-                      <div className="flex items-center gap-2 pb-2 border-b border-[#CDA9DF] text-[#72019c]">
-                        <Icon className="w-6 h-6 shrink-0" aria-hidden="true" />
-                        <h3 className="flex-1 font-bold text-[15px]">{group.label}</h3>
-                        <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      </div>
-                      <div className="pt-1 pl-1">
-                        {group.links.map((link) => (
-                          link.type === 'external' ? (
-                            <a
-                              key={link.label}
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => {
-                                setMobileOpen(false);
-                                setMobileSection(null);
-                              }}
-                              className="flex items-center gap-2 py-2 text-sm text-[#4A5568] hc-muted"
-                            >
-                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                              {link.label}
-                            </a>
-                          ) : link.type === 'empty' ? (
-                            <div key={link.label} className="flex items-center gap-2 py-2 text-sm text-[#4A5568] hc-muted">
-                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                              {link.label}
-                            </div>
-                          ) : (
-                            <button
-                              key={link.label}
-                              type="button"
-                              onClick={() => go(link.pageId)}
-                              className="flex w-full items-center gap-2 py-2 text-left text-sm text-[#4A5568] hc-muted"
-                            >
-                              <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                              {link.label}
-                            </button>
-                          )
-                        ))}
-                      </div>
-                    </section>
-                  );
-                }))}
-                <div className="space-y-1">
-                  {TRAMITES_ONLINE_QUICK_LINKS.map((link) =>
-                    link.type === 'external' ? (
-                      <a
-                        key={link.label}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => {
-                          setMobileOpen(false);
-                          setMobileSection(null);
-                        }}
-                        className="flex items-center gap-2 py-2 text-sm font-medium text-[#4A5568] hc-muted"
-                      >
-                        <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                        {link.label}
-                      </a>
-                    ) : (
-                      <button
-                        key={link.label}
-                        type="button"
-                        onClick={() => go(link.pageId)}
-                        className="flex w-full items-center gap-2 py-2 text-left text-sm font-medium text-[#4A5568] hc-muted"
-                      >
-                        <ChevronRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
-                        {link.label}
-                      </button>
-                    )
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="border-b border-[#DDE3EA]">
-            <button
-              type="button"
-              onClick={() => setMobileSection((section) => (section === 'pagar' ? null : 'pagar'))}
-              className="w-full flex items-center justify-between py-3 px-2 font-semibold text-base"
-              aria-expanded={mobileSection === 'pagar'}
-            >
-              <span>Pagos</span>
-              <ChevronDown className={`w-5 h-5 ${mobileSection === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            {mobileSection === 'pagar' && (
-              <div className="pl-3 pb-3">
-                {PAGAR_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      setMobileSection(null);
-                    }}
-                    className="block py-2.5 text-sm text-[#4A5568] hc-muted"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="pt-2 flex flex-wrap gap-3 text-sm text-[#72019c] font-semibold">
-            <a
-              href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=MU062"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-            >
-              <Eye className="inline w-4 h-4 mr-1" aria-hidden="true" />
-              Transparencia Activa Ley de Transparencia
+          <div className="pt-4 grid gap-3 px-3 text-sm font-semibold text-[#72019c] hc-link">
+            {TOP_LINKS.map((item) => (
+              <a key={item.label} href={item.url} target="_blank" rel="noopener noreferrer" onClick={closeAll} className="inline-flex items-center gap-2">
+                <item.icon className="w-4 h-4" aria-hidden="true" />
+                {item.title}
+              </a>
+            ))}
+            <a href="tel:+56228286100" className="inline-flex items-center gap-2">
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              Central Telefónica 228286100
             </a>
-            <a
-              href="https://www.portaltransparencia.cl/PortalPdT/web/guest/directorio-de-organismos-regulados?p_p_id=pdtorganismos_WAR_pdtorganismosportlet&orgcode=4e09b6516f56031b388b2060db53fc06"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-            >
-              <FileText className="inline w-4 h-4 mr-1" aria-hidden="true" />
-              Solicitar Información Ley de Transparencia
-            </a>
-            <a
-              href="https://www.leylobby.gob.cl/instituciones/MU062"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center gap-1.5 text-[#72019c] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Scale className="inline w-4 h-4 mr-1" aria-hidden="true" />
-              Plataforma Ley del Lobby
-            </a>
-            <a href="tel:+56228286100" className="inline-flex items-center">
-              <Phone className="w-4 h-4 mr-1" aria-hidden="true" />
-              Central Telefónico: 228286100
-            </a>
-            <button type="button" onClick={() => go('denuncia-ley-karin')}>
+            <button type="button" onClick={() => go('denuncia-ley-karin')} className="text-left cursor-pointer">
               Canal Ley Karin
             </button>
           </div>
