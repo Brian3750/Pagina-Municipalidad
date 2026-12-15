@@ -89,12 +89,13 @@ export interface TramiteItem {
 export interface NewsArticle {
   id: string;
   title: string;
-  category: 'Obras' | 'Comunidad' | 'Cultura' | 'Salud';
+  category: 'Obras' | 'Comunidad' | 'Cultura' | 'Salud' | 'Medio Ambiente';
   date: string;
   author: string;
   summary: string;
   imageUrl: string;
   imageAlt: string;
+  gallery?: { url: string; alt: string }[];
   paragraphs: string[];
   locationTag: string;
 }

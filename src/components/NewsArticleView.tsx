@@ -79,6 +79,19 @@ export const NewsArticleView: React.FC<NewsArticleViewProps> = ({
           ))}
         </div>
 
+        {article.gallery && article.gallery.length > 0 && (
+          <section className="mt-10" aria-label="Galería de fotos">
+            <h2 className="font-display font-bold text-xl text-[#72019c] hc-text mb-4">Galería de fotos</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              {article.gallery.map((photo) => (
+                <figure key={photo.url} className="overflow-hidden rounded-xl border border-[#DDE3EA] bg-[#F2ECF6]">
+                  <img src={photo.url} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         <div className="mt-10 p-6 rounded-xl bg-[#F4F6F9] hc-card border border-[#DDE3EA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">
@@ -97,6 +110,7 @@ export const NewsArticleView: React.FC<NewsArticleViewProps> = ({
           </button>
         </div>
 
+        {related.length > 0 && (
         <section className="mt-12 pt-8 border-t border-[#DDE3EA]">
           <h2 className="font-display font-bold text-xl text-[#72019c] hc-text mb-5">
             Otras noticias recientes de Conchalí
@@ -119,6 +133,7 @@ export const NewsArticleView: React.FC<NewsArticleViewProps> = ({
             ))}
           </div>
         </section>
+        )}
       </div>
     </article>
   );

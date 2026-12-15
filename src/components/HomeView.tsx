@@ -25,6 +25,7 @@ import {
 } from '../types/portal';
 import { TramiteIcon } from './MunicipalShield';
 import { DependenciesMap } from './DependenciesMap';
+import { SocialFeed } from './SocialFeed';
 
 const HERO_SLIDES = [
   {
@@ -76,6 +77,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         t.keywords.some((k) => k.includes(q))
     ).slice(0, 6);
   }, [searchQuery]);
+
+  const newsCategories = useMemo(() => Array.from(new Set(NEWS_DATA.map((n) => n.category))), []);
 
   const filteredNews = useMemo(() => {
     const list =
@@ -294,7 +297,142 @@ export const HomeView: React.FC<HomeViewProps> = ({
         className="block h-[17px] w-full object-fill"
       />
 
-      {/* 2. GRILLA DE TRÁMITES MÁS BUSCADOS (8 Tarjetas Interactivas) */}
+      {/* 2. SECCIÓN DE NOTICIAS Y ACTUALIDAD COMUNAL */}
+      <section className="py-16 lg:py-20 bg-white hc-surface">
+        <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="text-sm font-semibold text-[#72019c] mb-1">
+                Prensa e Información Comunal
+              </p>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#72019c] hc-text text-balance">
+                Noticias y Actualidad de Conchalí
+              </h2>
+            </div>
+
+            {/* Filtro por categorías (solo si hay más de una) */}
+            {newsCategories.length > 1 && (
+            <div
+              className="flex flex-wrap gap-1.5 p-1 bg-[#F4F6F9] hc-card rounded-lg border border-[#DDE3EA]"
+              role="group"
+              aria-label="Filtrar noticias por categoría"
+            >
+              {(['Todas', ...newsCategories] as const).map((cat) => {
+                const active = newsFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setNewsFilter(cat)}
+                    aria-pressed={active}
+                    className={`px-3.5 py-2 rounded-md text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'bg-[#72019c] text-white hc-btn-primary'
+                        : 'text-[#4A5568] hc-muted hover:text-[#72019c]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+            )}
+          </div>
+
+          {filteredNews.length === 1 ? (
+            filteredNews.map((article) => (
+              <article
+                key={article.id}
+                className="grid grid-cols-1 lg:grid-cols-2 bg-white hc-card rounded-2xl border border-[#DDE3EA] overflow-hidden hover:border-[#72019c] transition-colors"
+              >
+                <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[420px] bg-[#F2ECF6] overflow-hidden">
+                  <img
+                    src={article.imageUrl}
+                    alt={article.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#4A5568] hc-muted mb-3">
+                    <span className="rounded-full bg-[#E8F5EC] px-2.5 py-1 text-[#195F31]">{article.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.date}</span>
+                  </div>
+                  <h3 className="font-display font-bold text-2xl sm:text-[28px] text-[#72019c] hc-text leading-tight text-balance">
+                    {article.title}
+                  </h3>
+                  <p className="text-base text-[#4A5568] hc-muted mt-4 leading-relaxed">{article.summary}</p>
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={() => onSelectArticle(article)}
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#72019c] px-5 py-3 text-[15px] font-semibold text-white hover:bg-[#5A0179] transition-colors cursor-pointer hc-btn-primary"
+                    >
+                      <span>Leer noticia completa</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))
+          ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {filteredNews.map((article) => (
+              <article
+                key={article.id}
+                className="bg-white hc-card rounded-xl border border-[#DDE3EA] overflow-hidden flex flex-col justify-between hover:border-[#72019c] transition-colors"
+              >
+                <div>
+                  <div className="relative aspect-[4/3] bg-[#F2ECF6] overflow-hidden">
+                    <img
+                      src={article.imageUrl}
+                      alt={article.imageAlt}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="sr-only">
+                      <ImageIcon className="w-5 h-5" />
+                    </div>
+                  </div>
+
+                  <div className="p-6 pb-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#4A5568] hc-muted mb-2">
+                      <span className="text-[#72019c]">{article.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.date}</span>
+                    </div>
+
+                    <h3 className="font-display font-bold text-lg text-[#72019c] hc-text leading-snug">
+                      {article.title}
+                    </h3>
+
+                    <p className="text-[15px] text-[#4A5568] hc-muted mt-2.5 leading-relaxed">
+                      {article.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-6 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onSelectArticle(article)}
+                    className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#72019c] hc-link hover:text-[#72019c] transition-colors cursor-pointer"
+                  >
+                    <span>Leer noticia completa</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+          )}
+
+          <SocialFeed />
+        </div>
+      </section>
+
+      {/* 3. GRILLA DE TRÁMITES MÁS BUSCADOS (8 Tarjetas Interactivas) */}
       <section className="py-16 lg:py-20 bg-[#F4F6F9] hc-surface border-b border-[#DDE3EA]">
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -370,98 +508,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       Ver requisitos y guía paso a paso
                     </button>
                   )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SECCIÓN DE NOTICIAS Y ACTUALIDAD COMUNAL */}
-      <section className="py-16 lg:py-20 bg-white hc-surface">
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div>
-              <p className="text-sm font-semibold text-[#72019c] mb-1">
-                Prensa e Información Comunal
-              </p>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#72019c] hc-text text-balance">
-                Noticias y Actualidad de Conchalí
-              </h2>
-            </div>
-
-            {/* Filtro por categorías */}
-            <div
-              className="flex flex-wrap gap-1.5 p-1 bg-[#F4F6F9] hc-card rounded-lg border border-[#DDE3EA]"
-              role="group"
-              aria-label="Filtrar noticias por categoría"
-            >
-              {(['Todas', 'Obras', 'Comunidad', 'Cultura', 'Salud'] as const).map((cat) => {
-                const active = newsFilter === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setNewsFilter(cat)}
-                    aria-pressed={active}
-                    className={`px-3.5 py-2 rounded-md text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-[#72019c] text-white hc-btn-primary'
-                        : 'text-[#4A5568] hc-muted hover:text-[#72019c]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {filteredNews.map((article) => (
-              <article
-                key={article.id}
-                className="bg-white hc-card rounded-xl border border-[#DDE3EA] overflow-hidden flex flex-col justify-between hover:border-[#72019c] transition-colors"
-              >
-                <div>
-                  <div className="relative aspect-[4/3] bg-[#F2ECF6] overflow-hidden">
-                    <img
-                      src={article.imageUrl}
-                      alt={article.imageAlt}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="sr-only">
-                      <ImageIcon className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  <div className="p-6 pb-4">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#4A5568] hc-muted mb-2">
-                      <span className="text-[#72019c]">{article.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{article.date}</span>
-                    </div>
-
-                    <h3 className="font-display font-bold text-lg text-[#72019c] hc-text leading-snug">
-                      {article.title}
-                    </h3>
-
-                    <p className="text-[15px] text-[#4A5568] hc-muted mt-2.5 leading-relaxed">
-                      {article.summary}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectArticle(article)}
-                    className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#72019c] hc-link hover:text-[#72019c] transition-colors cursor-pointer"
-                  >
-                    <span>Leer noticia completa</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
                 </div>
               </article>
             ))}
