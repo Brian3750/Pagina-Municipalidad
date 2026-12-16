@@ -30,8 +30,10 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
     { id: 'aseo', label: 'Aseo y Ornato' },
   ];
 
-  return (
-    <section
+    const cleanTel = (value: string) => value.replace(/[^\d+]/g, '');
+
+    return (
+      <section
       id="dependencias-mapa"
       className="py-16 lg:py-20 bg-[#F4F6F9] hc-surface border-t border-[#DDE3EA]"
     >
@@ -276,8 +278,23 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
                   <div>
                     <p className="font-semibold text-[#72019c] hc-text">Teléfono de contacto</p>
                     <p className="text-[#4A5568] hc-muted font-mono-tabular">
-                      {selected.phone}
-                      {selected.emergencyPhone ? ` · Emergencias ${selected.emergencyPhone}` : ''}
+                      <a
+                        href={`tel:${cleanTel(selected.phone)}`}
+                        className="text-[#4A5568] hover:underline cursor-pointer"
+                      >
+                        {selected.phone}
+                      </a>
+                      {selected.emergencyPhone ? (
+                        <>
+                          ' · Emergencias '
+                          <a
+                            href={`tel:${cleanTel(selected.emergencyPhone)}`}
+                            className="text-[#4A5568] hover:underline cursor-pointer"
+                          >
+                            {selected.emergencyPhone}
+                          </a>
+                        </>
+                      ) : ''}
                     </p>
                   </div>
                 </div>
@@ -322,15 +339,6 @@ export const DependenciesMap: React.FC<DependenciesMapProps> = ({ onNavigate }) 
                 <Navigation className="w-4 h-4" aria-hidden="true" />
                 <span>Abrir ruta en Google Maps</span>
               </a>
-              {onNavigate && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contacto-opir')}
-                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[#72019c] text-[#72019c] hc-text font-semibold text-sm hover:bg-[#F4F6F9] transition-colors cursor-pointer"
-                >
-                  Enviar consulta OPIR
-                </button>
-              )}
             </div>
           </div>
         </div>

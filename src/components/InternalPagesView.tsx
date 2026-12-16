@@ -5,9 +5,7 @@ import {
   Building2,
   CalendarCheck,
   CheckCircle2,
-  Clock,
   ExternalLink,
-  FileCheck2,
   MapPin,
   Phone,
   Search,
@@ -15,7 +13,6 @@ import {
   Users,
   Briefcase,
   BookOpen,
-  Layers,
 } from 'lucide-react';
 import {
   DEPORTE_POLI_IMAGE,
@@ -27,7 +24,7 @@ import {
 } from '../data/municipalData';
 import { ExternalRedirectTarget, PageId, WorkshopEvent } from '../types/portal';
 import { DependenciesMap } from './DependenciesMap';
-import { OpirForm, VeterinariaForm } from './FormsSection';
+
 import { TramiteIcon } from './MunicipalShield';
 import { AlcaldeView } from './AlcaldeView';
 import { ConcejalesView } from './ConcejalesView';
@@ -174,12 +171,20 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
 }) => {
   const [catalogSearch, setCatalogSearch] = useState('');
   const [catalogCategory, setCatalogCategory] = useState('Todas');
-  const [licenciaDia, setLicenciaDia] = useState('Jueves 27 de noviembre · 09:30 hrs');
-  const [licenciaTipo, setLicenciaTipo] = useState('Renovación Licencia Clase B');
-  const [licenciaReservada, setLicenciaReservada] = useState(false);
+
+  const EXCLUDED_FROM_CATALOG = [
+    'licencia-conducir',
+    'registro-social-hogares',
+    'atencion-veterinaria',
+    'oficina-partes-opir',
+    'certificado-residencia',
+  ];
 
   const filteredCatalog = useMemo(() => {
     return TRAMITES_DATA.filter((t) => {
+      if (EXCLUDED_FROM_CATALOG.includes(t.id)) {
+        return false;
+      }
       const matchesCat = catalogCategory === 'Todas' || t.category === catalogCategory;
       const q = catalogSearch.trim().toLowerCase();
       const matchesQ =
@@ -243,7 +248,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              {['Todas', 'Pagos y Patentes', 'Tránsito', 'Social y Salud', 'Atención Ciudadana'].map((cat) => (
+              {['Todas', 'Pagos y Patentes', 'Tránsito', 'Atención Ciudadana'].map((cat) => (
                 <button
                   key={cat}
                   type="button"
@@ -299,14 +304,16 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                       <ExternalLink className="w-4 h-4" aria-hidden="true" />
                     </button>
                   ) : null}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(t.targetPage)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#72019c] text-[#72019c] hc-text font-semibold text-sm hover:bg-[#F4F6F9] cursor-pointer"
-                  >
-                    <span>Ver ficha completa y requisitos</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  {t.id !== 'multas-tag' && (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(t.targetPage)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#72019c] text-[#72019c] hc-text font-semibold text-sm hover:bg-[#F4F6F9] cursor-pointer"
+                    >
+                      <span>Ver ficha completa y requisitos</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </article>
             ))}
@@ -358,7 +365,6 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   const tramiteMap: Partial<Record<PageId, string>> = {
     'tramites-aseo': 'derechos-aseo',
     'tramites-tag': 'multas-tag',
-    'tramites-licencia': 'licencia-conducir',
     'tramites-residencia': 'certificado-residencia',
   };
 
@@ -387,76 +393,6 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
                 ))}
               </ul>
             </section>
-
-            {/* Módulo interactivo de reserva para Licencias de Conducir */}
-            {pageId === 'tramites-licencia' && (
-              <section className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
-                <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
-                  Pre-reserva de Bloque Horario en Gabinete Psicotécnico
-                </h2>
-                {licenciaReservada ? (
-                  <div className="p-5 rounded-lg bg-[#237A3B]/10 border border-[#237A3B]/30 space-y-2">
-                    <p className="font-bold text-[#72019c] hc-text">
-                      Pre-reserva registrada para {licenciaTipo}
-                    </p>
-                    <p className="text-[15px] text-[#1A2332] hc-text">
-                      Bloque seleccionado: <strong>{licenciaDia}</strong> en Edificio Dorsal (Av. Dorsal 1904). Preséntate 15 minutos antes con tu cédula de identidad vigente y certificado de residencia.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setLicenciaReservada(false)}
-                      className="text-sm font-semibold text-[#72019c] underline cursor-pointer pt-1"
-                    >
-                      Modificar bloque horario
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="lic-tipo" className="block text-sm font-semibold mb-1.5">
-                          Tipo de trámite
-                        </label>
-                        <select
-                          id="lic-tipo"
-                          value={licenciaTipo}
-                          onChange={(e) => setLicenciaTipo(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5E1] bg-white text-[#1A2332]"
-                        >
-                          <option>Renovación Licencia Clase B</option>
-                          <option>Primera Licencia Clase B</option>
-                          <option>Control Licencia Profesional (A1-A5)</option>
-                          <option>Duplicado por Extravío o Deterioro</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label htmlFor="lic-dia" className="block text-sm font-semibold mb-1.5">
-                          Próximos bloques disponibles
-                        </label>
-                        <select
-                          id="lic-dia"
-                          value={licenciaDia}
-                          onChange={(e) => setLicenciaDia(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5E1] bg-white text-[#1A2332]"
-                        >
-                          <option>Jueves 27 de noviembre · 09:30 hrs</option>
-                          <option>Viernes 28 de noviembre · 10:15 hrs</option>
-                          <option>Lunes 01 de diciembre · 08:45 hrs</option>
-                          <option>Martes 02 de diciembre · 11:30 hrs</option>
-                        </select>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setLicenciaReservada(true)}
-                      className="px-5 py-2.5 rounded-lg bg-[#237A3B] hover:bg-[#195F31] text-white font-semibold cursor-pointer hc-btn-primary"
-                    >
-                      Confirmar pre-reserva presencial
-                    </button>
-                  </div>
-                )}
-              </section>
-            )}
           </div>
 
           <aside className="lg:col-span-4 space-y-5">
@@ -512,95 +448,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
     );
   }
 
-  // 3. CONTACTO / OPIR
-  if (pageId === 'contacto-opir') {
-    return (
-      <div>
-        <PageBanner
-          section="Atención Ciudadana"
-          title="Contacto y Oficina de Partes Digital (OPIR)"
-          subtitle="Ingresa solicitudes formales, cartas dirigidas a Alcaldía, reclamos de servicios municipales o sugerencias vecinales con número de seguimiento."
-          onBack={() => onNavigate('inicio')}
-        />
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8">
-            <OpirForm />
-          </div>
-          <aside className="lg:col-span-4 space-y-5">
-            <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-4">
-              <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">
-                Canales de Atención Presencial y Telefónica
-              </h2>
-              <div className="space-y-3 text-[15px] text-[#4A5568] hc-muted">
-                <p className="flex items-start gap-2.5">
-                  <MapPin className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>
-                    <strong className="text-[#72019c] hc-text block">Edificio Consistorial:</strong>
-                    Av. Independencia 3499, Conchalí
-                  </span>
-                </p>
-                <p className="flex items-start gap-2.5">
-                  <Clock className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>
-                    <strong className="text-[#72019c] hc-text block">Horario OIRS / OPIR:</strong>
-                    Lunes a viernes de 08:30 a 14:00 hrs
-                  </span>
-                </p>
-                <p className="flex items-start gap-2.5">
-                  <Phone className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>
-                    <strong className="text-[#72019c] hc-text block">Mesa Central / Emergencias:</strong>
-                    +56 2 2828 6000 · Fono Seguridad 1425 (24/7)
-                  </span>
-                </p>
-              </div>
-              <div className="pt-3 border-t border-[#DDE3EA]">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('denuncia-ley-karin')}
-                  className="text-sm font-semibold text-[#72019c] hover:underline cursor-pointer"
-                >
-                  Ir al Canal Reservado de Denuncia Ley Karin →
-                </button>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    );
-  }
 
-  // 4. ATENCIÓN VETERINARIA / ZOONOSIS
-  if (pageId === 'servicios-veterinaria') {
-    return (
-      <div>
-        <PageBanner
-          section="Servicios a la Comunidad · Tenencia Responsable"
-          title="Atención Veterinaria Municipal y Zoonosis"
-          subtitle="Agenda esterilizaciones, vacunación antirrábica, implantación de microchip y controles primarios para perros y gatos de vecinos de Conchalí."
-          onBack={() => onNavigate('inicio')}
-        />
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8">
-            <VeterinariaForm />
-          </div>
-          <aside className="lg:col-span-4 space-y-5">
-            <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-4">
-              <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">
-                Indicaciones previas a tu cita
-              </h2>
-              <ul className="space-y-2.5 text-sm text-[#4A5568] hc-muted">
-                <li>• Para cirugías de esterilización, la mascota debe acudir con 8 horas de ayuno de sólidos y líquidos.</li>
-                <li>• Perros deben asistir con correa y collar (bozal si es de carácter nervioso); gatos obligatoriamente en jaula transportadora.</li>
-                <li>• Presentar cédula de identidad del tutor y comprobante de domicilio en Conchalí.</li>
-                <li>• Clínica Veterinaria Municipal ubicada en <strong>Calle Sagitario 1655</strong>.</li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </div>
-    );
-  }
 
   // 5. DENUNCIA LEY KARIN
   if (pageId === 'denuncia-ley-karin') {
@@ -1379,40 +1227,5 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
     );
   }
 
-  // 10. FICHA TÉCNICA WORDPRESS (Para arquitectos y equipo TI municipal)
-  return (
-    <div>
-      <PageBanner
-        section="Documentación de Arquitectura Web"
-        title="Especificación Técnica WordPress (Kadence / GeneratePress + FSE)"
-        subtitle="Arquitectura recomendada para implementación en producción WordPress con Core Web Vitals en verde, WCAG 2.1 AA y formularios validados."
-        onBack={() => onNavigate('inicio')}
-      />
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#72019c] hc-text">
-            <Layers className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
-            <h2 className="font-display font-bold text-lg">1. Tema Base, FSE y Rendimiento</h2>
-          </div>
-          <ul className="space-y-2 text-[15px] text-[#4A5568] hc-muted">
-            <li>• <strong>Tema:</strong> Kadence Theme o GeneratePress Premium (base CSS &lt; 30 KB, sin jQuery bloqueante).</li>
-            <li>• <strong>Constructor:</strong> Gutenberg Nativo (GenerateBlocks / Kadence Blocks) para Home y entradas de noticias, logrando LCP &lt; 1.6s y CLS 0.00 en móvil.</li>
-            <li>• <strong>Caché y Media:</strong> WP Rocket / LiteSpeed Cache + conversión automática a WebP/AVIF y precarga de fuentes locales (Plus Jakarta Sans y Public Sans).</li>
-          </ul>
-        </div>
-
-        <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#72019c] hc-text">
-            <FileCheck2 className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
-            <h2 className="font-display font-bold text-lg">2. Custom Post Types y Formularios</h2>
-          </div>
-          <ul className="space-y-2 text-[15px] text-[#4A5568] hc-muted">
-            <li>• <strong>CPTs (ACF Pro):</strong> <code>tramite_municipal</code>, <code>dependencia_comunal</code>, <code>taller_agenda</code> y entradas nativas por categoría (Obras, Comunidad, Cultura, Salud).</li>
-            <li>• <strong>Formularios (Fluent Forms Pro / CF7):</strong> OPIR Digital, Hora Veterinaria y Ley Karin con hook JS/PHP de validación Módulo 11 de RUT chileno, adjuntos PDF/JPG (&le; 5 MB) y envío automático de Folio por SMTP institucional.</li>
-            <li>• <strong>Accesibilidad WCAG 2.1 AA:</strong> Skip links, contraste &ge; 4.5:1, navegación por teclado en megamenú y controles de tamaño tipográfico persistentes en <code>localStorage</code>.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
+  return null;
 };

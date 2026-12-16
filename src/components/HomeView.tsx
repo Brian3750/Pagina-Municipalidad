@@ -4,10 +4,6 @@ import {
   ArrowRight,
   MapPin,
   ExternalLink,
-  Car,
-  IdCard,
-  HeartPulse,
-  FileText,
   Image as ImageIcon,
 } from 'lucide-react';
 import {
@@ -67,14 +63,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
     []
   );
 
+  const EXCLUDED_FROM_SEARCH = [
+    'licencia-conducir',
+    'registro-social-hogares',
+    'atencion-veterinaria',
+    'oficina-partes-opir',
+    'certificado-residencia',
+  ];
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
     return TRAMITES_DATA.filter(
       (t) =>
-        t.title.toLowerCase().includes(q) ||
-        t.shortDesc.toLowerCase().includes(q) ||
-        t.keywords.some((k) => k.includes(q))
+        !EXCLUDED_FROM_SEARCH.includes(t.id) &&
+        (t.title.toLowerCase().includes(q) ||
+          t.shortDesc.toLowerCase().includes(q) ||
+          t.keywords.some((k) => k.includes(q)))
     ).slice(0, 6);
   }, [searchQuery]);
 
@@ -133,7 +138,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="relative z-10 order-1 w-full max-w-[640px] px-4 lg:px-6 py-14 sm:py-20 lg:py-24 lg:justify-self-end">
           <div className="max-w-3xl space-y-6">
             <p className="text-sm sm:text-base font-semibold text-[#E4D6ED]">
-              Ilustre Municipalidad de Conchalí · Región Metropolitana
+              Ilustre Municipalidad de Conchalí
             </p>
 
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.12] tracking-tight text-white text-balance">
@@ -224,50 +229,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               )}
             </div>
 
-            {/* 4 Botones de Acceso Rápido */}
-            <div className="pt-2">
-              <p className="text-xs font-semibold text-white/80 mb-2.5">
-                Accesos rápidos frecuentes:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 max-w-3xl">
-                {[
-                  {
-                    label: 'Permiso Circulación',
-                    page: 'tramites-circulacion' as PageId,
-                    icon: Car,
-                  },
-                  {
-                    label: 'Licencia de Conducir',
-                    page: 'tramites-licencia' as PageId,
-                    icon: IdCard,
-                  },
-                  {
-                    label: 'Hora Veterinaria',
-                    page: 'servicios-veterinaria' as PageId,
-                    icon: HeartPulse,
-                  },
-                  {
-                    label: 'Oficina Partes OPIR',
-                    page: 'contacto-opir' as PageId,
-                    icon: FileText,
-                  },
-                ].map((quick) => {
-                  const Icon = quick.icon;
-                  return (
-                    <button
-                      key={quick.label}
-                      type="button"
-                      onClick={() => onNavigate(quick.page)}
-                      className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-white/12 hover:bg-white/22 border border-white/25 text-white font-semibold text-sm transition-colors text-left cursor-pointer"
-                    >
-                      <Icon className="w-4 h-4 text-[#E4D6ED] shrink-0" aria-hidden="true" />
-                      <span className="truncate">{quick.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
+            {/* Buscador Inteligente de Trámites */}
             <div className="flex items-center gap-2 pt-1" role="group" aria-label="Imágenes destacadas">
               {HERO_SLIDES.map((slide, index) => (
                 <button

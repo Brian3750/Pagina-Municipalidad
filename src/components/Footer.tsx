@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MapPin, Clock, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Phone, MapPin, Clock, ExternalLink } from 'lucide-react';
 import { ExternalRedirectTarget, PageId } from '../types/portal';
 import { MunicipalShield } from './MunicipalShield';
 import instagramLogo from '../assets/images/instagram-logo.png';
@@ -57,11 +57,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestRedirect })
             <ul className="space-y-2.5 text-sm text-white/80">
               {[
                 { label: 'Permisos de Circulación', page: 'tramites-circulacion' as PageId },
-                { label: 'Licencias de Conducir', page: 'tramites-licencia' as PageId },
                 { label: 'Derechos de Aseo Domiciliario', page: 'tramites-aseo' as PageId },
                 { label: 'Patentes Comerciales y PYME', page: 'tramites-patentes' as PageId },
-                { label: 'Oficina de Partes Digital (OPIR)', page: 'contacto-opir' as PageId },
-                { label: 'Hora Veterinaria y Zoonosis', page: 'servicios-veterinaria' as PageId },
               ].map((item) => (
                 <li key={item.page}>
                   <button
@@ -82,15 +79,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestRedirect })
               Transparencia y Probidad
             </h3>
             <ul className="space-y-2.5 text-sm text-white/80">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('transparencia')}
-                  className="hover:text-[#E4D6ED] hover:underline text-left cursor-pointer"
-                >
-                  Transparencia Activa (Ley N° 20.285)
-                </button>
-              </li>
               <li>
                 <button
                   type="button"
@@ -201,29 +189,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestRedirect })
                 </button>
               ))}
             </div>
-
-            <div className="pt-3 border-t border-white/10 space-y-2">
-              <div className="flex items-center gap-2 text-xs text-[#E4D6ED]">
-                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Estándar Accesibilidad Digital WCAG 2.1 AA</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('arquitectura-wordpress')}
-                className="text-xs text-white/75 hover:text-white underline cursor-pointer text-left"
-              >
-                Ficha Técnica WordPress (Kadence / FSE / Core Web Vitals)
-              </button>
-            </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-white/70">
           <p>
             © 2026 Ilustre Municipalidad de Conchalí · Av. Independencia 3499, Santiago, Chile. Todos los derechos reservados.
-          </p>
-          <p>
-            Portal Ciudadano optimizado para lectura en dispositivos móviles y computadores.
           </p>
         </div>
       </div>
