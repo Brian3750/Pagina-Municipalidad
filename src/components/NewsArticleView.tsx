@@ -92,24 +92,6 @@ export const NewsArticleView: React.FC<NewsArticleViewProps> = ({
           </section>
         )}
 
-        <div className="mt-10 p-6 rounded-xl bg-[#F4F6F9] hc-card border border-[#DDE3EA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 className="font-display font-bold text-lg text-[#72019c] hc-text">
-              ¿Tienes dudas o deseas realizar un requerimiento sobre este proyecto?
-            </h2>
-            <p className="text-sm text-[#4A5568] hc-muted">
-              Comunícate directamente con nuestra Oficina de Partes Digital (OPIR).
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('contacto-opir')}
-            className="px-5 py-2.5 rounded-lg bg-[#237A3B] hover:bg-[#195F31] text-white font-semibold text-sm whitespace-nowrap shrink-0 cursor-pointer hc-btn-primary"
-          >
-            Ir a Contacto / OPIR
-          </button>
-        </div>
-
         {related.length > 0 && (
         <section className="mt-12 pt-8 border-t border-[#DDE3EA]">
           <h2 className="font-display font-bold text-xl text-[#72019c] hc-text mb-5">
