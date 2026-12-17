@@ -37,6 +37,7 @@ import { TurismoFamiliarView } from './TurismoFamiliarView';
 import { InclusionSocialView } from './InclusionSocialView';
 import { SubsidioAguaPotableView } from './SubsidioAguaPotableView';
 import { OfertasTrabajoView } from './OfertasTrabajoView';
+import { ConcursosPublicosView } from './ConcursosPublicosView';
 import { CapacitacionView } from './CapacitacionView';
 import { MujeresJefasHogarView } from './MujeresJefasHogarView';
 import { ViolenciaIntrafamiliarView } from './ViolenciaIntrafamiliarView';
@@ -481,6 +482,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           onBack={() => onNavigate('inicio')}
           compact
         />
+        <ConcursosPublicosView />
       </div>
     );
   }
