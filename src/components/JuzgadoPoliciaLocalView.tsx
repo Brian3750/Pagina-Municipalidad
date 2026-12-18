@@ -1,4 +1,6 @@
 import React from 'react';
+import atencionImage from '../assets/images/juzgado-atencion.jpg';
+import votoImage from '../assets/images/juzgado-voto-obligatorio.jpg';
 import { Clock, ExternalLink, FileText, Mail, MapPin, Phone, Scale, UserRound } from 'lucide-react';
 
 const NOTIFICATION_EMAILS = [
@@ -162,6 +164,15 @@ export const JuzgadoPoliciaLocalView: React.FC = () => (
             , en la sección Pago en línea, Pago de multas.
           </li>
         </ul>
+        <figure className="mt-5 overflow-hidden rounded-xl border border-[#DDE3EA] max-w-3xl">
+          <img
+            src={atencionImage}
+            alt="Funcionaria del Juzgado de Policía Local atendiendo a un vecino en el mesón de atención de público"
+            className="w-full h-auto"
+            loading="lazy"
+          />
+          <figcaption className="px-4 py-3 text-sm font-semibold text-[#72019c] hc-text">Atención de público</figcaption>
+        </figure>
         <div className="mt-5 pt-4 border-t border-[#DDE3EA] flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8">
           <p className={BODY_CLASS}>
             <strong className="text-[#1A2332] hc-text">Fabián Meneses</strong> · Actuario TAG ·{' '}
@@ -175,12 +186,12 @@ export const JuzgadoPoliciaLocalView: React.FC = () => (
       </article>
     </section>
 
-    <section className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6">
-      <article className={CARD_CLASS}>
-        <div className="flex items-center gap-3 mb-4">
-          <Scale className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
-          <h2 className={HEADING_CLASS}>Voto obligatorio</h2>
-        </div>
+    <section className={CARD_CLASS}>
+      <div className="flex items-center gap-3 mb-4">
+        <Scale className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
+        <h2 className={HEADING_CLASS}>Voto obligatorio</h2>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-8 items-start">
         <div className={`${BODY_CLASS} space-y-4`}>
           <p>
             Conforme al artículo 15 de la Constitución Política de la República: “El sufragio será obligatorio para los electores en todas las elecciones y plebiscitos…”.
@@ -210,55 +221,63 @@ export const JuzgadoPoliciaLocalView: React.FC = () => (
             <a href="tel:+56228286354" className="font-semibold text-[#72019c] hover:underline">2 2828 6354</a>
           </p>
         </div>
+        <figure className="overflow-hidden rounded-xl border border-[#DDE3EA]">
+          <img
+            src={votoImage}
+            alt="Elector depositando su voto en la urna transparente de una mesa receptora de sufragios"
+            className="w-full aspect-[16/9] object-cover"
+          />
+          <figcaption className="px-4 py-3 text-sm font-semibold text-[#72019c] hc-text">Voto obligatorio</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section className="grid grid-cols-1 md:grid-cols-3 gap-6" aria-label="Autoridades del tribunal">
+      <article className={CARD_CLASS}>
+        <div className="flex items-center gap-3 mb-4">
+          <UserRound className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
+          <h2 className={HEADING_CLASS}>Jueza titular</h2>
+        </div>
+        <p className={`${BODY_CLASS} font-semibold text-[#1A2332] hc-text`}>Sra. Adela Fuentealba Labbé</p>
+        <p className={BODY_CLASS}>
+          Teléfono: <a href="tel:+56228286361" className="font-semibold text-[#72019c] hover:underline">2 2828 6361</a>
+        </p>
+        <p className={`${BODY_CLASS} break-words`}>
+          Correo: <a href="mailto:afuentealba@conchali.cl" className="font-semibold text-[#72019c] hover:underline">afuentealba@conchali.cl</a>
+        </p>
+        <p className={`${BODY_CLASS} mt-2 flex items-start gap-2`}>
+          <MapPin className="w-4 h-4 mt-1 shrink-0 text-[#72019c]" aria-hidden="true" />
+          Tribunal: Av. Dorsal N° 1904, Conchalí.
+        </p>
       </article>
 
-      <div className="space-y-6">
-        <article className={CARD_CLASS}>
-          <div className="flex items-center gap-3 mb-4">
-            <UserRound className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
-            <h2 className={HEADING_CLASS}>Jueza titular</h2>
-          </div>
-          <p className={`${BODY_CLASS} font-semibold text-[#1A2332] hc-text`}>Sra. Adela Fuentealba Labbé</p>
-          <p className={BODY_CLASS}>
-            Teléfono: <a href="tel:+56228286361" className="font-semibold text-[#72019c] hover:underline">2 2828 6361</a>
-          </p>
-          <p className={BODY_CLASS}>
-            Correo: <a href="mailto:afuentealba@conchali.cl" className="font-semibold text-[#72019c] hover:underline">afuentealba@conchali.cl</a>
-          </p>
-          <p className={`${BODY_CLASS} mt-2 flex items-start gap-2`}>
-            <MapPin className="w-4 h-4 mt-1 shrink-0 text-[#72019c]" aria-hidden="true" />
-            Tribunal: Av. Dorsal N° 1904, Conchalí.
-          </p>
-        </article>
+      <article className={CARD_CLASS}>
+        <div className="flex items-center gap-3 mb-4">
+          <UserRound className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
+          <h2 className={HEADING_CLASS}>Secretaria abogada</h2>
+        </div>
+        <p className={`${BODY_CLASS} font-semibold text-[#1A2332] hc-text`}>Sra. Mónica Muñoz Bustos</p>
+        <p className={BODY_CLASS}>
+          Teléfono: <a href="tel:+56228286359" className="font-semibold text-[#72019c] hover:underline">2 2828 6359</a>
+        </p>
+        <p className={`${BODY_CLASS} break-words`}>
+          Correo: <a href="mailto:mmunozb@conchali.cl" className="font-semibold text-[#72019c] hover:underline">mmunozb@conchali.cl</a>
+        </p>
+      </article>
 
-        <article className={CARD_CLASS}>
-          <div className="flex items-center gap-3 mb-4">
-            <UserRound className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
-            <h2 className={HEADING_CLASS}>Secretaria abogada</h2>
-          </div>
-          <p className={`${BODY_CLASS} font-semibold text-[#1A2332] hc-text`}>Sra. Mónica Muñoz Bustos</p>
-          <p className={BODY_CLASS}>
-            Teléfono: <a href="tel:+56228286359" className="font-semibold text-[#72019c] hover:underline">2 2828 6359</a>
-          </p>
-          <p className={BODY_CLASS}>
-            Correo: <a href="mailto:mmunozb@conchali.cl" className="font-semibold text-[#72019c] hover:underline">mmunozb@conchali.cl</a>
-          </p>
-        </article>
-
-        <article className={CARD_CLASS}>
-          <div className="flex items-center gap-3 mb-4">
-            <UserRound className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
-            <h2 className={HEADING_CLASS}>Oficial primera</h2>
-          </div>
-          <p className={`${BODY_CLASS} font-semibold text-[#1A2332] hc-text`}>Sra. Erika Cepeda Catalán</p>
-          <p className={BODY_CLASS}>
-            Teléfono: <a href="tel:+56228286360" className="font-semibold text-[#72019c] hover:underline">2 2828 6360</a>
-          </p>
-          <p className={BODY_CLASS}>
-            Correo: <a href="mailto:ecepeda@conchali.cl" className="font-semibold text-[#72019c] hover:underline">ecepeda@conchali.cl</a>
-          </p>
-        </article>
-      </div>
+      <article className={CARD_CLASS}>
+        <div className="flex items-center gap-3 mb-4">
+          <UserRound className="w-6 h-6 text-[#72019c]" aria-hidden="true" />
+          <h2 className={HEADING_CLASS}>Oficial primera</h2>
+        </div>
+        <p className={`${BODY_CLASS} font-semibold text-[#1A2332] hc-text`}>Sra. Erika Cepeda Catalán</p>
+        <p className={BODY_CLASS}>
+          Teléfono: <a href="tel:+56228286360" className="font-semibold text-[#72019c] hover:underline">2 2828 6360</a>
+        </p>
+        <p className={`${BODY_CLASS} break-words`}>
+          Correo: <a href="mailto:ecepeda@conchali.cl" className="font-semibold text-[#72019c] hover:underline">ecepeda@conchali.cl</a>
+        </p>
+      </article>
     </section>
   </div>
 );
