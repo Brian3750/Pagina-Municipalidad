@@ -1,18 +1,24 @@
 import React from 'react';
-import retratoAlcalde from '../assets/images/alcalde-retrato.jpg';
 import alcaldeComunidad from '../assets/images/alcalde-comunidad.jpg';
+import alcaldePortada from '../assets/images/alcalde-portada.jpg';
 
 export const AlcaldeView: React.FC = () => (
   <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 space-y-10">
-    <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-8 lg:gap-12 items-start">
-      <figure className="w-full max-w-[360px] mx-auto bg-white hc-card rounded-xl border border-[#DDE3EA] hover:border-[#72019c] transition-colors overflow-hidden">
-        <img src={retratoAlcalde} alt="René de la Vega, Alcalde de Conchalí" className="w-full h-auto" />
-        <figcaption className="px-5 py-4">
-          <p className="font-display font-bold text-lg text-[#72019c] hc-text">René de la Vega</p>
-          <p className="text-sm text-[#4A5568] hc-muted">Alcalde de Conchalí</p>
-        </figcaption>
-      </figure>
+    <section className="relative overflow-hidden rounded-2xl shadow-md" aria-label="Alcalde de Conchalí">
+      <img
+        src={alcaldePortada}
+        alt="René de la Vega, Alcalde de Conchalí, con chaqueta institucional y el pulgar en alto"
+        className="w-full h-[300px] sm:h-[420px] lg:h-[500px] object-cover object-[65%_center]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2a003d]/90 via-[#4b0069]/50 to-transparent sm:via-[#4b0069]/35" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 p-5 sm:p-8 lg:p-10 text-white max-w-xl">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Alcalde de Conchalí</p>
+        <h2 className="font-display font-bold text-3xl sm:text-5xl leading-tight mb-3">René de la Vega</h2>
+        <p className="font-display font-bold text-lg sm:text-2xl text-white/95">#Unidos por el bien Común</p>
+      </div>
+    </section>
 
+    <div className="max-w-4xl">
       <div className="space-y-4 text-base sm:text-lg text-[#1A2332] hc-text leading-relaxed">
         <h2 className="font-display font-bold text-2xl text-[#72019c] hc-text">
           Una alcaldía abierta y cercana

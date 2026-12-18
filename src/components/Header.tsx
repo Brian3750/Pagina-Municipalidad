@@ -40,7 +40,7 @@ import { ExternalRedirectTarget, PageId } from '../types/portal';
 import { TRAMITES_DATA } from '../data/municipalData';
 import { MunicipalShield } from './MunicipalShield';
 import alcaldeCommunityImage from '../assets/images/alcalde-comunidad.jpg';
-import alcaldePortraitImage from '../assets/images/alcalde-retrato.jpg';
+import alcaldePortraitImage from '../assets/images/alcalde-menu.jpg';
 import civicImage from '../assets/images/hero_conchali_civic_1795294792667.jpg';
 import cultureImage from '../assets/images/news_cultura_leganes_1795294792847.jpg';
 import dependenciesImage from '../assets/images/dependencias-municipales.png';
@@ -460,7 +460,7 @@ export const Header: React.FC<HeaderProps> = ({
         <img
           src={preview?.image ?? defaultImage}
           alt={hoveredItem ? `Imagen relacionada con ${hoveredItem.link.label}` : `Imagen de ${title}`}
-          className="mt-1 h-32 w-full rounded-lg object-cover"
+          className={`mt-1 w-full rounded-lg object-cover ${hoveredItem?.link.pageId === 'municipio-alcaldia' ? 'h-52 object-center' : 'h-32'}`}
         />
         {hoveredItem?.link.pageId ? (
           <button
