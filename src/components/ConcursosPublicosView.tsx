@@ -1,5 +1,6 @@
 import React from 'react';
-import { Briefcase, CalendarDays, FileText, ExternalLink, Mail, MapPin } from 'lucide-react';
+import portadaImage from '../assets/images/concursos/concursos-portada.jpg';
+import { Briefcase, CalendarDays, FileText, ExternalLink, Mail, MapPin, Clock } from 'lucide-react';
 
 const MEDICO_BASES_PDF = '/src/assets/documents/concursos/BASES-CONCURSO-MEDICO-PSICOTECNICO.pdf';
 const MEDICO_AVISO = '/src/assets/images/concursos/medico-psicotecnico-aviso.png';
@@ -25,6 +26,10 @@ const PRLAC_FECHAS = [
   { label: 'Entrevista', value: '16 de diciembre, 2026' },
 ];
 
+function goTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function StatusBadge({ endDate }: { endDate: string }) {
   const open = new Date() <= new Date(`${endDate}T23:59:59`);
   return (
@@ -41,17 +46,36 @@ function StatusBadge({ endDate }: { endDate: string }) {
 export function ConcursosPublicosView() {
   return (
     <section className="max-w-[1280px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-10">
-      <div className="max-w-3xl">
-        <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#72019c] hc-text mb-2">
-          Convocatorias vigentes
-        </h2>
-        <p className="text-base text-[#4A5568] hc-muted leading-relaxed">
-          Conoce los llamados a concurso público de la Municipalidad de Conchalí, revisa sus fechas y descarga las bases.
-        </p>
-      </div>
+      <section className="relative overflow-hidden rounded-2xl shadow-md" aria-label="Concursos Públicos">
+        <img
+          src={portadaImage}
+          alt="Postulantes entregando sus antecedentes a una funcionaria municipal en la sala de recepción de concursos públicos"
+          className="w-full h-[340px] sm:h-[420px] object-cover object-[center_40%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/55 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Trabaja con nosotros</p>
+          <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">Concursos Públicos</h2>
+          <p className="max-w-2xl text-sm sm:text-base text-white/90 mb-3">
+            Conoce los llamados a concurso de la Municipalidad de Conchalí, revisa sus fechas y descarga las bases.
+          </p>
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-white/90 mb-5">
+            <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4" aria-hidden="true" /> Oficina de Partes, Av. Independencia 3499</span>
+            <span className="inline-flex items-center gap-2"><Clock className="w-4 h-4" aria-hidden="true" /> Lunes a viernes, 8:30 a 14:00 hrs</span>
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={() => goTo('concurso-medico')} className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#72019c] hover:bg-[#F4F6F9] cursor-pointer">
+              <Briefcase className="w-4 h-4" aria-hidden="true" /> Médico Gabinete Psicotécnico
+            </button>
+            <button type="button" onClick={() => goTo('concurso-prlac')} className="inline-flex items-center gap-2 rounded-lg border border-white/70 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/15 cursor-pointer">
+              <Briefcase className="w-4 h-4" aria-hidden="true" /> Programa Red Local de Apoyos y Cuidados
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Concurso 1: Médico Gabinete Psicotécnico */}
-      <article className="rounded-2xl border border-[#DDE3EA] hc-card bg-white shadow-sm overflow-hidden">
+      <article id="concurso-medico" className="scroll-mt-24 rounded-2xl border border-[#DDE3EA] hc-card bg-white shadow-sm overflow-hidden">
         <header className="bg-[#72019c] text-white px-6 py-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Briefcase className="w-6 h-6" aria-hidden="true" />
@@ -166,7 +190,7 @@ export function ConcursosPublicosView() {
       </article>
 
       {/* Concurso 2: Programa Red Local de Apoyos y Cuidados */}
-      <article className="rounded-2xl border border-[#DDE3EA] hc-card bg-white shadow-sm overflow-hidden">
+      <article id="concurso-prlac" className="scroll-mt-24 rounded-2xl border border-[#DDE3EA] hc-card bg-white shadow-sm overflow-hidden">
         <header className="bg-[#72019c] text-white px-6 py-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Briefcase className="w-6 h-6" aria-hidden="true" />
