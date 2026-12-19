@@ -1,4 +1,5 @@
 import React from 'react';
+import { Users } from 'lucide-react';
 import introduccionImage from '../assets/images/cosoc-introduccion.jpg';
 import objetivoImage from '../assets/images/cosoc-objetivo.jpg';
 import adelaVegaImage from '../assets/images/cosoc-adela-vega.png';
@@ -110,7 +111,30 @@ const COSOC_MEMBERS = [
 
 export const CosocView: React.FC = () => (
   <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-10">
-    <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+    <section className="relative overflow-hidden rounded-2xl shadow-md" aria-label="COSOC Conchalí">
+      <img
+        src={introduccionImage}
+        alt="Sesión del Consejo Comunal de Organizaciones de la Sociedad Civil de Conchalí"
+        className="w-full h-[340px] sm:h-[440px] object-cover object-[center_35%]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/55 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Participación ciudadana</p>
+        <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">COSOC Conchalí</h2>
+        <p className="max-w-2xl text-sm sm:text-base text-white/90 mb-5">
+          Consejo Comunal de Organizaciones de la Sociedad Civil · Período 2022–2026
+        </p>
+        <button
+          type="button"
+          onClick={() => document.getElementById('cosoc-consejeros')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#72019c] hover:bg-[#F4F6F9] cursor-pointer"
+        >
+          <Users className="w-4 h-4" aria-hidden="true" /> Conoce a los consejeros
+        </button>
+      </div>
+    </section>
+
+    <section className="max-w-4xl">
       <div className="space-y-4 text-[15px] sm:text-base text-[#1A2332] hc-text leading-relaxed">
         <h2 className="font-display font-bold text-xl sm:text-2xl text-[#72019c] hc-text">
           ¿Qué es el COSOC?
@@ -129,12 +153,6 @@ export const CosocView: React.FC = () => (
           cultural de la comuna.
         </p>
       </div>
-      <img
-        src={introduccionImage}
-        alt="Consejo Comunal de Organizaciones de la Sociedad Civil de Conchalí"
-        loading="lazy"
-        className="w-full max-h-[360px] object-cover rounded-xl border border-[#DDE3EA] hover:border-[#72019c] transition-colors"
-      />
     </section>
 
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
@@ -166,7 +184,7 @@ export const CosocView: React.FC = () => (
       </div>
     </section>
 
-    <section>
+    <section id="cosoc-consejeros" className="scroll-mt-24">
       <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#72019c] hc-text mb-6">
         COSOC Conchalí 2022–2026
       </h2>
