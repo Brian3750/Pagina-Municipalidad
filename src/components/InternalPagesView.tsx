@@ -17,6 +17,7 @@ import {
 import {
   DEPORTE_POLI_IMAGE,
   DEPENDENCIAS_IMAGE,
+  DEPENDENCIAS_PORTADA_IMAGE,
   NEWS_CULTURA_IMAGE,
   NEWS_SALUD_IMAGE,
   TRAMITES_DATA,
@@ -512,7 +513,29 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           onBack={() => onNavigate('inicio')}
           compact
         />
-        <section className="max-w-[1280px] mx-auto px-4 lg:px-6 py-8 lg:py-12">
+        <section className="max-w-[1280px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-10">
+          <div className="relative overflow-hidden rounded-2xl shadow-md">
+            <img
+              src={DEPENDENCIAS_PORTADA_IMAGE}
+              alt="Frontis de una dependencia municipal de Conchalí, con su reja, muros rojos y árboles antiguos"
+              className="w-full h-[340px] sm:h-[440px] object-cover object-[center_72%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/90 via-[#4b0069]/25 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Nuestras instalaciones</p>
+              <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">Dependencias Municipales</h2>
+              <p className="max-w-2xl text-sm sm:text-base text-white/90 mb-5">
+                Espacios al servicio de la comunidad de Conchalí: oficinas, cultura, deporte y bienestar social.
+              </p>
+              <button
+                type="button"
+                onClick={() => document.getElementById('dependencias-mapa')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#72019c] hover:bg-[#F4F6F9] cursor-pointer"
+              >
+                <MapPin className="w-4 h-4" aria-hidden="true" /> Ver mapa y horarios
+              </button>
+            </div>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="space-y-5">
               <div>

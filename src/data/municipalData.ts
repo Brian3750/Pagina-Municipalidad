@@ -11,6 +11,7 @@ export const NEWS_CULTURA_IMAGE = '/src/assets/images/news_cultura_leganes_17952
 export const NEWS_SALUD_IMAGE = '/src/assets/images/news_salud_cesfam_1795294793921.jpg';
 export const DEPORTE_POLI_IMAGE = '/src/assets/images/deporte_polideportivo_1795294793323.jpg';
 export const DEPENDENCIAS_IMAGE = '/src/assets/images/dependencias-municipales.png';
+export const DEPENDENCIAS_PORTADA_IMAGE = '/src/assets/images/dependencias-municipales.jpg';
 
 export const TRAMITES_DATA: TramiteItem[] = [
   {
