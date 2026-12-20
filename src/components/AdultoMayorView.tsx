@@ -1,5 +1,8 @@
 import React from 'react';
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Mail, MapPin, Phone, Users } from 'lucide-react';
+import portadaImage from '../assets/images/adulto-mayor-portada.jpg';
+import talleresImage from '../assets/images/adulto-mayor-talleres.jpg';
+import busImage from '../assets/images/adulto-mayor-bus.jpg';
 
 const TEAM = [
   {
@@ -42,12 +45,35 @@ const BODY_CLASS = 'text-[15px] text-[#4A5568] hc-muted leading-relaxed';
 
 export const AdultoMayorView: React.FC = () => (
   <div className="max-w-[1100px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-8">
-    <section className={CARD_CLASS}>
-      <p className="text-sm font-semibold text-[#72019c] mb-2">
-        Dirección de Desarrollo Comunitario · DIDECO
-      </p>
+    <section className="relative overflow-hidden rounded-2xl shadow-md" aria-label="Adulto Mayor">
+      <img
+        src={portadaImage}
+        alt="Dos personas mayores frente al edificio de la Municipalidad de Conchalí"
+        className="w-full h-[420px] sm:h-[560px] object-cover object-[center_62%]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/45 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">
+          Dirección de Desarrollo Comunitario · DIDECO
+        </p>
+        <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">Adulto Mayor</h2>
+        <p className="max-w-2xl text-sm sm:text-base text-white/90 mb-5">
+          Programas y servicios para que las personas mayores de Conchalí vivan una vejez activa, autónoma y acompañada.
+        </p>
+        <button
+          type="button"
+          onClick={() => document.getElementById('equipo-adulto-mayor-heading')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+          className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#72019c] hover:bg-[#F4F6F9] cursor-pointer"
+        >
+          <Users className="w-4 h-4" aria-hidden="true" /> Conoce al equipo
+        </button>
+      </div>
+    </section>
+
+    <section className={`${CARD_CLASS} grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 items-start`}>
+      <div>
       <h2 className="font-display font-bold text-2xl text-[#72019c] hc-text mb-4">
-        Adulto Mayor
+        ¿Qué es Adulto Mayor?
       </h2>
       <p className={BODY_CLASS}>
         Adulto Mayor es un área municipal dependiente de la Dirección de Desarrollo Comunitario, que trabaja con un equipo técnico profesional orientado a implementar programas y servicios dirigidos a las personas mayores, para dar respuesta a sus necesidades de manera oportuna y eficaz.
@@ -66,6 +92,28 @@ export const AdultoMayorView: React.FC = () => (
       <p className={BODY_CLASS}>
         Promover el envejecimiento activo y el desarrollo de servicios y programas para las personas mayores, fortaleciendo la participación, el autocuidado y la autonomía de quienes residen en la comuna de Conchalí, desde una perspectiva integral y sustentable en el tiempo.
       </p>
+      </div>
+
+      <div className="space-y-5">
+        <figure className="overflow-hidden rounded-xl border border-[#DDE3EA]">
+          <img
+            src={talleresImage}
+            alt="Monitora dirigiendo un taller de actividad física con pelotas para un grupo de personas mayores sentadas en círculo"
+            className="w-full h-auto"
+            loading="lazy"
+          />
+          <figcaption className="px-4 py-2.5 text-sm font-semibold text-[#72019c] hc-text">Talleres y actividades</figcaption>
+        </figure>
+        <figure className="overflow-hidden rounded-xl border border-[#DDE3EA]">
+          <img
+            src={busImage}
+            alt="Personas mayores subiendo al bus municipal para una salida de turismo, acompañadas por una funcionaria"
+            className="w-full h-auto"
+            loading="lazy"
+          />
+          <figcaption className="px-4 py-2.5 text-sm font-semibold text-[#72019c] hc-text">Turismo y Bus Municipal</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section aria-labelledby="pgu-heading" className={CARD_CLASS}>
