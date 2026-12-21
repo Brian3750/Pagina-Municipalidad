@@ -37,6 +37,7 @@ import { AdultoMayorView } from './AdultoMayorView';
 import { TurismoFamiliarView } from './TurismoFamiliarView';
 import { InclusionSocialView } from './InclusionSocialView';
 import { SubsidioAguaPotableView } from './SubsidioAguaPotableView';
+import { Programa4a7View } from './Programa4a7View';
 import { OfertasTrabajoView } from './OfertasTrabajoView';
 import { ConcursosPublicosView } from './ConcursosPublicosView';
 import { CapacitacionView } from './CapacitacionView';
@@ -133,37 +134,6 @@ const LICENSE_DETAIL_PAGE_IDS: Partial<Record<PageId, LicenseDetailId>> = {
   'tramites-licencia-renovacion': 'renovacion',
   'tramites-licencia-duplicado': 'duplicado',
 };
-
-const Programa4a7View: React.FC = () => (
-  <section className="max-w-[1000px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-6">
-    <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 sm:p-8 space-y-4">
-      <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
-        ¿En qué consiste el Programa 4 a 7?
-      </h2>
-      <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">
-        El programa brinda apoyo al cuidado de niñas y niños después de la jornada escolar,
-        para facilitar que sus madres o cuidadoras puedan trabajar, buscar empleo o participar
-        en actividades de capacitación.
-      </p>
-    </div>
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-2">
-        <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">A quién está dirigido</h3>
-        <p className="text-sm text-[#4A5568] hc-muted leading-relaxed">
-          Mujeres responsables del cuidado de niñas y niños en edad escolar que trabajan,
-          buscan empleo o participan en procesos de formación.
-        </p>
-      </div>
-      <div className="bg-[#F4F6F9] hc-card rounded-xl border border-[#DDE3EA] p-6 space-y-2">
-        <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Postulación y orientación</h3>
-        <p className="text-sm text-[#4A5568] hc-muted leading-relaxed">
-          Los cupos, requisitos y fechas de inscripción pueden variar. Consulta la información
-          vigente y los establecimientos participantes directamente con DIDECO.
-        </p>
-      </div>
-    </div>
-  </section>
-);
 
 export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
   pageId,
