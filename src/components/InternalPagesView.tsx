@@ -36,6 +36,7 @@ import { PensionInvalidezView } from './PensionInvalidezView';
 import { SubsidioUnicoFamiliarView } from './SubsidioUnicoFamiliarView';
 import { BecaEscolarView } from './BecaEscolarView';
 import { BecaEducacionSuperiorView } from './BecaEducacionSuperiorView';
+import { LicenciaNuevaView } from './LicenciaNuevaView';
 import { FondosMunicipalesView } from './FondosMunicipalesView';
 import { AdultoMayorView } from './AdultoMayorView';
 import { TurismoFamiliarView } from './TurismoFamiliarView';
@@ -174,6 +175,21 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
 
   const assistanceBenefitPage = ASSISTANCE_BENEFIT_PAGES[pageId];
   const licenseDetailId = LICENSE_DETAIL_PAGE_IDS[pageId];
+
+  if (licenseDetailId === 'nueva') {
+    return (
+      <div>
+        <PageBanner
+          section="Trámites en Línea · Licencias de Conducir"
+          title="Obtener licencia nueva"
+          subtitle="Información sobre requisitos, etapas, valor y atención en la Dirección de Tránsito."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <LicenciaNuevaView />
+      </div>
+    );
+  }
 
   if (licenseDetailId) {
     return (
