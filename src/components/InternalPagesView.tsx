@@ -34,6 +34,7 @@ import { JuzgadoPoliciaLocalView } from './JuzgadoPoliciaLocalView';
 import { AsistenciaSocialView, AssistanceSocialBenefit } from './AsistenciaSocialView';
 import { PensionInvalidezView } from './PensionInvalidezView';
 import { SubsidioUnicoFamiliarView } from './SubsidioUnicoFamiliarView';
+import { BecaEscolarView } from './BecaEscolarView';
 import { FondosMunicipalesView } from './FondosMunicipalesView';
 import { AdultoMayorView } from './AdultoMayorView';
 import { TurismoFamiliarView } from './TurismoFamiliarView';
@@ -195,6 +196,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           <PensionInvalidezView />
         ) : assistanceBenefitPage.benefit === 'suf' ? (
           <SubsidioUnicoFamiliarView />
+        ) : assistanceBenefitPage.benefit === 'beca-escolar' ? (
+          <BecaEscolarView />
         ) : (
           <AsistenciaSocialView benefit={assistanceBenefitPage.benefit} />
         )}
