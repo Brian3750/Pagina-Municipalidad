@@ -32,6 +32,7 @@ import { ConcejalesView } from './ConcejalesView';
 import { CosocView } from './CosocView';
 import { JuzgadoPoliciaLocalView } from './JuzgadoPoliciaLocalView';
 import { AsistenciaSocialView, AssistanceSocialBenefit } from './AsistenciaSocialView';
+import { PensionInvalidezView } from './PensionInvalidezView';
 import { FondosMunicipalesView } from './FondosMunicipalesView';
 import { AdultoMayorView } from './AdultoMayorView';
 import { TurismoFamiliarView } from './TurismoFamiliarView';
@@ -189,7 +190,11 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           onBack={() => onNavigate('inicio')}
           compact
         />
-        <AsistenciaSocialView benefit={assistanceBenefitPage.benefit} />
+        {assistanceBenefitPage.benefit === 'pension-invalidez' ? (
+          <PensionInvalidezView />
+        ) : (
+          <AsistenciaSocialView benefit={assistanceBenefitPage.benefit} />
+        )}
       </div>
     );
   }
