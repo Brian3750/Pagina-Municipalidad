@@ -37,6 +37,7 @@ import { SubsidioUnicoFamiliarView } from './SubsidioUnicoFamiliarView';
 import { BecaEscolarView } from './BecaEscolarView';
 import { BecaEducacionSuperiorView } from './BecaEducacionSuperiorView';
 import { LicenciaNuevaView } from './LicenciaNuevaView';
+import { LicenciaRenovacionView } from './LicenciaRenovacionView';
 import { FondosMunicipalesView } from './FondosMunicipalesView';
 import { AdultoMayorView } from './AdultoMayorView';
 import { TurismoFamiliarView } from './TurismoFamiliarView';
@@ -187,6 +188,21 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           compact
         />
         <LicenciaNuevaView />
+      </div>
+    );
+  }
+
+  if (licenseDetailId === 'renovacion') {
+    return (
+      <div>
+        <PageBanner
+          section="Trámites en Línea · Licencias de Conducir"
+          title="Renovación de licencia"
+          subtitle="Información sobre requisitos, etapas, valor y atención en la Dirección de Tránsito."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <LicenciaRenovacionView />
       </div>
     );
   }
