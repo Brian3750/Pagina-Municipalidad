@@ -35,6 +35,7 @@ import { AsistenciaSocialView, AssistanceSocialBenefit } from './AsistenciaSocia
 import { PensionInvalidezView } from './PensionInvalidezView';
 import { SubsidioUnicoFamiliarView } from './SubsidioUnicoFamiliarView';
 import { BecaEscolarView } from './BecaEscolarView';
+import { BecaEducacionSuperiorView } from './BecaEducacionSuperiorView';
 import { FondosMunicipalesView } from './FondosMunicipalesView';
 import { AdultoMayorView } from './AdultoMayorView';
 import { TurismoFamiliarView } from './TurismoFamiliarView';
@@ -198,6 +199,8 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           <SubsidioUnicoFamiliarView />
         ) : assistanceBenefitPage.benefit === 'beca-escolar' ? (
           <BecaEscolarView />
+        ) : assistanceBenefitPage.benefit === 'beca-educacion-superior' ? (
+          <BecaEducacionSuperiorView />
         ) : (
           <AsistenciaSocialView benefit={assistanceBenefitPage.benefit} />
         )}
