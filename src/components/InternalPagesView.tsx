@@ -399,6 +399,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           title="Exención del derecho de aseo"
           subtitle="Conoce las condiciones y documentos necesarios para solicitar la exención."
           onBack={() => onNavigate('inicio')}
+          compact
         />
         <ExencionDerechosAseoView />
       </div>
