@@ -420,9 +420,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {featuredTramites.map((tramite) => (
               <article
                 key={tramite.id}
-                className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 flex flex-col justify-between hover:border-[#72019c] transition-colors"
+                className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-6 flex flex-col hover:border-[#72019c] transition-colors"
               >
-                <div>
+                <div className="flex-1">
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <div className="p-3 rounded-lg bg-[#F2ECF6] text-[#72019c]">
                       <TramiteIcon name={tramite.iconName} className="w-6 h-6" />
@@ -435,7 +435,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <p className="text-xs font-semibold text-[#72019c] mb-1">
                     {tramite.category}
                   </p>
-                  <h3 className="font-display font-bold text-lg text-[#72019c] hc-text leading-snug">
+                  <h3 className="font-display font-bold text-lg text-[#72019c] hc-text leading-snug sm:min-h-[50px]">
                     {tramite.title}
                   </h3>
                   <p className="text-[15px] text-[#4A5568] hc-muted mt-2 leading-relaxed">
@@ -443,15 +443,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   </p>
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-[#DDE3EA] flex flex-col gap-2">
+                <div className="pt-5 mt-5 border-t border-[#DDE3EA] flex flex-col">
+                  <div className="min-h-7 mb-2 flex items-center">
+                    {tramite.externalPaymentUrl && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(tramite.targetPage)}
+                        className="text-xs font-semibold text-left text-[#237A3B] hover:text-[#72019c] hover:underline cursor-pointer"
+                      >
+                        Ver requisitos y guía paso a paso
+                      </button>
+                    )}
+                  </div>
+
                   <button
                     type="button"
                     onClick={() => handleTramiteAction(tramite)}
-                    className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors cursor-pointer hc-btn-primary ${
-                      tramite.isPrimaryOnlineAction
-                        ? 'bg-[#237A3B] hover:bg-[#195F31] text-white'
-                        : 'bg-[#72019c] hover:bg-[#72019c] text-white'
-                    }`}
+                    className="mt-auto w-full min-h-[3.75rem] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm leading-snug transition-colors cursor-pointer hc-btn-primary bg-[#237A3B] hover:bg-[#72019c] text-white"
                   >
                     <span>{tramite.actionLabel}</span>
                     {tramite.externalPaymentUrl ? (
@@ -460,16 +468,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     )}
                   </button>
-
-                  {tramite.externalPaymentUrl && (
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(tramite.targetPage)}
-                      className="text-xs font-semibold text-[#72019c] hover:underline py-1 cursor-pointer"
-                    >
-                      Ver requisitos y guía paso a paso
-                    </button>
-                  )}
                 </div>
               </article>
             ))}
