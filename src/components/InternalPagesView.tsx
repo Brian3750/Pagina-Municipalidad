@@ -376,9 +376,18 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
 
   if (pageId === 'tramites-circulacion') {
     return (
-      <Suspense fallback={<div className="p-8 text-center text-[#4A5568] hc-muted">Cargando información de permisos de circulación...</div>}>
-        <PermisoCirculacionView onNavigate={onNavigate} />
-      </Suspense>
+      <div>
+        <PageBanner
+          section="Trámites y Pagos Municipales"
+          title="Permisos de Circulación"
+          subtitle="El Permiso de Circulación es el impuesto anual que deben pagar todos los dueños de vehículos motorizados en nuestro país."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <Suspense fallback={<div className="p-8 text-center text-[#4A5568] hc-muted">Cargando información de permisos de circulación...</div>}>
+          <PermisoCirculacionView />
+        </Suspense>
+      </div>
     );
   }
 

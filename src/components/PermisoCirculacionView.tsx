@@ -1,6 +1,21 @@
 import React from 'react';
-import { ArrowLeft, ChevronDown, Clock, Download, ExternalLink, FileText, Mail, MapPin, Phone } from 'lucide-react';
-import type { PageId } from '../types/portal';
+import {
+  ChevronDown,
+  ClipboardList,
+  Clock,
+  CarFront,
+  Download,
+  ExternalLink,
+  FileText,
+  Info,
+  Link2,
+  Mail,
+  MapPin,
+  Phone,
+  RefreshCw,
+} from 'lucide-react';
+import portadaImage from '../assets/images/circulacion-portada.jpg';
+import atencionImage from '../assets/images/circulacion-atencion.jpg';
 
 const DECLARATION_PDF = new URL(
   '../assets/documents/tramites/declaracion-jurada-ley-18440-conchali.pdf',
@@ -168,16 +183,41 @@ const OTHER_PROCEDURES: PermitProcedure[] = [
 
 const LIST_CLASS = 'list-disc pl-5 space-y-2 text-[15px] text-[#4A5568] hc-muted leading-relaxed';
 
+const SECTIONS = [
+  { id: 'pc-que-es', label: 'Permiso de Circulación' },
+  { id: 'pc-primer', label: 'Primer permiso' },
+  { id: 'pc-renovacion', label: 'Renovación' },
+  { id: 'pc-otros', label: 'Otros trámites' },
+  { id: 'pc-enlaces', label: 'Documentos y pago' },
+];
+
+const CARD = 'bg-white hc-card rounded-2xl border border-[#DDE3EA] shadow-sm';
+const H2 = 'font-display font-bold text-2xl text-[#72019c] hc-text';
+const BODY = 'text-[15px] text-[#4A5568] hc-muted leading-relaxed';
+
+function goTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function SectionTitle({ icon: Icon, id, children }: { icon: React.ElementType; id: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 mb-6">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#72019c] text-white">
+        <Icon className="w-5 h-5" aria-hidden="true" />
+      </span>
+      <h2 id={id} className={H2}>{children}</h2>
+    </div>
+  );
+}
+
 const ProcedureAccordion: React.FC<{ procedure: PermitProcedure }> = ({ procedure }) => (
-  <details className="group bg-white hc-card rounded-xl border border-[#DDE3EA] overflow-hidden">
-    <summary className="list-none cursor-pointer p-5 flex items-center justify-between gap-3 font-semibold text-[#72019c] hc-text">
+  <details className={`group ${CARD} overflow-hidden`}>
+    <summary className="list-none cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-3 font-display font-bold text-lg text-[#72019c] hc-text">
       {procedure.title}
       <ChevronDown className="w-5 h-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
     </summary>
-    <div className="px-5 pb-5 space-y-4">
-      {procedure.description && (
-        <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">{procedure.description}</p>
-      )}
+    <div className="px-5 sm:px-6 pb-6 space-y-4">
+      {procedure.description && <p className={BODY}>{procedure.description}</p>}
       {procedure.requirements && (
         <div>
           <h4 className="font-semibold text-[#1A2332] hc-text mb-2">Requisitos</h4>
@@ -206,77 +246,151 @@ const ProcedureAccordion: React.FC<{ procedure: PermitProcedure }> = ({ procedur
   </details>
 );
 
-interface PermisoCirculacionViewProps {
-  onNavigate: (page: PageId) => void;
-}
-
-export const PermisoCirculacionView: React.FC<PermisoCirculacionViewProps> = ({ onNavigate }) => (
-  <div>
-    <header className="max-w-[960px] mx-4 sm:mx-auto mt-5 rounded-xl bg-[#72019c] text-white py-4">
-      <div className="px-5 space-y-2">
-        <div className="flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#E4D6ED]">Trámites y Pagos Municipales</p>
-            <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-balance">
-              Trámites y requisitos para la obtención de permisos de circulación
-            </h1>
-          </div>
+export const PermisoCirculacionView: React.FC = () => (
+  <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-12">
+    {/* Portada */}
+    <section className="relative overflow-hidden rounded-2xl shadow-md" aria-label="Permisos de Circulación">
+      <img
+        src={portadaImage}
+        alt="Una funcionaria de la Dirección de Tránsito atiende a un vecino frente al lienzo de Permiso de Circulación, delante de la Municipalidad de Conchalí"
+        className="w-full h-[400px] sm:h-[540px] object-cover object-[center_30%]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/55 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Trámites y Pagos Municipales · Dirección de Tránsito</p>
+        <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">Permisos de Circulación</h2>
+        <p className="flex items-start gap-2 text-sm sm:text-base text-white/90 mb-5">
+          <CarFront className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+          Primer permiso · Renovación · Exención Ley 18.440 · REMUCAR
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={CIRCULATION_PAYMENT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#72019c] hover:bg-[#F4F6F9]"
+          >
+            Permiso de circulación aquí <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
           <button
             type="button"
-            onClick={() => onNavigate('inicio')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white whitespace-nowrap cursor-pointer"
+            onClick={() => goTo('pc-primer')}
+            className="inline-flex items-center gap-2 rounded-lg border border-white/80 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/15 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Volver al Inicio</span>
+            <ClipboardList className="w-4 h-4" aria-hidden="true" /> Ver requisitos
           </button>
         </div>
-        <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-          El Permiso de Circulación es el impuesto anual que deben pagar todos los dueños de vehículos motorizados en nuestro país.
-        </p>
       </div>
-    </header>
+    </section>
 
-    <main className="max-w-[1100px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-8">
-      <section className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-5 sm:p-8 space-y-4">
-        <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">
-          En la Municipalidad de Conchalí buscamos facilitar este proceso y hacerlo más cómodo. Si cuenta con un certificado de homologación, comuníquese con Marcelo Ramirez Andrade, Encargado de Permiso de Circulación.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <p className="text-sm text-[#4A5568] hc-muted"><Clock className="inline w-4 h-4 mr-1 text-[#72019c]" aria-hidden="true" /><strong className="text-[#1A2332] hc-text">Atención:</strong><br />Lunes a viernes, 08:45 a 14:00 horas.</p>
-          <p className="text-sm text-[#4A5568] hc-muted"><Phone className="inline w-4 h-4 mr-1 text-[#72019c]" aria-hidden="true" /><strong className="text-[#1A2332] hc-text">Teléfonos:</strong><br />+56 228 286 225</p>
-          <p className="text-sm text-[#4A5568] hc-muted"><Mail className="inline w-4 h-4 mr-1 text-[#72019c]" aria-hidden="true" /><strong className="text-[#1A2332] hc-text">Email:</strong><br /><a className="text-[#72019c] underline" href="mailto:mramireza@conchali.cl">mramireza@conchali.cl</a></p>
-          <p className="text-sm text-[#4A5568] hc-muted"><MapPin className="inline w-4 h-4 mr-1 text-[#72019c]" aria-hidden="true" /><strong className="text-[#1A2332] hc-text">Dirección:</strong><br />Av. Independencia 3499, Conchalí.</p>
+    {/* Accesos rápidos */}
+    <nav aria-label="Secciones de la página" className="flex flex-wrap gap-2 -mt-6">
+      {SECTIONS.map((s) => (
+        <button
+          key={s.id}
+          type="button"
+          onClick={() => goTo(s.id)}
+          className="rounded-full border border-[#DDE3EA] hc-card bg-white px-4 py-2 text-sm font-semibold text-[#72019c] hover:bg-[#F4F6F9] cursor-pointer"
+        >
+          {s.label}
+        </button>
+      ))}
+    </nav>
+
+    {/* Resumen */}
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <Clock className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Atención</h3>
         </div>
-      </section>
+        <p className={BODY}>Lunes a viernes, 08:45 a 14:00 horas.</p>
+      </article>
 
-      <section className="space-y-3">
-        <h2 className="font-display font-bold text-xl sm:text-2xl text-[#72019c] hc-text">
-          Obtención del primer Permiso de Circulación
-        </h2>
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <Phone className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Teléfonos</h3>
+        </div>
+        <p className={BODY}>+56 228 286 225</p>
+      </article>
+
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <Mail className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Email</h3>
+        </div>
+        <p className={BODY}>
+          <a className="text-[#72019c] underline break-all" href="mailto:mramireza@conchali.cl">mramireza@conchali.cl</a>
+        </p>
+      </article>
+
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <MapPin className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Dirección</h3>
+        </div>
+        <p className={BODY}>Av. Independencia 3499, Conchalí.</p>
+      </article>
+    </section>
+
+    {/* Qué es */}
+    <section aria-labelledby="pc-que-es" className="scroll-mt-24">
+      <SectionTitle icon={Info} id="pc-que-es">Trámites y requisitos para la obtención de permisos de circulación</SectionTitle>
+      <article className={`${CARD} overflow-hidden grid grid-cols-1 lg:grid-cols-[1.1fr_1fr]`}>
+        <div className="p-6 sm:p-8 flex flex-col justify-center space-y-4">
+          <p className="font-display font-bold text-lg text-[#72019c] hc-text">
+            El Permiso de Circulación es el impuesto anual que deben pagar todos los dueños de vehículos motorizados en nuestro país.
+          </p>
+          <p className={BODY}>
+            En la Municipalidad de Conchalí buscamos facilitar este proceso y hacerlo más cómodo. Si cuenta con un certificado de homologación, comuníquese con Marcelo Ramirez Andrade, Encargado de Permiso de Circulación.
+          </p>
+        </div>
+        <figure className="relative min-h-[320px]">
+          <img
+            src={atencionImage}
+            alt="Una funcionaria municipal revisa los documentos de un vecino en el mesón de atención de Permisos de Circulación"
+            className="absolute inset-0 h-full w-full object-cover object-[40%_center]"
+            loading="lazy"
+          />
+        </figure>
+      </article>
+    </section>
+
+    {/* Primer permiso */}
+    <section aria-labelledby="pc-primer" className="scroll-mt-24">
+      <SectionTitle icon={CarFront} id="pc-primer">Obtención del primer Permiso de Circulación</SectionTitle>
+      <div className="space-y-4">
         {FIRST_PERMIT_PROCEDURES.map((procedure) => (
           <ProcedureAccordion key={procedure.title} procedure={procedure} />
         ))}
-      </section>
+      </div>
+    </section>
 
-      <section className="space-y-3">
-        <h2 className="font-display font-bold text-xl sm:text-2xl text-[#72019c] hc-text">
-          Renovación de permisos de circulación
-        </h2>
+    {/* Renovación */}
+    <section aria-labelledby="pc-renovacion" className="scroll-mt-24">
+      <SectionTitle icon={RefreshCw} id="pc-renovacion">Renovación de permisos de circulación</SectionTitle>
+      <div className="space-y-4">
         {RENEWAL_PROCEDURES.map((procedure) => (
           <ProcedureAccordion key={procedure.title} procedure={procedure} />
         ))}
-      </section>
+      </div>
+    </section>
 
-      <section className="space-y-3">
-        <h2 className="font-display font-bold text-xl sm:text-2xl text-[#72019c] hc-text">
-          Otros trámites
-        </h2>
+    {/* Otros trámites */}
+    <section aria-labelledby="pc-otros" className="scroll-mt-24">
+      <SectionTitle icon={FileText} id="pc-otros">Otros trámites</SectionTitle>
+      <div className="space-y-4">
         {OTHER_PROCEDURES.map((procedure) => (
           <ProcedureAccordion key={procedure.title} procedure={procedure} />
         ))}
-      </section>
+      </div>
+    </section>
 
-      <section className="flex flex-col sm:flex-row flex-wrap gap-3">
+    {/* Enlaces */}
+    <section aria-labelledby="pc-enlaces" className="scroll-mt-24">
+      <SectionTitle icon={Link2} id="pc-enlaces">Documentos y pago</SectionTitle>
+      <div className="flex flex-col sm:flex-row flex-wrap gap-3">
         <a
           href={DECLARATION_PDF}
           download="declaracion-jurada-ley-18440-conchali.pdf"
@@ -304,7 +418,7 @@ export const PermisoCirculacionView: React.FC<PermisoCirculacionViewProps> = ({ 
           Permiso de circulación aquí
           <ExternalLink className="w-4 h-4" aria-hidden="true" />
         </a>
-      </section>
-    </main>
+      </div>
+    </section>
   </div>
 );
