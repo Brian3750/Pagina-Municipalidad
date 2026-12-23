@@ -504,13 +504,9 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           title="Canal Reservado de Denuncia Ley Karin"
           subtitle="Procedimiento confidencial de prevención, investigación y sanción del acoso laboral, sexual y violencia en el trabajo en la Municipalidad de Conchalí."
           onBack={() => onNavigate('inicio')}
+          compact
         />
-        <div className="max-w-[1000px] mx-auto px-4 lg:px-6 py-12 space-y-6">
-          <div className="p-5 rounded-xl bg-[#F4F6F9] hc-card border border-[#DDE3EA] text-[15px] text-[#1A2332] hc-text">
-            <strong>Garantía de confidencialidad:</strong> Todas las presentaciones recibidas en este canal son derivadas directamente al Comité de Integridad y Contraloría Municipal, resguardando la identidad de la persona denunciante y activando medidas de protección inmediatas.
-          </div>
-          <LeyKarinInfoView />
-        </div>
+        <LeyKarinInfoView />
       </div>
     );
   }
