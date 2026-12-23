@@ -33,6 +33,7 @@ import { CosocView } from './CosocView';
 import { JuzgadoPoliciaLocalView } from './JuzgadoPoliciaLocalView';
 import { AsistenciaSocialView, AssistanceSocialBenefit } from './AsistenciaSocialView';
 import { PensionInvalidezView } from './PensionInvalidezView';
+import { DuplicadoLicenciaView } from './DuplicadoLicenciaView';
 import { SubsidioUnicoFamiliarView } from './SubsidioUnicoFamiliarView';
 import { BecaEscolarView } from './BecaEscolarView';
 import { BecaEducacionSuperiorView } from './BecaEducacionSuperiorView';
@@ -203,6 +204,21 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           compact
         />
         <LicenciaRenovacionView />
+      </div>
+    );
+  }
+
+  if (licenseDetailId === 'duplicado') {
+    return (
+      <div>
+        <PageBanner
+          section="Trámites en Línea · Licencias de Conducir"
+          title="Duplicado de Licencia"
+          subtitle="Información sobre requisitos, etapas, valor y atención."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <DuplicadoLicenciaView />
       </div>
     );
   }
