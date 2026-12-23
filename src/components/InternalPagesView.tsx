@@ -365,6 +365,7 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           title="Patentes Comerciales"
           subtitle="Información, contacto y requisitos para patentes comerciales, industriales, profesionales, de alcoholes y microempresa familiar."
           onBack={() => onNavigate('inicio')}
+          compact
         />
         <Suspense fallback={<div className="p-8 text-center text-[#4A5568] hc-muted">Cargando información de patentes...</div>}>
           <PatentesComercialesView />

@@ -1,5 +1,19 @@
 import React from 'react';
-import { ChevronDown, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  ChevronDown,
+  ClipboardList,
+  Clock,
+  CreditCard,
+  ExternalLink,
+  FileText,
+  Info,
+  Mail,
+  MapPin,
+  Phone,
+  Store,
+} from 'lucide-react';
+import portadaImage from '../assets/images/patentes-portada.jpg';
+import atencionImage from '../assets/images/patentes-atencion.jpg';
 
 const PATENTS_PORTAL_URL = 'https://portalpagos.smc.cl/CONCHALI/PC/Login';
 
@@ -79,75 +93,181 @@ const PATENT_TYPES = [
 
 const LIST_CLASS = 'list-disc pl-5 space-y-2 text-[15px] text-[#4A5568] hc-muted leading-relaxed';
 
+const SECTIONS = [
+  { id: 'pat-que-es', label: 'Patentes municipales' },
+  { id: 'pat-requisitos', label: 'Requisitos por tipo de patente' },
+  { id: 'pat-pago', label: 'Pago de patentes' },
+];
+
+const CARD = 'bg-white hc-card rounded-2xl border border-[#DDE3EA] shadow-sm';
+const H2 = 'font-display font-bold text-2xl text-[#72019c] hc-text';
+const BODY = 'text-[15px] text-[#4A5568] hc-muted leading-relaxed';
+
+function goTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function SectionTitle({ icon: Icon, id, children }: { icon: React.ElementType; id: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 mb-6">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#72019c] text-white">
+        <Icon className="w-5 h-5" aria-hidden="true" />
+      </span>
+      <h2 id={id} className={H2}>{children}</h2>
+    </div>
+  );
+}
+
 export const PatentesComercialesView: React.FC = () => (
-  <main className="max-w-[1100px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-6">
-    <section className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-5 sm:p-8 space-y-4">
-      <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
-        Patentes Municipales
-      </h2>
-      <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">
-        Conforme a lo dispuesto en el artículo 23° del DL N° 3.063 de 1979 sobre Rentas Municipales:
-      </p>
-      <blockquote className="border-l-4 border-[#72019c] pl-4 text-[15px] text-[#1A2332] hc-text italic leading-relaxed">
-        “El ejercicio de toda profesión, oficio, industria, comercio, arte o cualquier otra actividad lucrativa secundaria o terciaria, sea cual fuere su naturaleza o denominación, está sujeto a una contribución de patente municipal, con arreglo a las disposiciones de la presente ley.”
-      </blockquote>
-      <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">
-        El Departamento de Patentes Municipales depende de la Dirección de Administración y Finanzas. Le corresponde autorizar las actividades amparadas en patentes comerciales, industriales, profesionales, de alcoholes y de comercio en la vía pública que se efectúen en la comuna.
-      </p>
+  <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-8 lg:py-12 space-y-12">
+    {/* Portada */}
+    <section className="relative overflow-hidden rounded-2xl shadow-md" aria-label="Patentes Comerciales">
+      <img
+        src={portadaImage}
+        alt="Una funcionaria de Patentes Municipales orienta a un vecino junto al lienzo de Patentes Municipales, frente a la Municipalidad de Conchalí"
+        className="w-full h-[400px] sm:h-[540px] object-cover object-[center_30%]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/55 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Trámites y Pagos Municipales · Patentes Municipales</p>
+        <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">Patentes Comerciales</h2>
+        <p className="flex items-start gap-2 text-sm sm:text-base text-white/90 mb-5">
+          <Store className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+          Comerciales e industriales · Alcoholes · Profesional · Microempresa familiar
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => goTo('pat-requisitos')}
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-[#72019c] hover:bg-[#F4F6F9] cursor-pointer"
+          >
+            <ClipboardList className="w-4 h-4" aria-hidden="true" /> Ver requisitos
+          </button>
+          <a
+            href={PATENTS_PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/80 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/15"
+          >
+            <CreditCard className="w-4 h-4" aria-hidden="true" /> Pago de patentes <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-4 flex items-start gap-3">
-        <Clock className="w-5 h-5 mt-0.5 text-[#72019c] shrink-0" aria-hidden="true" />
-        <p className="text-sm text-[#4A5568] hc-muted"><strong className="text-[#1A2332] hc-text">Atención:</strong><br />Lunes a viernes, 8:30 a 14:00 hrs.</p>
-      </div>
-      <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-4 flex items-start gap-3">
-        <Phone className="w-5 h-5 mt-0.5 text-[#72019c] shrink-0" aria-hidden="true" />
-        <p className="text-sm text-[#4A5568] hc-muted"><strong className="text-[#1A2332] hc-text">Teléfono:</strong><br />228286100</p>
-      </div>
-      <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-4 flex items-start gap-3">
-        <Mail className="w-5 h-5 mt-0.5 text-[#72019c] shrink-0" aria-hidden="true" />
-        <p className="text-sm text-[#4A5568] hc-muted"><strong className="text-[#1A2332] hc-text">Correo:</strong><br /><a className="text-[#72019c] underline" href="mailto:rentas@conchali.cl">rentas@conchali.cl</a></p>
-      </div>
-      <div className="bg-white hc-card rounded-xl border border-[#DDE3EA] p-4 flex items-start gap-3">
-        <MapPin className="w-5 h-5 mt-0.5 text-[#72019c] shrink-0" aria-hidden="true" />
-        <p className="text-sm text-[#4A5568] hc-muted"><strong className="text-[#1A2332] hc-text">Dirección:</strong><br />Av. Dorsal N° 1904, 1er piso.</p>
-      </div>
+    {/* Accesos rápidos */}
+    <nav aria-label="Secciones de la página" className="flex flex-wrap gap-2 -mt-6">
+      {SECTIONS.map((s) => (
+        <button
+          key={s.id}
+          type="button"
+          onClick={() => goTo(s.id)}
+          className="rounded-full border border-[#DDE3EA] hc-card bg-white px-4 py-2 text-sm font-semibold text-[#72019c] hover:bg-[#F4F6F9] cursor-pointer"
+        >
+          {s.label}
+        </button>
+      ))}
+    </nav>
+
+    {/* Resumen */}
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <Clock className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Atención</h3>
+        </div>
+        <p className={BODY}>Lunes a viernes, 8:30 a 14:00 hrs.</p>
+      </article>
+
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <Phone className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Teléfono</h3>
+        </div>
+        <p className={BODY}>228286100</p>
+      </article>
+
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <Mail className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Correo</h3>
+        </div>
+        <p className={BODY}>
+          <a className="text-[#72019c] underline break-all" href="mailto:rentas@conchali.cl">rentas@conchali.cl</a>
+        </p>
+      </article>
+
+      <article className={`${CARD} p-6`}>
+        <div className="flex items-center gap-3 mb-3">
+          <MapPin className="w-5 h-5 text-[#72019c]" aria-hidden="true" />
+          <h3 className="font-display font-bold text-lg text-[#72019c] hc-text">Dirección</h3>
+        </div>
+        <p className={BODY}>Av. Dorsal N° 1904, 1er piso.</p>
+      </article>
     </section>
 
-    <section className="space-y-3">
-      <h2 className="font-display font-bold text-xl text-[#72019c] hc-text">
-        Trámites y requisitos para obtención de patentes municipales
-      </h2>
-      <p className="text-[15px] text-[#4A5568] hc-muted">
+    {/* Qué es */}
+    <section aria-labelledby="pat-que-es" className="scroll-mt-24">
+      <SectionTitle icon={Info} id="pat-que-es">Patentes Municipales</SectionTitle>
+      <article className={`${CARD} overflow-hidden grid grid-cols-1 lg:grid-cols-[1.1fr_1fr]`}>
+        <div className="p-6 sm:p-8 flex flex-col justify-center space-y-4">
+          <p className={BODY}>
+            Conforme a lo dispuesto en el artículo 23° del DL N° 3.063 de 1979 sobre Rentas Municipales:
+          </p>
+          <blockquote className="border-l-4 border-[#72019c] pl-4 text-[15px] text-[#1A2332] hc-text italic leading-relaxed">
+            “El ejercicio de toda profesión, oficio, industria, comercio, arte o cualquier otra actividad lucrativa secundaria o terciaria, sea cual fuere su naturaleza o denominación, está sujeto a una contribución de patente municipal, con arreglo a las disposiciones de la presente ley.”
+          </blockquote>
+          <p className={BODY}>
+            El Departamento de Patentes Municipales depende de la Dirección de Administración y Finanzas. Le corresponde autorizar las actividades amparadas en patentes comerciales, industriales, profesionales, de alcoholes y de comercio en la vía pública que se efectúen en la comuna.
+          </p>
+        </div>
+        <figure className="relative min-h-[360px]">
+          <img
+            src={atencionImage}
+            alt="Una funcionaria municipal revisa la documentación de un vecino en el mesón de atención de Patentes"
+            className="absolute inset-0 h-full w-full object-cover object-[40%_center]"
+            loading="lazy"
+          />
+        </figure>
+      </article>
+    </section>
+
+    {/* Requisitos */}
+    <section aria-labelledby="pat-requisitos" className="scroll-mt-24">
+      <SectionTitle icon={FileText} id="pat-requisitos">Trámites y requisitos para obtención de patentes municipales</SectionTitle>
+      <p className={`${BODY} mb-5`}>
         Selecciona cada tipo de patente para revisar sus requisitos.
       </p>
-      {PATENT_TYPES.map((patent) => (
-        <details key={patent.title} className="group bg-white hc-card rounded-xl border border-[#DDE3EA] overflow-hidden">
-          <summary className="list-none cursor-pointer p-5 flex items-center justify-between gap-3 font-display font-bold text-lg text-[#72019c] hc-text">
-            {patent.title}
-            <ChevronDown className="w-5 h-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <div className="px-5 pb-5 space-y-4">
-            {patent.description && (
-              <p className="text-[15px] text-[#4A5568] hc-muted leading-relaxed">{patent.description}</p>
-            )}
-            <ul className={LIST_CLASS}>
-              {patent.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
-            </ul>
-          </div>
-        </details>
-      ))}
+      <div className="space-y-4">
+        {PATENT_TYPES.map((patent) => (
+          <details key={patent.title} className={`group ${CARD} overflow-hidden`}>
+            <summary className="list-none cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-3 font-display font-bold text-lg text-[#72019c] hc-text">
+              {patent.title}
+              <ChevronDown className="w-5 h-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="px-5 sm:px-6 pb-6 space-y-4">
+              {patent.description && <p className={BODY}>{patent.description}</p>}
+              <ul className={LIST_CLASS}>
+                {patent.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
     </section>
 
-    <a
-      href={PATENTS_PORTAL_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#237A3B] px-5 py-3 font-semibold text-white hc-btn-primary"
-    >
-      Pago de Patentes Comerciales:
-      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-    </a>
-  </main>
+    {/* Pago */}
+    <section aria-labelledby="pat-pago" className="scroll-mt-24">
+      <SectionTitle icon={CreditCard} id="pat-pago">Pago de patentes</SectionTitle>
+      <a
+        href={PATENTS_PORTAL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#237A3B] px-5 py-3 font-semibold text-white hc-btn-primary"
+      >
+        Pago de Patentes Comerciales
+        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+      </a>
+    </section>
+  </div>
 );
