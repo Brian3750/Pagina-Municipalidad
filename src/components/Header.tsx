@@ -685,10 +685,8 @@ export const Header: React.FC<HeaderProps> = ({
         setOpenMenu((prev) => (prev === key ? null : key));
       }}
       aria-expanded={openMenu === key}
-      className={`relative inline-flex h-full items-center gap-1.5 px-3 text-[15px] font-semibold whitespace-nowrap cursor-pointer transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-full ${
-        openMenu === key || active
-          ? 'text-[#72019c] after:bg-[#72019c] hc-link'
-          : 'text-[#1A2332] hover:text-[#72019c] hc-text'
+      className={`inline-flex h-11 items-center gap-1.5 rounded-lg border-2 bg-transparent px-4 text-[15px] font-semibold whitespace-nowrap cursor-pointer transition-colors hover:border-[#72019c] hover:bg-[#72019c]/10 hover:text-[#72019c] ${
+        openMenu === key || active ? 'border-[#72019c] bg-[#72019c]/10 text-[#72019c]' : 'border-[#237A3B] text-[#237A3B]'
       }`}
     >
       {label}
@@ -799,12 +797,12 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </button>
 
-        <nav aria-label="Menú principal" className="hidden xl:flex h-full items-stretch gap-1">
+        <nav aria-label="Menú principal" className="hidden xl:flex h-full items-center gap-3">
           <button
             type="button"
             onClick={() => go('inicio')}
-            className={`relative px-3 text-[15px] font-semibold cursor-pointer after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-full ${
-              currentPage === 'inicio' && !openMenu ? 'text-[#72019c] after:bg-[#72019c] hc-link' : 'text-[#1A2332] hover:text-[#72019c] hc-text'
+            className={`inline-flex h-11 items-center gap-1.5 rounded-lg border-2 bg-transparent px-4 text-[15px] font-semibold whitespace-nowrap cursor-pointer transition-colors hover:border-[#72019c] hover:bg-[#72019c]/10 hover:text-[#72019c] ${
+              currentPage === 'inicio' && !openMenu ? 'border-[#72019c] bg-[#72019c]/10 text-[#72019c]' : 'border-[#237A3B] text-[#237A3B]'
             }`}
           >
             Inicio
@@ -851,7 +849,7 @@ export const Header: React.FC<HeaderProps> = ({
               )}
           </div>
 
-          <div className="relative flex items-center ml-3">
+          <div className="relative flex items-center">
             <button
               type="button"
               onClick={() => {
@@ -859,9 +857,8 @@ export const Header: React.FC<HeaderProps> = ({
                 setOpenMenu((prev) => (prev === 'pagar' ? null : 'pagar'));
               }}
               aria-expanded={openMenu === 'pagar'}
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-[#237A3B] hover:bg-[#195F31] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer transition-colors hc-btn-primary"
+              className={`inline-flex h-11 items-center gap-1.5 rounded-lg border-2 bg-transparent px-4 text-[15px] font-semibold whitespace-nowrap cursor-pointer transition-colors hover:border-[#72019c] hover:bg-[#72019c]/10 hover:text-[#72019c] ${openMenu === 'pagar' ? 'border-[#72019c] bg-[#72019c]/10 text-[#72019c]' : 'border-[#237A3B] text-[#237A3B]'}`}
             >
-              <CreditCard className="w-4 h-4" aria-hidden="true" />
               Pagos en línea
               <ChevronDown className={`w-4 h-4 transition-transform ${openMenu === 'pagar' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
