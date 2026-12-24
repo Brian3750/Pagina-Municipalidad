@@ -67,6 +67,7 @@ import juventudImage from '../assets/images/menu-previews/juventud.png';
 import asuntosReligiososImage from '../assets/images/menu-previews/asuntos-religiosos.png';
 import ofertasTrabajoImage from '../assets/images/menu-previews/ofertas-trabajo.png';
 import capacitacionesImage from '../assets/images/menu-previews/capacitaciones.png';
+import postulacionPracticasImage from '../assets/images/menu-previews/postulacion-practicas.png';
 import atencionVeterinariaImage from '../assets/images/menu-previews/atencion-veterinaria.png';
 import desratizacionImage from '../assets/images/menu-previews/desratizacion.png';
 import constitucionOrganizacionesImage from '../assets/images/menu-previews/constitucion-organizaciones.png';
@@ -360,7 +361,7 @@ const MENU_PREVIEW_IMAGES: Partial<Record<PageId, string>> = {
   'servicios-asuntos-religiosos': asuntosReligiososImage,
   'servicios-ofertas-trabajo': ofertasTrabajoImage,
   'servicios-capacitacion': capacitacionesImage,
-  'servicios-postulacion-practicas': capacitacionesImage,
+  'servicios-postulacion-practicas': postulacionPracticasImage,
   'servicios-atencion-veterinaria': atencionVeterinariaImage,
   'servicios-desratizacion': desratizacionImage,
   'contacto-recepcion-opir': oficinaPartesImage,
