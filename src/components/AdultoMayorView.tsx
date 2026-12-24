@@ -15,6 +15,7 @@ import {
 import portadaImage from '../assets/images/adulto-mayor-portada.jpg';
 import talleresImage from '../assets/images/adulto-mayor-talleres.jpg';
 import busImage from '../assets/images/adulto-mayor-bus.jpg';
+import { ColorStrip } from './ColorStrip';
 
 const TEAM = [
   {
@@ -91,7 +92,8 @@ export const AdultoMayorView: React.FC = () => (
         className="w-full h-[360px] sm:h-[460px] object-cover object-[center_62%]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/55 to-transparent" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+      <ColorStrip className="absolute inset-x-0 bottom-0 z-10" />
+      <div className="absolute inset-x-0 bottom-[14px] p-5 sm:p-8 text-white">
         <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Dirección de Desarrollo Comunitario · DIDECO</p>
         <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">Adulto Mayor</h2>
         <p className="flex items-start gap-2 text-sm sm:text-base text-white/90 mb-5">

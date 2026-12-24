@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import portadaImage from '../assets/images/capacitacion-portada.jpg';
 import tallerImage from '../assets/images/capacitacion-taller.jpg';
+import { ColorStrip } from './ColorStrip';
 
 const SENCE_URL = 'https://eligetucurso.sence.cl/';
 
@@ -55,7 +56,8 @@ export const CapacitacionView: React.FC = () => (
         className="w-full h-[400px] sm:h-[540px] object-cover object-[center_35%]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/55 to-transparent" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+      <ColorStrip className="absolute inset-x-0 bottom-0 z-10" />
+      <div className="absolute inset-x-0 bottom-[14px] p-5 sm:p-8 text-white">
         <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/80 mb-2">Servicios Sociales · Laboral · OMIL Conchalí</p>
         <h2 className="font-display font-bold text-2xl sm:text-4xl leading-tight mb-3">Capacitaciones</h2>
         <p className="flex items-start gap-2 text-sm sm:text-base text-white/90 mb-5">

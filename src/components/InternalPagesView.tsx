@@ -57,6 +57,7 @@ import { RecepcionOpirView } from './RecepcionOpirView';
 import { ExencionDerechosAseoView } from './ExencionDerechosAseoView';
 import { LeyKarinInfoView } from './LeyKarinInfoView';
 import type { LicenseDetailId } from './LicenciaConducirDetalleView';
+import { ColorStrip } from './ColorStrip';
 
 const LicenciaConducirDetalleView = lazy(() =>
   import('./LicenciaConducirDetalleView').then((module) => ({
@@ -88,29 +89,32 @@ const PageBanner: React.FC<{
   onBack: () => void;
   compact?: boolean;
 }> = ({ section, title, subtitle, onBack, compact = false }) => (
-  <div className="max-w-[960px] mx-4 sm:mx-auto mt-5 rounded-xl bg-[#72019c] text-white py-4">
-    <div className="px-5 space-y-2">
-      <div className="flex items-center justify-between gap-4">
-        <div className="min-w-0">
-          {!compact && <p className="text-sm font-semibold text-[#E4D6ED]">{section}</p>}
-          <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white text-balance">
-            {title}
-          </h1>
+  <div className="max-w-[1280px] mx-auto px-4 lg:px-6 mt-5">
+    <div className="overflow-hidden rounded-xl bg-[#72019c] text-white">
+      <div className="px-5 sm:px-8 py-5 space-y-2">
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            {!compact && <p className="text-sm font-semibold text-[#E4D6ED]">{section}</p>}
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-white text-balance">
+              {title}
+            </h1>
+          </div>
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white whitespace-nowrap cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Volver al Inicio</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white whitespace-nowrap cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Volver al Inicio</span>
-        </button>
+        {!compact && (
+          <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+            {subtitle}
+          </p>
+        )}
       </div>
-      {!compact && (
-        <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-          {subtitle}
-        </p>
-      )}
+      <ColorStrip />
     </div>
   </div>
 );

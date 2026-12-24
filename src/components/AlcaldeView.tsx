@@ -1,6 +1,7 @@
 import React from 'react';
 import alcaldeComunidad from '../assets/images/alcalde-comunidad.jpg';
 import alcaldePortada from '../assets/images/alcalde-portada.jpg';
+import { ColorStrip } from './ColorStrip';
 
 export const AlcaldeView: React.FC = () => (
   <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-12 space-y-10">
@@ -16,6 +17,7 @@ export const AlcaldeView: React.FC = () => (
         <h2 className="font-display font-bold text-3xl sm:text-5xl leading-tight mb-3">René de la Vega</h2>
         <p className="font-display font-bold text-lg sm:text-2xl text-white/95">#Unidos por el bien Común</p>
       </div>
+      <ColorStrip className="absolute inset-x-0 bottom-0 z-10" />
     </section>
 
     <div className="max-w-4xl">
