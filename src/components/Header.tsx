@@ -152,6 +152,7 @@ const SOCIAL_GROUPS: MenuGroup[] = [
     links: [
       { label: 'Ofertas de Trabajo', pageId: 'servicios-ofertas-trabajo' },
       { label: 'Capacitaciones', pageId: 'servicios-capacitacion' },
+      { label: 'Postulación a Prácticas', pageId: 'servicios-postulacion-practicas' },
     ],
   },
   {
@@ -325,6 +326,7 @@ const MENU_PREVIEW_DESCRIPTIONS: Partial<Record<PageId, string>> = {
   'servicios-asuntos-religiosos': 'Información y apoyo para comunidades y organizaciones religiosas.',
   'servicios-ofertas-trabajo': 'Revisa ofertas laborales y servicios municipales de intermediación.',
   'servicios-capacitacion': 'Conoce cursos y oportunidades de capacitación para la comunidad.',
+  'servicios-postulacion-practicas': 'Información para postular a prácticas profesionales en la municipalidad.',
   'servicios-atencion-veterinaria': 'Atención, vacunación y orientación para el cuidado de mascotas.',
   'servicios-desratizacion': 'Solicita orientación municipal sobre control de plagas y desratización.',
   'contacto-recepcion-opir': 'Ingresa consultas, reclamos o sugerencias y conoce cómo hacer seguimiento.',
@@ -358,6 +360,7 @@ const MENU_PREVIEW_IMAGES: Partial<Record<PageId, string>> = {
   'servicios-asuntos-religiosos': asuntosReligiososImage,
   'servicios-ofertas-trabajo': ofertasTrabajoImage,
   'servicios-capacitacion': capacitacionesImage,
+  'servicios-postulacion-practicas': capacitacionesImage,
   'servicios-atencion-veterinaria': atencionVeterinariaImage,
   'servicios-desratizacion': desratizacionImage,
   'contacto-recepcion-opir': oficinaPartesImage,

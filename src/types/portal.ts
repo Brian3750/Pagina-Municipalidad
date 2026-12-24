@@ -37,6 +37,7 @@ export type PageId =
   | 'servicios-subsidio-agua-potable'
   | 'servicios-ofertas-trabajo'
   | 'servicios-capacitacion'
+  | 'servicios-postulacion-practicas'
   | 'servicios-programa-4-a-7'
   | 'servicios-mujeres-jefas-hogar'
   | 'servicios-violencia-intrafamiliar'

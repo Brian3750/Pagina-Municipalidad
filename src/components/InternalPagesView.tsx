@@ -48,6 +48,7 @@ import { Programa4a7View } from './Programa4a7View';
 import { OfertasTrabajoView } from './OfertasTrabajoView';
 import { ConcursosPublicosView } from './ConcursosPublicosView';
 import { CapacitacionView } from './CapacitacionView';
+import { PostulacionPracticasView } from './PostulacionPracticasView';
 import { MujeresJefasHogarView } from './MujeresJefasHogarView';
 import { ViolenciaIntrafamiliarView } from './ViolenciaIntrafamiliarView';
 import { ConstitucionOrganizacionesView } from './ConstitucionOrganizacionesView';
@@ -879,6 +880,21 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           compact
         />
         <CapacitacionView />
+      </div>
+    );
+  }
+
+  if (pageId === 'servicios-postulacion-practicas') {
+    return (
+      <div>
+        <PageBanner
+          section="Servicios Sociales · Laboral"
+          title="Postulación a Prácticas"
+          subtitle="Información para postular a prácticas en la Municipalidad de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <PostulacionPracticasView />
       </div>
     );
   }
