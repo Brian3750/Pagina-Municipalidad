@@ -11,7 +11,8 @@ import {
   Users,
   Vote,
 } from 'lucide-react';
-import introduccionImage from '../assets/images/cosoc-introduccion.jpg';
+import portadaImage from '../assets/images/elecciones-cosoc-portada.png';
+import votacionImage from '../assets/images/elecciones-cosoc-votacion.png';
 import { ColorStrip } from './ColorStrip';
 
 const ESTAMENTOS_PRIMER_PROCESO = [
@@ -92,11 +93,11 @@ export const EleccionesCosocView: React.FC = () => (
     {/* Portada */}
     <section className="relative overflow-hidden rounded-2xl shadow-md" aria-label="Elecciones COSOC 2027 – 2031">
       <img
-        src={introduccionImage}
-        alt="Sesión del Consejo Comunal de Organizaciones de la Sociedad Civil de Conchalí"
-        className="w-full h-[360px] sm:h-[440px] object-cover object-[center_35%]"
+        src={portadaImage}
+        alt="Elecciones COSOC Conchalí 2027 – 2031 frente a la Municipalidad de Conchalí"
+        className="w-full h-[380px] sm:h-[460px] object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/65 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2a003d]/95 via-[#4b0069]/55 to-transparent" aria-hidden="true" />
       <ColorStrip className="absolute inset-x-0 bottom-0 z-10" />
       <div className="absolute inset-x-0 bottom-[14px] p-5 sm:p-8 text-white">
         <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/85 mb-2">
@@ -147,26 +148,36 @@ export const EleccionesCosocView: React.FC = () => (
         </span>
       </header>
 
-      <div className="p-6 sm:p-8 space-y-5 text-[15px] sm:text-base text-[#1A2332] hc-text leading-relaxed">
-        <p>
-          Se convoca a las <strong>Organizaciones Comunitarias de Carácter Territorial</strong>, a las{' '}
-          <strong>Organizaciones Comunitarias de Carácter Funcional</strong>, a las{' '}
-          <strong>Organizaciones de Interés Público de la Comuna de Conchalí</strong>, a las{' '}
-          <strong>Asociaciones Gremiales de la comuna</strong>, a{' '}
-          <strong>Organizaciones Sindicales de la comuna</strong>, y a las{' '}
-          <strong>Entidades Relevantes para el Desarrollo Económico, Social y Cultural de la comuna</strong>{' '}
-          aprobadas por el Concejo Municipal, que estén vigentes, a participar del proceso para la elección de los
-          consejeros que integrarán el Consejo Comunal de Organizaciones de la Sociedad Civil de la Comuna de Conchalí
-          período <strong>2027 – 2031</strong>.
-        </p>
-
-        <div className="rounded-xl bg-[#F4F6F9] hc-card border border-[#DDE3EA] p-4 sm:p-5 flex items-start gap-3">
-          <MapPin className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
-          <p className="text-[15px] text-[#1A2332] hc-text">
-            <strong>FÍJESE</strong> como fecha de las elecciones para las organizaciones convocadas, el día{' '}
-            <strong>23 de enero de 2027</strong>, en el <strong>Salón Cañadilla del Edificio Consistorial</strong>{' '}
-            ubicado en <strong>Avenida Independencia 3499</strong>.
+      <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="lg:col-span-7 space-y-5 text-[15px] sm:text-base text-[#1A2332] hc-text leading-relaxed">
+          <p>
+            Se convoca a las <strong>Organizaciones Comunitarias de Carácter Territorial</strong>, a las{' '}
+            <strong>Organizaciones Comunitarias de Carácter Funcional</strong>, a las{' '}
+            <strong>Organizaciones de Interés Público de la Comuna de Conchalí</strong>, a las{' '}
+            <strong>Asociaciones Gremiales de la comuna</strong>, a{' '}
+            <strong>Organizaciones Sindicales de la comuna</strong>, y a las{' '}
+            <strong>Entidades Relevantes para el Desarrollo Económico, Social y Cultural de la comuna</strong>{' '}
+            aprobadas por el Concejo Municipal, que estén vigentes, a participar del proceso para la elección de los
+            consejeros que integrarán el Consejo Comunal de Organizaciones de la Sociedad Civil de la Comuna de Conchalí
+            período <strong>2027 – 2031</strong>.
           </p>
+
+          <div className="rounded-xl bg-[#F4F6F9] hc-card border border-[#DDE3EA] p-4 sm:p-5 flex items-start gap-3">
+            <MapPin className="w-5 h-5 text-[#72019c] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-[15px] text-[#1A2332] hc-text">
+              <strong>FÍJESE</strong> como fecha de las elecciones para las organizaciones convocadas, el día{' '}
+              <strong>23 de enero de 2027</strong>, en el <strong>Salón Cañadilla del Edificio Consistorial</strong>{' '}
+              ubicado en <strong>Avenida Independencia 3499</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5">
+          <img
+            src={votacionImage}
+            alt="Acreditación y participación de vecinas y vecinos en la elección del COSOC de Conchalí"
+            className="w-full aspect-[16/10] lg:aspect-[4/3] object-cover rounded-xl border border-[#DDE3EA] shadow-sm"
+          />
         </div>
       </div>
     </section>
