@@ -3,6 +3,7 @@ export type PageId =
   | 'municipio-alcaldia'
   | 'municipio-concejo'
   | 'municipio-cosoc'
+  | 'municipio-elecciones-cosoc'
   | 'municipio-organigrama'
   | 'municipio-dependencias'
   | 'municipio-juzgado-policia-local'

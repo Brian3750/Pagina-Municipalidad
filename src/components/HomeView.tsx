@@ -13,6 +13,9 @@ import {
 import institutionalColorStrip from '../assets/images/institutional-color-strip.png';
 import activityDayImage from '../assets/images/dia-actividad-fisica-coresam.png';
 import dependenciesImage from '../assets/images/dependencias-municipales.png';
+import bannerConcursosPublicos from '../assets/images/banner-concursos-publicos.png';
+import bannerPostulacionPracticas from '../assets/images/banner-postulacion-practicas.png';
+import bannerEleccionesCosoc from '../assets/images/banner-elecciones-cosoc.png';
 import {
   ExternalRedirectTarget,
   NewsArticle,
@@ -258,6 +261,52 @@ export const HomeView: React.FC<HomeViewProps> = ({
         aria-hidden="true"
         className="block h-[17px] w-full object-fill"
       />
+
+      {/* ACCESOS DIRECTOS DESTACADOS (3 CAJAS) */}
+      <section className="py-8 lg:py-10 bg-[#F4F6F9] hc-surface border-b border-[#DDE3EA]" aria-label="Accesos directos destacados">
+        <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <button
+              type="button"
+              onClick={() => onNavigate('municipio-concursos-publicos')}
+              aria-label="Concursos Públicos — Ingrese aquí"
+              className="group relative block w-full overflow-hidden rounded-2xl border-2 border-[#DDE3EA] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#72019c] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#72019c]/30 cursor-pointer"
+            >
+              <img
+                src={bannerConcursosPublicos}
+                alt="Concursos Públicos — Ingrese aquí"
+                className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('servicios-postulacion-practicas')}
+              aria-label="Postulación a Prácticas — Ingrese aquí"
+              className="group relative block w-full overflow-hidden rounded-2xl border-2 border-[#DDE3EA] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#72019c] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#72019c]/30 cursor-pointer"
+            >
+              <img
+                src={bannerPostulacionPracticas}
+                alt="Postulación a Prácticas — Ingrese aquí"
+                className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('municipio-elecciones-cosoc')}
+              aria-label="Elecciones COSOC 2027 - 2031 — Ingrese aquí"
+              className="group relative block w-full overflow-hidden rounded-2xl border-2 border-[#DDE3EA] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#72019c] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#72019c]/30 cursor-pointer"
+            >
+              <img
+                src={bannerEleccionesCosoc}
+                alt="Elecciones COSOC 2027 - 2031 — Ingrese aquí"
+                className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* 2. SECCIÓN DE NOTICIAS Y ACTUALIDAD COMUNAL */}
       <section className="py-16 lg:py-20 bg-white hc-surface">

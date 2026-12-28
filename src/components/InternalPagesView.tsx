@@ -30,6 +30,7 @@ import { TramiteIcon } from './MunicipalShield';
 import { AlcaldeView } from './AlcaldeView';
 import { ConcejalesView } from './ConcejalesView';
 import { CosocView } from './CosocView';
+import { EleccionesCosocView } from './EleccionesCosocView';
 import { JuzgadoPoliciaLocalView } from './JuzgadoPoliciaLocalView';
 import { AsistenciaSocialView, AssistanceSocialBenefit } from './AsistenciaSocialView';
 import { PensionInvalidezView } from './PensionInvalidezView';
@@ -647,6 +648,21 @@ export const InternalPagesView: React.FC<InternalPagesViewProps> = ({
           compact
         />
         <CosocView />
+      </div>
+    );
+  }
+
+  if (pageId === 'municipio-elecciones-cosoc') {
+    return (
+      <div>
+        <PageBanner
+          section="Municipalidad · Participación Ciudadana"
+          title="Elecciones COSOC 2027 – 2031"
+          subtitle="Convocatoria a elecciones del Consejo Comunal de Organizaciones de la Sociedad Civil de la Comuna de Conchalí."
+          onBack={() => onNavigate('inicio')}
+          compact
+        />
+        <EleccionesCosocView />
       </div>
     );
   }
