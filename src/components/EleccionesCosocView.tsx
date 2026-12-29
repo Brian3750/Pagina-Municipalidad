@@ -55,11 +55,25 @@ const DOCUMENTOS_COSOC = [
     fileName: 'PADRON-ORGANIZACIONES-TERRITORIALES-AL-23-12-2026.pdf',
   },
   {
+    title: 'Padrón de Organizaciones Funcionales al 23-12-2026',
+    category: 'Padrón Electoral',
+    description: 'Nómina oficial de organizaciones comunitarias funcionales habilitadas.',
+    url: '/documents/cosoc/PADRON-ORGANIZACIONES-FUNCIONALES-AL-23-12-2026.pdf',
+    fileName: 'PADRON-ORGANIZACIONES-FUNCIONALES-AL-23-12-2026.pdf',
+  },
+  {
     title: 'Padrón de Organizaciones de Interés Público',
     category: 'Padrón Electoral',
     description: 'Nómina oficial de organizaciones de interés público de la comuna de Conchalí.',
     url: '/documents/cosoc/PADRON-DE-ORGANIZACIONES-DE-INTERES-PUBLICO.pdf',
     fileName: 'PADRON-DE-ORGANIZACIONES-DE-INTERES-PUBLICO.pdf',
+  },
+  {
+    title: 'Decreto Exento N° 1717 — Convocatoria a Elecciones',
+    category: 'Normativa',
+    description: 'Decreto exento del 22 de diciembre de 2026 que convoca a elecciones del COSOC, período 2027 – 2031.',
+    url: '/documents/cosoc/Decreto-Exento-1717-22-12-2026.pdf',
+    fileName: 'Decreto-Exento-1717-22-12-2026.pdf',
   },
   {
     title: 'Decreto N° 1254 — Reglamento COSOC',
