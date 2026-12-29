@@ -5,6 +5,9 @@ import {
   MapPin,
   ExternalLink,
   Image as ImageIcon,
+  Briefcase,
+  GraduationCap,
+  Vote,
 } from 'lucide-react';
 import {
   NEWS_DATA,
@@ -13,9 +16,6 @@ import {
 import institutionalColorStrip from '../assets/images/institutional-color-strip.png';
 import activityDayImage from '../assets/images/dia-actividad-fisica-coresam.png';
 import dependenciesImage from '../assets/images/dependencias-municipales.png';
-import bannerConcursosPublicos from '../assets/images/banner-concursos-publicos.png';
-import bannerPostulacionPracticas from '../assets/images/banner-postulacion-practicas.png';
-import bannerEleccionesCosoc from '../assets/images/banner-elecciones-cosoc.png';
 import {
   ExternalRedirectTarget,
   NewsArticle,
@@ -263,47 +263,95 @@ export const HomeView: React.FC<HomeViewProps> = ({
       />
 
       {/* ACCESOS DIRECTOS DESTACADOS (3 CAJAS) */}
-      <section className="py-8 lg:py-10 bg-[#F4F6F9] hc-surface border-b border-[#DDE3EA]" aria-label="Accesos directos destacados">
+      <section className="py-10 lg:py-12 bg-[#F4F6F9] hc-surface border-b border-[#DDE3EA]" aria-label="Accesos directos destacados">
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <button
-              type="button"
-              onClick={() => onNavigate('municipio-concursos-publicos')}
-              aria-label="Concursos Públicos — Ingrese aquí"
-              className="group relative block w-full overflow-hidden rounded-2xl border-2 border-[#DDE3EA] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#72019c] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#72019c]/30 cursor-pointer"
-            >
-              <img
-                src={bannerConcursosPublicos}
-                alt="Concursos Públicos — Ingrese aquí"
-                className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
-              />
-            </button>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article className="bg-white hc-card rounded-2xl border border-[#DDE3EA] p-6 flex flex-col justify-between shadow-sm hover:border-[#72019c] transition-colors">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-3 rounded-xl bg-[#F2ECF6] text-[#72019c]">
+                    <Briefcase className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full bg-[#E8F5EC] px-3 py-1 text-xs font-bold text-[#195F31]">
+                    Trabaja con nosotros
+                  </span>
+                </div>
+                <h2 className="font-display font-bold text-xl text-[#72019c] hc-text leading-snug">
+                  Concursos Públicos
+                </h2>
+                <p className="text-[15px] text-[#4A5568] hc-muted mt-2 leading-relaxed">
+                  Revisa los llamados a concurso vigentes, fechas clave y descarga las bases para postular en la Municipalidad de Conchalí.
+                </p>
+              </div>
+              <div className="pt-5 mt-5 border-t border-[#DDE3EA]">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('municipio-concursos-publicos')}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#72019c] px-4 py-3 text-sm font-semibold text-white hover:bg-[#5A0179] transition-colors cursor-pointer hc-btn-primary"
+                >
+                  <span>Ir a Concursos Públicos</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('servicios-postulacion-practicas')}
-              aria-label="Postulación a Prácticas — Ingrese aquí"
-              className="group relative block w-full overflow-hidden rounded-2xl border-2 border-[#DDE3EA] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#72019c] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#72019c]/30 cursor-pointer"
-            >
-              <img
-                src={bannerPostulacionPracticas}
-                alt="Postulación a Prácticas — Ingrese aquí"
-                className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
-              />
-            </button>
+            <article className="bg-white hc-card rounded-2xl border border-[#DDE3EA] p-6 flex flex-col justify-between shadow-sm hover:border-[#72019c] transition-colors">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-3 rounded-xl bg-[#F2ECF6] text-[#72019c]">
+                    <GraduationCap className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full bg-[#E8F5EC] px-3 py-1 text-xs font-bold text-[#195F31]">
+                    Oportunidades
+                  </span>
+                </div>
+                <h2 className="font-display font-bold text-xl text-[#72019c] hc-text leading-snug">
+                  Postulación a Prácticas
+                </h2>
+                <p className="text-[15px] text-[#4A5568] hc-muted mt-2 leading-relaxed">
+                  Conoce los requisitos, pasos de envío y correo oficial para postular a tu práctica profesional o técnica en el municipio.
+                </p>
+              </div>
+              <div className="pt-5 mt-5 border-t border-[#DDE3EA]">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('servicios-postulacion-practicas')}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#72019c] px-4 py-3 text-sm font-semibold text-white hover:bg-[#5A0179] transition-colors cursor-pointer hc-btn-primary"
+                >
+                  <span>Ir a Postulación a Prácticas</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('municipio-elecciones-cosoc')}
-              aria-label="Elecciones COSOC 2027 - 2031 — Ingrese aquí"
-              className="group relative block w-full overflow-hidden rounded-2xl border-2 border-[#DDE3EA] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#72019c] hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#72019c]/30 cursor-pointer"
-            >
-              <img
-                src={bannerEleccionesCosoc}
-                alt="Elecciones COSOC 2027 - 2031 — Ingrese aquí"
-                className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
-              />
-            </button>
+            <article className="bg-white hc-card rounded-2xl border border-[#DDE3EA] p-6 flex flex-col justify-between shadow-sm hover:border-[#72019c] transition-colors">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-3 rounded-xl bg-[#F2ECF6] text-[#72019c]">
+                    <Vote className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full bg-[#F2ECF6] px-3 py-1 text-xs font-bold text-[#72019c]">
+                    2027 – 2031
+                  </span>
+                </div>
+                <h2 className="font-display font-bold text-xl text-[#72019c] hc-text leading-snug">
+                  Elecciones COSOC
+                </h2>
+                <p className="text-[15px] text-[#4A5568] hc-muted mt-2 leading-relaxed">
+                  Convocatoria oficial, horarios por estamento, plazos de observación al padrón, reglamentos y padrones descargables.
+                </p>
+              </div>
+              <div className="pt-5 mt-5 border-t border-[#DDE3EA]">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('municipio-elecciones-cosoc')}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#237A3B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#72019c] transition-colors cursor-pointer hc-btn-primary"
+                >
+                  <span>Ir a Elecciones COSOC</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
           </div>
         </div>
       </section>
