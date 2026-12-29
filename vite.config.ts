@@ -9,6 +9,19 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Seguridad: agrega una Content-Security-Policy al HTML solo en el build
+      // (en desarrollo Vite necesita scripts en línea para el HMR).
+      {
+        name: 'security-csp-meta',
+        apply: 'build',
+        transformIndexHtml(html: string): string {
+          const csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://www.facebook.com https://www.instagram.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
+          return html.replace(
+            '<head>',
+            `<head>\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="referrer" content="strict-origin-when-cross-origin" />`,
+          );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
