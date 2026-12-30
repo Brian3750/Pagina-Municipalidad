@@ -104,7 +104,7 @@ type MenuLink = { label: string; pageId?: PageId; url?: string; disabled?: boole
 
 type MenuGroup = { label: string; icon: LucideIcon; links: MenuLink[] };
 
-const MUNICIPALITY_LINKS = [
+export const MUNICIPALITY_LINKS = [
   { label: 'Alcalde', pageId: 'municipio-alcaldia' },
   { label: 'Concejales', pageId: 'municipio-concejo' },
   { label: 'Concursos Públicos', pageId: 'municipio-concursos-publicos' },
@@ -114,7 +114,7 @@ const MUNICIPALITY_LINKS = [
   { label: 'Registro Civil Conchalí', url: 'https://www.registrocivil.cl/' },
 ] satisfies MenuLink[];
 
-const SOCIAL_GROUPS: MenuGroup[] = [
+export const SOCIAL_GROUPS: MenuGroup[] = [
   {
     label: 'Ayudas Sociales',
     icon: HandHeart,
@@ -233,7 +233,7 @@ const TRAMITES_ONLINE_QUICK_LINKS: TramitesOnlineQuickLink[] = [
   },
 ];
 
-const PAGAR_LINKS: MenuLink[] = [
+export const PAGAR_LINKS: MenuLink[] = [
   { label: 'Patentes Comerciales', pageId: 'tramites-patentes' },
   { label: 'Permisos de Circulación', pageId: 'tramites-circulacion' },
   { label: 'Exención Derechos de Aseo', pageId: 'tramites-aseo-exencion' },
@@ -257,11 +257,11 @@ const toMenuLink = (link: TramitesOnlineLink | TramitesOnlineQuickLink): MenuLin
       ? { label: link.label, url: link.url }
       : { label: link.label, disabled: true };
 
-const TRAMITES_GROUPS: MenuGroup[] = [
+export const TRAMITES_GROUPS: MenuGroup[] = [
   ...TRAMITES_ONLINE_COLUMNS.flat().map((group) => ({ ...group, links: group.links.map(toMenuLink) })),
 ];
 
-const TOP_LINKS = [
+export const TOP_LINKS = [
   {
     label: 'Transparencia Activa',
     title: 'Transparencia Activa Ley de Transparencia',
@@ -303,7 +303,7 @@ const PAYMENT_ICONS: Record<string, LucideIcon> = {
   'Pagos Varios': Wallet,
 };
 
-const MENU_PREVIEW_DESCRIPTIONS: Partial<Record<PageId, string>> = {
+export const MENU_PREVIEW_DESCRIPTIONS: Partial<Record<PageId, string>> = {
   'municipio-alcaldia': 'Conoce al alcalde y su trabajo junto a las vecinas y vecinos de Conchalí.',
   'municipio-concejo': 'Revisa quiénes integran el Concejo Municipal y su labor comunal.',
   'municipio-concursos-publicos': 'Encuentra convocatorias vigentes y oportunidades para trabajar en el municipio.',

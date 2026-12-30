@@ -22,6 +22,7 @@ import {
   PageId,
   TramiteItem,
 } from '../types/portal';
+import { searchSite, type SearchEntry } from '../data/searchIndex';
 import { TramiteIcon } from './MunicipalShield';
 import { DependenciesMap } from './DependenciesMap';
 import { SocialFeed } from './SocialFeed';
@@ -66,25 +67,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     []
   );
 
-  const EXCLUDED_FROM_SEARCH = [
-    'licencia-conducir',
-    'registro-social-hogares',
-    'atencion-veterinaria',
-    'oficina-partes-opir',
-    'certificado-residencia',
-  ];
-
-  const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return [];
-    return TRAMITES_DATA.filter(
-      (t) =>
-        !EXCLUDED_FROM_SEARCH.includes(t.id) &&
-        (t.title.toLowerCase().includes(q) ||
-          t.shortDesc.toLowerCase().includes(q) ||
-          t.keywords.some((k) => k.includes(q)))
-    ).slice(0, 6);
-  }, [searchQuery]);
+  const searchResults = useMemo(() => searchSite(searchQuery, 8), [searchQuery]);
 
   const newsCategories = useMemo(() => Array.from(new Set(NEWS_DATA.map((n) => n.category))), []);
 
@@ -109,20 +92,38 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }
   };
 
+  const openSearchResult = (item: SearchEntry) => {
+    setSearchFocused(false);
+    if (item.article) {
+      onSelectArticle(item.article);
+    } else if (item.pageId) {
+      onNavigate(item.pageId);
+    } else if (item.url && item.kind === 'Documento') {
+      window.open(item.url, '_blank', 'noopener,noreferrer');
+    } else if (item.url) {
+      onRequestRedirect({
+        title: item.title,
+        gatewayName: new URL(item.url).hostname.replace('www.', ''),
+        url: item.url,
+        description: item.description,
+      });
+    }
+  };
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchResults.length > 0) {
-      onNavigate(searchResults[0].targetPage);
+      openSearchResult(searchResults[0]);
     } else {
-      onNavigate('tramites-todos');
+      setSearchFocused(true);
     }
   };
 
   return (
     <div>
       {/* 1. HERO SECTION FUNCIONAL */}
-      <section className="relative isolate grid grid-cols-1 bg-[#72019c] text-white overflow-hidden lg:grid-cols-2">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <section className="relative isolate grid grid-cols-1 bg-[#72019c] text-white lg:grid-cols-2">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           {HERO_SLIDES.map((slide, index) => (
             <img
               key={slide.src}
@@ -152,12 +153,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               Realiza tus pagos municipales, agenda horas médicas o veterinarias, ingresa solicitudes por Oficina de Partes Digital y conoce las obras en tu barrio.
             </p>
 
-            {/* Buscador Inteligente de Trámites */}
+            {/* Buscador del sitio */}
             <div className="relative pt-2 max-w-2xl">
               <form
                 onSubmit={handleSearchSubmit}
                 role="search"
-                aria-label="Buscador inteligente de trámites municipales"
+                aria-label="Buscador del sitio"
                 className="flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-xl shadow-xl border border-white/20"
               >
                 <div className="relative flex-1 flex items-center">
@@ -166,7 +167,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     aria-hidden="true"
                   />
                   <label htmlFor="buscador-tramites" className="sr-only">
-                    ¿Qué trámite buscas hoy?
+                    ¿Qué buscas hoy?
                   </label>
                   <input
                     id="buscador-tramites"
@@ -175,7 +176,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     onFocus={() => setSearchFocused(true)}
                     onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="¿Qué trámite buscas hoy? Ej: Licencia de conducir, Aseo, Subsidio..."
+                    placeholder="¿Qué buscas hoy? Ej: Licencia, Subsidio, COSOC..."
                     className="w-full px-3 py-2.5 text-base text-[#1A2332] placeholder:text-[#64748B] bg-transparent focus:outline-none"
                   />
                 </div>
@@ -183,7 +184,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   type="submit"
                   className="px-6 py-3 rounded-lg bg-[#237A3B] hover:bg-[#195F31] text-white font-semibold text-base transition-colors whitespace-nowrap shrink-0 cursor-pointer hc-btn-primary"
                 >
-                  Buscar trámite
+                  Buscar
                 </button>
               </form>
 
@@ -192,23 +193,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div
                   className="absolute left-0 right-0 top-full mt-2 bg-white hc-card text-[#1A2332] rounded-xl shadow-2xl border border-[#DDE3EA] z-30 overflow-hidden"
                   role="region"
-                  aria-label="Resultados sugeridos de trámites"
+                  aria-label="Resultados de la búsqueda"
                 >
                   {searchResults.length > 0 ? (
-                    <ul className="divide-y divide-[#DDE3EA]">
+                    <ul className="max-h-[22rem] divide-y divide-[#DDE3EA] overflow-y-auto">
                       {searchResults.map((item) => (
                         <li key={item.id}>
                           <button
                             type="button"
-                            onMouseDown={() => onNavigate(item.targetPage)}
+                            onMouseDown={() => openSearchResult(item)}
                             className="w-full px-4 py-3 text-left hover:bg-[#F4F6F9] flex items-center justify-between gap-4 transition-colors cursor-pointer"
                           >
-                            <div>
+                            <div className="min-w-0">
                               <p className="font-semibold text-[15px] text-[#72019c] hc-text">
                                 {item.title}
                               </p>
                               <p className="text-xs text-[#4A5568] hc-muted">
-                                {item.category} · {item.mode}
+                                <span className="font-semibold text-[#237A3B]">{item.kind}</span> · {item.section}
                               </p>
                             </div>
                             <ArrowRight className="w-4 h-4 text-[#72019c] shrink-0" aria-hidden="true" />
@@ -218,7 +219,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     </ul>
                   ) : (
                     <div className="p-4 text-sm text-[#4A5568]">
-                      No encontramos un trámite exacto con "{searchQuery}".{' '}
+                      No encontramos resultados para "{searchQuery}".{' '}
                       <button
                         type="button"
                         onMouseDown={() => onNavigate('contacto-opir')}
